@@ -2081,5 +2081,16 @@ b,strong,h1,h2,h3,h4,h5,h6,th,dt,summary,legend,caption{font-weight:400}
 <script src="js/v224.js"></script>
 <script src="js/v231.js"></script>
 
+<style id="notis-norg-css">
+/* stronger cascade than app-level !important rules: universal selector + non-matching :not(#id) raises specificity */
+html.norg *:not(#__notis_norg_never),
+html.norg *:not(#__notis_norg_never)::before,
+html.norg *:not(#__notis_norg_never)::after{
+  outline:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+  border-color:transparent!important;
+}
+</style>
 </body>
 </html>
