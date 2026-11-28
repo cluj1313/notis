@@ -2996,3 +2996,17 @@ document.addEventListener('click',function(e){if(e.target&&e.target.id==='ndDone
  if(prev&&!prev._cbd){window.spCollect=function(){var o=prev.apply(this,arguments)||{};o.ns_cardbd=LS.get('ns_cardbd',1);return o};window.spCollect._cbd=1;
   window.spApply=function(d){var r=prevA&&prevA.apply(this,arguments);try{if(d&&'ns_cardbd' in d){LS.set('ns_cardbd',d.ns_cardbd?1:0);cbdApply()}}catch(_){}return r}}}
 )();
+
+/* Upgrade: removable accent ring + adjustable folder icon size (settings sNorg / sFico; keys ns_norg / ns_fico) */
+(function(){
+ function lsNum(k,d){var v=LS.get(k,d);if(v===''||v===null||v===undefined)return d;v=+v;return isFinite(v)?v:d}
+ function norgApply(){var on=lsNum('ns_norg',0)?1:0;document.documentElement.classList.toggle('norg',on);var c=$('sNorg');if(c)c.checked=!!on}
+ window.norgApply=norgApply;norgApply();
+ var nc=$('sNorg');if(nc)nc.addEventListener('change',function(){LS.set('ns_norg',this.checked?1:0);norgApply()});
+ function ficoApply(){var v=lsNum('ns_fico',100);v=Math.max(100,Math.min(200,Math.round(v/5)*5));document.documentElement.style.setProperty('--fico',(v/100).toFixed(3));var s=$('sFico');if(s&&+s.value!==v)s.value=v;var out=$('vFico');if(out)out.textContent=v+'%'}
+ window.ficoApply=ficoApply;ficoApply();
+ var fs=$('sFico');if(fs){fs.addEventListener('input',function(){LS.set('ns_fico',+this.value||100);ficoApply()});fs.addEventListener('change',function(){LS.set('ns_fico',+this.value||100);ficoApply()})}
+ var prevC=window.spCollect,prevA=window.spApply;
+ if(prevC&&!prevC._notisUpg){window.spCollect=function(){var o=prevC.apply(this,arguments)||{};o.ns_norg=lsNum('ns_norg',0)?1:0;o.ns_fico=lsNum('ns_fico',100);return o};window.spCollect._notisUpg=1;
+  window.spApply=function(d){var r=prevA&&prevA.apply(this,arguments);try{if(d&&'ns_norg' in d){LS.set('ns_norg',d.ns_norg?1:0);norgApply()}if(d&&'ns_fico' in d){LS.set('ns_fico',+d.ns_fico||100);ficoApply()}}catch(_){}return r}}
+})();
