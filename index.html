@@ -1167,9 +1167,8 @@ body.ndmode #ndDone{display:grid!important}
 </style>
 <style id="notis-upgrades-css">
 /* Upgrade: removable accent ring (Setări „Elimină inelul verde") + adjustable folder icon size (--fico, %) */
-html.norg *{outline:none!important}
-html.norg .card,html.norg .btn,html.norg .nfo,html.norg .nfo .fic,html.norg .ntab,html.norg .menu,html.norg .modal .card{box-shadow:none!important}
-html.norg .nfo .fic{filter:none!important}
+html.norg *,html.norg *::before,html.norg *::after{outline:none!important;box-shadow:none!important;filter:none!important}
+html.norg *,html.norg *::before,html.norg *::after{border-color:transparent!important}
 #notesList .nfo .fic svg{width:calc(20px * var(--fico,1));height:calc(20px * var(--fico,1))}
 #notesList .nfo .fic{overflow:visible}
 </style>
