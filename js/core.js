@@ -3000,7 +3000,10 @@ document.addEventListener('click',function(e){if(e.target&&e.target.id==='ndDone
 /* Upgrade: removable accent ring + adjustable folder icon size (settings sNorg / sFico; keys ns_norg / ns_fico) */
 (function(){
  function lsNum(k,d){var v=LS.get(k,d);if(v===''||v===null||v===undefined)return d;v=+v;return isFinite(v)?v:d}
- function norgApply(){var on=lsNum('ns_norg',0)?1:0;document.documentElement.classList.toggle('norg',on);var c=$('sNorg');if(c)c.checked=!!on}
+ var norgSaved=new WeakMap(),norgObs=null;
+ function norgSweep(){if(!document.documentElement.classList.contains('norg'))return;Array.prototype.forEach.call(document.querySelectorAll('*'),function(el){if(!norgSaved.has(el))norgSaved.set(el,{outline:el.style.outline,boxShadow:el.style.boxShadow,filter:el.style.filter});el.style.setProperty('outline','none','important');el.style.setProperty('box-shadow','none','important');el.style.setProperty('filter','none','important')})}
+ function norgRestore(){Array.prototype.forEach.call(document.querySelectorAll('*'),function(el){var s=norgSaved.get(el);if(!s)return;if(s.outline)el.style.outline=s.outline;else el.style.removeProperty('outline');if(s.boxShadow)el.style.boxShadow=s.boxShadow;else el.style.removeProperty('box-shadow');if(s.filter)el.style.filter=s.filter;else el.style.removeProperty('filter');norgSaved.delete(el)})}
+ function norgApply(){var on=lsNum('ns_norg',0)?1:0;document.documentElement.classList.toggle('norg',on);if(on){norgSweep();if(!norgObs&&window.MutationObserver){norgObs=new MutationObserver(function(){norgSweep()});norgObs.observe(document.documentElement,{childList:true,subtree:true,attributeFilter:['class']})}}else{if(norgObs){norgObs.disconnect();norgObs=null}norgRestore()}var c=$('sNorg');if(c)c.checked=!!on}
  window.norgApply=norgApply;norgApply();
  var nc=$('sNorg');if(nc)nc.addEventListener('change',function(){LS.set('ns_norg',this.checked?1:0);norgApply()});
  function ficoApply(){var v=lsNum('ns_fico',100);v=Math.max(100,Math.min(200,Math.round(v/5)*5));document.documentElement.style.setProperty('--fico',(v/100).toFixed(3));var s=$('sFico');if(s&&+s.value!==v)s.value=v;var out=$('vFico');if(out)out.textContent=v+'%'}
