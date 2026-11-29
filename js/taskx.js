@@ -36,8 +36,14 @@ function row(x,sub,tid){var lbl=esc(TR(x.done?'Marchează ca nefinalizată':'Mar
  return '<div class="tkr"><button type="button" class="tkc'+(x.done?' on':'')+'" data-ta="'+(sub?'schk':'chk')+'" aria-label="'+lbl+'"></button><div class="tkm" data-ta="'+(sub?'sed':'ed')+'"><div class="tkt ux">'+esc(ttl(x))+'</div>'+(tmore(x)?'<div class="tkx ux">'+esc(tmore(x))+'</div>':'')+(!sub&&line(x)?'<div class="tks ux">'+(alAt(x)?BELL+' ':'')+esc(line(x))+'</div>':'')+'</div>'+
  '<button type="button" class="tkb" data-ta="'+(sub?'sph':'ph')+'" aria-label="'+esc(TR('Adaugă poză'))+'">'+IC.ph+'</button>'+(sub?'':'<button type="button" class="tkb" data-ta="sub" aria-label="'+esc(TR('Adaugă subsarcină'))+'">'+IC.sub+'</button>')+'</div>'}
 function ord(a){var u=a.filter(function(x){return !x.done}),d=a.filter(function(x){return x.done});return{u:u,d:d}}
-window.tkRender=function(){var tab=noteTab,L=TK.list.filter(function(x){return x.tab===tab}),u=L.filter(function(x){return !x.done}).sort(function(a,b){var ka=key(a),kb=key(b);return ka<kb?-1:ka>kb?1:(a.ts||0)-(b.ts||0)}),d=L.filter(function(x){return x.done}).sort(function(a,b){return(b.dt||0)-(a.dt||0)});
- var h='<div class="tkv"><button type="button" class="btn pill tknew" data-ta="new">+ <span class="ux">'+esc(TR('Sarcină nouă'))+'</span></button>';
+function tsort(){var tb=typeof findNT==='function'&&findNT(noteTab);return (tb&&tb.tsort)||'alarm'}
+function whenAt(x){var at=alAt(x);if(at)return at;if(!x.d&&!x.s)return 0;var d=x.d||today(),s=x.s||'23:59',m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d),h=/^(\d\d):(\d\d)$/.exec(s);if(!m)return 0;return new Date(+m[1],m[2]-1,+m[3],h?+h[1]:23,h?+h[2]:59).getTime()}
+function cmpAlpha(a,b){var c=ttl(a).localeCompare(ttl(b),'ro',{sensitivity:'base'});return c||((a.ts||0)-(b.ts||0))}
+function cmpAlarm(a,b){var aa=whenAt(a),bb=whenAt(b),ea=!aa,eb=!bb;if(ea!==eb)return ea?1:-1;if(aa!==bb)return aa-bb;return (a.ts||0)-(b.ts||0)}
+function cmpManual(a,b){var oa=a.ord!=null,ob=b.ord!=null;if(oa&&ob&&a.ord!==b.ord)return a.ord-b.ord;if(oa!==ob)return oa?-1:1;return cmpAlarm(a,b)}
+function cmpOf(m){return m==='alpha'?cmpAlpha:m==='manual'?cmpManual:cmpAlarm}
+window.tkRender=function(){var tab=noteTab,mode=tsort(),L=TK.list.filter(function(x){return x.tab===tab}),u=L.filter(function(x){return !x.done}).sort(cmpOf(mode)),d=L.filter(function(x){return x.done}).sort(function(a,b){return(b.dt||0)-(a.dt||0)});
+ var h='<div class="tkv"><div class="tkhd"><button type="button" class="btn pill tknew" data-ta="new">+ <span class="ux">'+esc(TR('Sarcină nouă'))+'</span></button><button type="button" class="btn pill tksort" data-ta="sort" aria-label="'+esc(TR('Sortare'))+'">'+esc(TR('Sortare'))+'</button></div>';
  if(!L.length)h+='<div class="tkemp ux">'+esc(TR('Nicio sarcină încă. Adaugă una cu ora de început.'))+'</div>';
  function one(x){var s=ord(x.sub);return '<div class="tki'+(x.done?' done':'')+'" data-id="'+esc(x.id)+'">'+row(x,0)+chips(x.ph,x.id)+(x.sub.length?'<div class="tksb">'+s.u.concat(s.d).map(function(q){return '<div class="tksi'+(q.done?' done':'')+'" data-sid="'+esc(q.id)+'">'+row(q,1)+chips(q.ph,x.id,q.id)+'</div>'}).join('')+'</div>':'')+'</div>'}
  function grp(A){return A.map(function(x,i){var o=one(x);return i<A.length-1?o.replace('class="tki','class="tki tkl'):o}).join('')}
@@ -147,9 +153,9 @@ document.addEventListener('pointerdown',function(e){var v=$('spView');if(!v||!v.
 ['pointerup','pointercancel'].forEach(function(n){document.addEventListener(n,function(){clearTimeout(tkLPT)})});
 document.addEventListener('pointermove',function(e){if(Math.abs(e.movementX)+Math.abs(e.movementY)>6)clearTimeout(tkLPT)});
 document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('.tkch'))e.preventDefault()});
-document.addEventListener('click',function(e){var v=$('spView');if(!v||!v.contains(e.target))return;var a=e.target.closest('[data-ta]');if(!a)return;
+document.addEventListener('click',function(e){var v=$('spView');if(!v||!v.contains(e.target))return;if(window.__tkDragAt&&Date.now()-window.__tkDragAt<500)return;var a=e.target.closest('[data-ta]');if(!a)return;
  if(tkLP===2){tkLP=0;return}if(tkLP&&a.dataset.ta==='pv'){tkLP=0;return}var k=a.dataset.ta,q=ctx(a),t=q.t,s=q.s;
- 
+ if(k==='sort'){var cur=tsort();lpCur={li:a,xs:'tksort'};$('lpBox').innerHTML='<div class="lph">'+esc(TR('Sortare'))+'</div>'+[['manual',TR('Drag & drop')],['alpha',TR('Alfabetic')],['alarm',TR('Ora alarmei')]].map(function(o){return '<button type="button" data-tks="'+o[0]+'"'+(o[0]===cur?' class="cur"':'')+'>'+esc(o[1])+(o[0]===cur?' ✓':'')+'</button>'}).join('');$('lpMenu').classList.add('show');try{lpJust=false}catch(_){}lpPos();return}
  if(k==='new'){edTask(null);return}if(!t)return;
  if(k==='chk'){t.done=t.done?0:1;if(t.done)t.dt=Date.now();else delete t.dt;tkSave();rr()}
  else if(k==='schk'&&s){s.done=s.done?0:1;tkSave();rr()}
@@ -157,6 +163,12 @@ document.addEventListener('click',function(e){var v=$('spView');if(!v||!v.contai
  else if(k==='ph')phMenu(a,function(f){addPh(t,null,f)});else if(k==='sph'&&s)phMenu(a,function(f){addPh(t,s,f)});
  else if(k==='pv')view(t,s,a.dataset.p)});
 
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#lpMenu [data-tks]');if(!b)return;e.stopPropagation();e.preventDefault();var mode=b.dataset.tks,tb=typeof findNT==='function'&&findNT(noteTab);if(tb){if(mode==='manual'&&tb.tsort!=='manual'){TK.list.filter(function(x){return x.tab===noteTab&&!x.done}).sort(cmpOf(tsort())).forEach(function(x,i){x.ord=i})}tb.tsort=mode;try{saveNotes()}catch(_){}tkSave()}try{lpClose()}catch(_){}rr();if(mode==='manual')toast(TR('Trage sarcinile sus sau jos'))},true);
+var TKD=null;
+document.addEventListener('pointerdown',function(e){if(tsort()!=='manual')return;var v=$('spView');if(!v||!v.contains(e.target))return;var row=e.target.closest('.tki');if(!row||row.classList.contains('done')||e.target.closest('button,.tkch,.tksb'))return;TKD={row:row,id:e.pointerId,y:e.clientY,on:0}},true);
+document.addEventListener('pointermove',function(e){if(!TKD||e.pointerId!==TKD.id)return;if(!TKD.on){if(Math.abs(e.clientY-TKD.y)<12)return;TKD.on=1;TKD.row.classList.add('tkdrag');try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}}e.preventDefault();var rows=[].slice.call(document.querySelectorAll('#spView .tkv>.tki:not(.done)')),before=null,i;for(i=0;i<rows.length;i++){if(rows[i]===TKD.row)continue;var r=rows[i].getBoundingClientRect();if(e.clientY<r.top+r.height/2){before=rows[i];break}}var par=TKD.row.parentNode,sep=par.querySelector('.tksep');if(before)par.insertBefore(TKD.row,before);else if(sep)par.insertBefore(TKD.row,sep);else par.appendChild(TKD.row)},{capture:true,passive:false});
+document.addEventListener('pointerup',function(e){if(!TKD||e.pointerId!==TKD.id)return;var d=TKD;TKD=null;if(!d.on)return;d.row.classList.remove('tkdrag');window.__tkDragAt=Date.now();[].forEach.call(document.querySelectorAll('#spView .tkv>.tki:not(.done)'),function(el,i){var x=find(el.dataset.id);if(x)x.ord=i});tkSave()},true);
+document.addEventListener('pointercancel',function(e){if(TKD&&e.pointerId===TKD.id){TKD.row.classList.remove('tkdrag');TKD=null}},true);
 /* v200: long-press a task row → Edit / Move to another time / Delete (Da/Nu) */
 function moveTask(t){X().dOpen(TR('Mută la altă oră'),'<div class="field"><label class="ux">'+esc(TR('Data'))+'</label><input type="date" id="tkMD" value="'+esc(t.d||today())+'"></div><div class="al2"><div class="field"><label class="ux">'+esc(TR('Început'))+'</label><input type="time" id="tkMS" value="'+esc(t.s)+'"></div><div class="field"><label class="ux">'+esc(TR('Sfârșit (opțional)'))+'</label><input type="time" id="tkME" value="'+esc(t.e)+'"></div></div>'+alBox('tkMA',t),
  function(){t.d=$('tkMD').value||'';t.s=$('tkMS').value||'';t.e=$('tkME').value||'';alArm(t,!!($('tkMA')&&$('tkMA').checked));tkSave();rr()});alWire('tkMA','tkMS')}
