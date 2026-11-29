@@ -9,7 +9,7 @@
    show(li,btn,{fd:f.id});return}
   var n=findN(li.dataset.id);if(!n||n.del)return;
   try{nShP=!(n.lock&&!n._key)?nSharePrep(n):null}catch(_){nShP=null}
-  $('lpBox').innerHTML=(n.lock?'':'<button data-a="nren">'+esc(TR('📛 Redenumește'))+'</button>')+'<button data-a="nmv">'+esc(TR('📦 Mută'))+'</button><button data-a="rcol">'+esc(TR('🎨 Culoare'))+'</button><button data-a="nshr">'+SH_SVG+' Share</button>'+(n.lock?'<button data-a="nunl">'+esc(TR('🔓 Deblochează'))+'</button>':'<button data-a="nlock">'+esc(TR('🔒 Blochează'))+'</button>')+'<button data-a="ndel" class="dng">'+esc(TR('🗑 Șterge'))+'</button>';
+  $('lpBox').innerHTML=(n.lock?'':'<button data-a="nren">'+esc(TR('📛 Redenumește'))+'</button>')+'<button data-a="nmv">'+esc(TR('📦 Mută'))+'</button><button data-a="rcol">'+esc(TR('🎨 Culoare'))+'</button>'+(n.lock?'':'<button data-a="nlbl">'+esc(TR('🏷 Etichete'))+'</button>')+'<button data-a="nshr">'+SH_SVG+' Share</button>'+(n.lock?'<button data-a="nunl">'+esc(TR('🔓 Deblochează'))+'</button>':'<button data-a="nlock">'+esc(TR('🔒 Blochează'))+'</button>')+'<button data-a="ndel" class="dng">'+esc(TR('🗑 Șterge'))+'</button>';
   show(li,btn,{note:true})};
  function renameNote(n){var it=null,t=String(n.text||'').split('\n'),i=0;while(i<t.length&&!t[i].trim())i++;var cur=(t[i]||'').trim();
   jvPrompt(TR('Redenumește'),cur,function(nm){nm=String(nm||'').trim().replace(/\s*\n\s*/g,' ');if(!nm||nm===cur)return;var m=findN(n.id);if(!m)return;saveNotes();
