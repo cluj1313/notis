@@ -23,14 +23,9 @@ $('lpMenu').addEventListener('click',function(e){var c=lpCur;if(!c||!c.spx||lpJu
  if(a==='newn'){fullNew();return}if(a==='news'){sepNew();return}if(!n)return;
  if(a==='ren'){jvPrompt(TR('Redenumește'),String(n.text||'').trim(),function(v){v=String(v||'').trim();if(!v)return;n.text=v;n.updatedAt=new Date().toISOString();saveNotes();renderNotes()});return}
  if(a==='col'){var l2=q('#notesList .nsep[data-id="'+id+'"]');if(l2)sepPal(l2);return}
- if(a==='mv'){ndModeOn(id);return}
+ if(a==='mv'){toast(TR('Ține apăsat și trage'));return}
  if(a==='del'){ask(TR('Ștergi separatorul?'),function(){n.del=new Date().toISOString();saveNotes();renderNotes();toast(TR('Mutată în coș'))})}},true);
-/* long-press on a separator → its menu (selection mode and drag mode keep the normal behaviour); tap does not open the editor */
-var T=null;function cancel(){if(T){clearTimeout(T.t);T=null}}
-document.addEventListener('pointerdown',function(e){cancel();var li=e.target.closest&&e.target.closest('#notesList .nsep');if(!li||e.target.closest('.fdots')||nTrash||document.body.classList.contains('ndmode')||(typeof selOn==='function'&&selOn()))return;
- e.stopPropagation();lpJust=false;try{lpCancel()}catch(_){}T={x:e.clientX,y:e.clientY,id:e.pointerId,t:setTimeout(function(){T=null;try{if(navigator.vibrate)navigator.vibrate(20)}catch(_){}lpJust=true;lpUnsel();ndModeOn(li.dataset.id)},LP_MS)}},true);
-document.addEventListener('pointermove',function(e){if(T&&e.pointerId===T.id&&Math.hypot(e.clientX-T.x,e.clientY-T.y)>10)cancel()},true);
-document.addEventListener('pointerup',function(e){if(T&&e.pointerId===T.id)cancel()},true);document.addEventListener('pointercancel',cancel,true);
+/* v262: a separator moves like a Parole row (hold, then drag — core.js). Tap still does not open an editor. */
 document.addEventListener('click',function(e){var li=e.target.closest&&e.target.closest('#notesList .nsep');if(!li||e.target.closest('.fdots')||nTrash)return;if(typeof selOn==='function'&&selOn())return;e.stopPropagation();e.preventDefault()},true);
 document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('#notesList .nsep'))e.preventDefault()},true);
 

@@ -60,9 +60,11 @@
  function drTick(){if(!dr)return;var sc=dr.sc,R=sc===document.scrollingElement?{top:0,bottom:innerHeight}:sc.getBoundingClientRect(),v=0;if(dr.cy<R.top+44)v=-Math.ceil((R.top+44-dr.cy)/4);else if(dr.cy>R.bottom-44)v=Math.ceil((dr.cy-R.bottom+44)/4);if(v){var b=sc.scrollTop;sc.scrollTop+=v;if(sc.scrollTop!==b)drPlace()}dr.raf=requestAnimationFrame(drTick)}
  lib.addEventListener('pointerdown',function(e){var h=e.target.closest('.tbh');if(!h||dr)return;e.preventDefault();var li=h.closest('.tbr'),ul=li.parentNode;try{h.setPointerCapture(e.pointerId)}catch(_){}var r=li.getBoundingClientRect();dr={li:li,ul:ul,pid:e.pointerId,cy:e.clientY,off:e.clientY-r.top,sc:scP(ul)};li.classList.add('drg');document.documentElement.classList.add('tbdrag');dr.raf=requestAnimationFrame(drTick)});
  lib.addEventListener('pointermove',function(e){if(!dr||e.pointerId!==dr.pid)return;e.preventDefault();dr.cy=e.clientY;drPlace()},{passive:false});
- document.addEventListener('touchmove',function(e){if(dr)e.preventDefault()},{passive:false});
+ document.addEventListener('touchmove',function(e){if(!dr||!e.touches.length)return;if(e.cancelable)e.preventDefault();dr.cy=e.touches[0].clientY;drPlace()},{passive:false});
  function end(e){if(!dr||e&&e.pointerId!==undefined&&e.pointerId!==dr.pid)return;cancelAnimationFrame(dr.raf);var li=dr.li,ul=dr.ul;li.style.transform='';li.classList.remove('drg');document.documentElement.classList.remove('tbdrag');[].forEach.call(ul.children,function(x){x.style.transition='';x.style.transform=''});dr=null;var ids=[].map.call(ul.children,function(x){return x.dataset.id}).filter(function(x){return x&&x.indexOf('x:')!==0});var old=noteTabs.filter(function(t){return ids.indexOf(t.id)>=0}).map(function(t){return t.id});if(ids.join()!==old.join()){ntApplyOrder(ids);commit()}}
- lib.addEventListener('pointerup',end);lib.addEventListener('pointercancel',end);
+ lib.addEventListener('pointerup',end);lib.addEventListener('pointercancel',function(e){if(e.pointerType==='touch')return;end(e)});
+ document.addEventListener('touchend',function(){if(dr)end()});
+ document.addEventListener('touchcancel',function(){if(dr)end()});
  /* PIN lock */
  function pinMake(pl){if(!window.crypto||!crypto.subtle){toast(TR('Criptarea nu e disponibilă aici'));return}
   function s1(msg){pinShow({len:pl,title:TR('Alege un PIN pentru Bibliotecă'),msg:msg,done:function(p1){setTimeout(function(){s2(p1)},0);return true}})}

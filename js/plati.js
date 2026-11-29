@@ -335,24 +335,35 @@ function libEdit(l,k){var isNew=!k,it=null;if(!isNew){var L=libLists()[l];it=L.f
  $('spN').value=isNew?'':it.name;setTimeout(function(){$('spN').focus()},80)}
 document.addEventListener('input',function(e){var t=e.target;if(!t.classList||!t.classList.contains('lbta'))return;var it=t.closest('.lbit'),l=t.closest('.lbsec').dataset.l,inf=libInfo(l,it.dataset.k,1);if(!inf)return;if(t.value.trim())inf[t.dataset.f]=t.value;else delete inf[t.dataset.f];t.style.height='auto';t.style.height=t.scrollHeight+'px';clearTimeout(t._sv);t._sv=setTimeout(function(){LS.set('ns_med',MED)},300)});
 document.addEventListener('focusout',function(e){if(e.target.classList&&e.target.classList.contains('lbta'))LS.set('ns_med',MED)});
-/* long-press on a library row: ~0.55s = menu (rename/delete); in manual order ~1.55s = drag to reorder */
-var LB={};function lbEnd(){clearTimeout(LB.t1);clearTimeout(LB.t2)}
-document.addEventListener('pointerdown',function(e){var hd=e.target.closest&&e.target.closest('#spView .mdlib .lbhd');if(LB.drag)return;LB={};if(!hd)return;var it=hd.closest('.lbit'),man=MED.lo.az===0;LB.it=it;LB.x=e.clientX;LB.y=e.clientY;
- LB.t1=setTimeout(function(){LB.lp=1;try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}if(!man){LB.sup=1;libEdit(it.closest('.lbsec').dataset.l,it.dataset.k)}},550);
- if(man)LB.t2=setTimeout(function(){LB.drag=1;LB.lp=0;it.classList.add('lbdrag');try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(_){}},1550)});
-document.addEventListener('pointermove',function(e){if(!LB.it)return;if(LB.drag){e.preventDefault();lbMove(e.clientX,e.clientY);return}
- if(Math.abs(e.clientX-LB.x)+Math.abs(e.clientY-LB.y)>8){lbEnd();LB.lp=0;LB.it=null}},{passive:false});
-function lbMove(x,y){var el=document.elementFromPoint(x,y),o=el&&el.closest('.lbit');if(!o||o===LB.it||o.parentNode!==LB.it.parentNode)return;var r=o.getBoundingClientRect();o.parentNode.insertBefore(LB.it,y<r.top+r.height/2?o:o.nextSibling)}
-document.addEventListener('touchmove',function(e){if(!LB.drag||!LB.it)return;if(e.cancelable)e.preventDefault();var p=e.touches[0];if(p)lbMove(p.clientX,p.clientY)},{passive:false});
-['touchend','touchcancel'].forEach(function(t){document.addEventListener(t,function(){if(LB.drag&&LB.it&&!(event.touches&&event.touches.length))lbDrop()})});
-function lbDrop(){lbEnd();var it=LB.it;it.classList.remove('lbdrag');var l=it.closest('.lbsec').dataset.l,ks=[].map.call(it.parentNode.querySelectorAll(':scope>.lbit'),function(x){return x.dataset.k});MED.lo[l]=ks;
-  if(l==='a')MED.alt.sort(function(a,b){return ks.indexOf(a.id)-ks.indexOf(b.id)});LS.set('ns_med',MED);LB={sup:1};setTimeout(function(){LB.sup=0;spRender()},30)}
-['pointerup','pointercancel'].forEach(function(t){document.addEventListener(t,function(e){if(!LB.it)return;
- if(LB.drag){if(t==='pointercancel'&&e.pointerType==='touch')return;lbDrop();return}lbEnd();var it=LB.it;
- if(0){var l=it.closest('.lbsec').dataset.l,ks=[].map.call(it.parentNode.querySelectorAll(':scope>.lbit'),function(x){return x.dataset.k});MED.lo[l]=ks;
-  if(l==='a')MED.alt.sort(function(a,b){return ks.indexOf(a.id)-ks.indexOf(b.id)});LS.set('ns_med',MED);LB={sup:1};setTimeout(function(){LB.sup=0;spRender()},30);return}
- if(LB.lp&&t==='pointerup'&&MED.lo.az===0){LB={sup:1};libEdit(it.closest('.lbsec').dataset.l,it.dataset.k);return}
- LB.it=null})});
+/* v262: library row — hold ~0.45s then drag (manual order), same gesture as Parole. Not manual: that hold opens the row. pointercancel was clearing the old 1.55s timer. */
+var LB={};
+(function(){var lt=null,raf=0,lastY=0;
+ function scOf(el){var n=el&&el.parentNode;while(n&&n!==document.body){var o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight+2)return n;n=n.parentNode}return $('notesPg')}
+ function sY(){return LB.sc?LB.sc.scrollTop:0}
+ function tr(){var d=lastY-LB.y0+(sY()-LB.s0);LB.it.style.transform='translateY('+d+'px)';return d}
+ function rows(){return LB.it?[].slice.call(LB.it.parentNode.querySelectorAll(':scope>.lbit')):[]}
+ function begin(it){LB.drag=1;LB.lp=0;LB.it=it;LB.moved=0;LB.sc=scOf(it);LB.y0=lastY;LB.s0=LB.sc?LB.sc.scrollTop:0;it.classList.add('lbdrag','lbrdrg');if(it.parentNode)it.parentNode.classList.add('lbrdon');LB.sup=1;try{navigator.vibrate&&navigator.vibrate(20)}catch(_){}}
+ function place(){if(!LB.drag||!LB.it)return;var d=tr(),L=rows(),i=L.indexOf(LB.it),nx=L[i+1],pv=L[i-1];
+  if(d>0&&nx&&d>nx.offsetHeight/2){var o=LB.it.offsetTop;LB.it.parentNode.insertBefore(nx,LB.it);LB.y0+=LB.it.offsetTop-o;tr();LB.moved=1}
+  else if(d<0&&pv&&-d>pv.offsetHeight/2){var o2=LB.it.offsetTop;LB.it.parentNode.insertBefore(LB.it,pv);LB.y0+=LB.it.offsetTop-o2;tr();LB.moved=1}}
+ function auto(){raf=0;if(!LB.drag)return;var sc=LB.sc,top=sc?sc.getBoundingClientRect().top:0,bot=sc?sc.getBoundingClientRect().bottom:innerHeight,z=70,v=0;
+  if(lastY<top+z)v=-Math.ceil((top+z-lastY)/4);else if(lastY>bot-z)v=Math.ceil((lastY-(bot-z))/4);
+  if(v){v=Math.max(-16,Math.min(16,v));var o=sY();if(sc)sc.scrollTop=o+v;if(sY()!==o)place();raf=requestAnimationFrame(auto)}}
+ function st(e,x,y){if(LB.drag)return;var t=e.target;if(!t.closest||t.closest('button,textarea,input,a'))return;var hd=t.closest('#spView .mdlib .lbhd');if(!hd)return;var it=hd.closest('.lbit');if(!it)return;lastY=y;var man=MED.lo.az===0;
+  lt={x:x,y:y,it:it,man:man,t:setTimeout(function(){var z=lt;lt=null;if(!z||!z.it.isConnected)return;if(z.man)begin(z.it);else{LB.sup=1;LB.lp=1;try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}libEdit(z.it.closest('.lbsec').dataset.l,z.it.dataset.k);setTimeout(function(){LB.sup=0},600)}},450)}}
+ function mv(e,x,y){if(lt){if(Math.abs(x-lt.x)>8||Math.abs(y-lt.y)>8){clearTimeout(lt.t);lt=null}return}if(!LB.drag)return;if(e.cancelable)e.preventDefault();lastY=y;place();if(!raf)raf=requestAnimationFrame(auto)}
+ function en(e){if(lt){clearTimeout(lt.t);lt=null;return}if(!LB.drag||!LB.it)return;var it=LB.it,moved=LB.moved,man=MED.lo.az===0,cancel=e&&e.type==='touchcancel';if(raf)cancelAnimationFrame(raf);
+  it.classList.remove('lbdrag','lbrdrg');if(it.parentNode)it.parentNode.classList.remove('lbrdon');it.style.transform='';
+  if(moved){var l=it.closest('.lbsec').dataset.l,ks=[].map.call(it.parentNode.querySelectorAll(':scope>.lbit'),function(x){return x.dataset.k});MED.lo[l]=ks;if(l==='a')MED.alt.sort(function(a,b){return ks.indexOf(a.id)-ks.indexOf(b.id)});LS.set('ns_med',MED);LB={sup:1};setTimeout(function(){LB.sup=0},600);return}
+  LB={sup:1};if(man&&!cancel)libEdit(it.closest('.lbsec').dataset.l,it.dataset.k);setTimeout(function(){LB.sup=0},600)}
+ document.addEventListener('touchstart',function(e){if(e.touches.length===1)st(e,e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+ document.addEventListener('touchmove',function(e){if(e.touches.length)mv(e,e.touches[0].clientX,e.touches[0].clientY)},{passive:false});
+ document.addEventListener('touchend',en);document.addEventListener('touchcancel',en);
+ document.addEventListener('mousedown',function(e){if(e.button===0)st(e,e.clientX,e.clientY)});
+ document.addEventListener('mousemove',function(e){mv(e,e.clientX,e.clientY)});
+ document.addEventListener('mouseup',en);
+ document.addEventListener('contextmenu',function(e){if((LB.drag||lt)&&e.target.closest&&e.target.closest('#spView .mdlib .lbit'))e.preventDefault()});
+})();
 /* v232: share of an alternative (name + info fields) as text; opened from the row ⋮ menu */
 function lashDo(k){var al0=MED.alt.filter(function(x){return x.id===k})[0];if(!al0)return;var ii=al0.info||{},tx=[al0.name].concat(LFA.filter(function(f){return ii[f[0]]}).map(function(f){return TR(f[1])+':\n'+ii[f[0]]})).join('\n\n'),fb=function(){try{navigator.clipboard.writeText(tx).then(function(){toast(TR('Copiat'))},function(){toast(TR('Copiat'))})}catch(_){toast(tx)}};
   try{if(window.NotisNative&&NotisNative.shareText){NotisNative.shareText(tx,al0.name);return}}catch(_){}if(navigator.share)navigator.share({title:al0.name,text:tx}).catch(function(x){if(!x||x.name!=='AbortError')fb()});else fb()}
