@@ -1811,7 +1811,21 @@ label.chk.alsil{display:flex!important;flex-direction:row-reverse;align-items:ce
 #notesPg.tsF #nfText,#notesPg.tsF #nfTitle,#notesPg.tsF #nfItems .cit,#notesPg.tsF #nfBlocks .nbt,#notesPg.tsF #nfView{font-size:var(--tsfs)!important}
 #notesPg.tsC #nfText,#notesPg.tsC #nfTitle,#notesPg.tsC #nfItems .cit,#notesPg.tsC #nfBlocks .nbt,#notesPg.tsC #nfView{color:var(--tsc)!important}
 #notesPg.tsL #nfText,#notesPg.tsL #nfTitle,#notesPg.tsL #nfItems .cit,#notesPg.tsL #nfBlocks .nbt,#notesPg.tsL #nfView{line-height:var(--tslh)!important}
-#notesList .nlbs .nlb{font-family:"Oswald",Roboto,system-ui,sans-serif!important;font-weight:300!important;font-size:12px!important;letter-spacing:.06em;text-transform:uppercase;line-height:1.15;padding:3px 10px 2px;border-radius:999px;max-width:170px;text-shadow:none;color:#fff}
+#notesList .nlbs .nlb{font-family:"Oswald",Roboto,system-ui,sans-serif!important;font-weight:300!important;font-size:12px!important;letter-spacing:.06em;text-transform:uppercase;line-height:1.15;padding:3px 10px 2px;border-radius:999px;max-width:170px;text-shadow:none;color:var(--lk,#fff)!important;-webkit-text-fill-color:var(--lk,#fff)!important}
+#lbModal .lbdot{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.35);padding:0;cursor:pointer}
+#lbModal .lbdot.cur{box-shadow:0 0 0 2px #fff}
+#lbModal .lbcsw{display:block;width:100%;margin:8px 0 0;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:300;cursor:pointer}
+#lbModal .lbpick{margin-top:8px;padding:10px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12)}
+#lbModal .lbgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+#lbModal .lbgrid button{width:100%;aspect-ratio:1;border-radius:6px;border:1px solid rgba(255,255,255,.2);padding:0;cursor:pointer}
+#lbModal .lbgrid button.cur{box-shadow:0 0 0 2px #fff}
+#lbModal .lbprow{display:flex;align-items:center;gap:8px;margin-top:10px}
+#lbModal #lbCustom{flex:none;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;padding:6px 10px;font:inherit}
+#lbModal #lbHex{width:42px;height:32px;padding:0;border:0;background:none;cursor:pointer}
+#lbModal .lbop{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px}
+#lbModal .lbop input{flex:1}
+#lbModal .lbop b{min-width:42px;text-align:right;font-weight:300}
+
 
 #notesPg.tsC #notesList .note .t,#notesPg.tsC #notesList .t,#notesPg.tsC #notesList .note .nts,#notesPg.tsC #spView :is(.ux,.spnm,.mddl,.spgnm,.mdnm,.pwt,.pwi,.lbf,.lbfh,.spmd,.spma,p,li,td,label,.t,[class^=cr] span,[class^=qr] span,[class^=sh] span){color:var(--tsc)!important}
 #notesPg.tsL #notesList .note .t,#notesPg.tsL #notesList .t,#notesPg.tsL #spView :is(.ux,.spnm,.mddl,.spgnm,.mdnm,.pwt,.pwi,.lbf,.lbfh,.spmd,.spma,p,li,td,label,.t,[class^=cr] span,[class^=qr] span,[class^=sh] span){line-height:var(--tslh)!important}
