@@ -405,7 +405,7 @@ window.medSnap=function(){var t=(noteTabs.filter(function(x){return x.kind==='me
 var fired={},boot=Date.now();
 function medTick(){if(DEMO)return;var now=Date.now();try{if(noteTabs.some(function(t){return t.kind==='util'})&&utRoll())spRender()}catch(_){}
  Object.keys(MED.snz||{}).forEach(function(k){var z=MED.snz[k];if(z&&z.at<=now){delete MED.snz[k];LS.set('ns_med',MED);if(now-z.at<5*60000)try{alFire({id:k+'-z',text:z.text,med:1},null)}catch(_){}}});
- medAlarms().forEach(function(a){if(a.snz)return;var last=a.prev!==undefined?a.prev:a.at-a.rep*60000;if(last>boot&&now-last<5*60000&&!fired[a.id+last]){fired[a.id+last]=1;try{alFire({id:a.id,text:a.text,med:1},null)}catch(_){}}})}
+ medAlarms().forEach(function(a){if(a.snz)return;var last=a.prev!==undefined?a.prev:a.at-a.rep*60000;if(!(last>boot&&now-last<5*60000)||fired[a.id+last])return;fired[a.id+last]=1;try{if(window.NotisNative&&NotisNative.alarmHandled){var h=JSON.parse(NotisNative.alarmHandled(String(a.id))||'{}');if((h.fired&&h.fired>=last-120000)||(h.snz&&h.snz>now))return}}catch(_){}try{alFire({id:a.id,text:a.text,med:1},null)}catch(_){}});}
 setInterval(medTick,15000);
 /* ---- render into the notes page ---- */
 document.addEventListener('click',function(e){var v=$('spView');if(!v||!v.contains(e.target))return;var gh=e.target.closest('.sput .spghd');if(gh){e.stopPropagation();var gk=gh.parentNode.dataset.g;UT.gopen=UT.gopen||{};UT.gopen[gk]=UT.gopen[gk]?0:1;if(!UT.gopen[gk])delete UT.gopen[gk];utSave();spRender();return}var sb=e.target.closest('.utsub button');if(sb){e.stopPropagation();UT.sub=sb.dataset.v==='firm'?'firm':'home';utSave();spRender();return}

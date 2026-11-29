@@ -1171,13 +1171,18 @@ var alRingA=null;function alRing(on){var k=(cfg.alSnd&&cfg.alSnd.k)||'default';t
 function alBeep(on){clearInterval(alBeepT);alBeepT=null;if(on&&window.NotisNative&&window.alNatMode&&alNatMode()!==0){alRing(false);/* v183: phone on silent/vibrate (and no 'Sună și în modul silențios'): no sound; vibrate only on vibrate */if(alNatMode()===1){var vb=function(){try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(_){}};vb();alBeepT=setInterval(vb,1500);setTimeout(function(){clearInterval(alBeepT)},60000)}return}var cus=alRing(on);if(!on)return;var one=function(){try{if(cus)throw 0;unlockAudio();if(!actx)return;var t0=actx.currentTime;[0,.25,.5].forEach(function(o){var g=actx.createGain(),os=actx.createOscillator();os.type='square';os.frequency.value=880;g.gain.setValueAtTime(.0001,t0+o);g.gain.exponentialRampToValueAtTime(Math.max(.0002,.25*(window.alG?alG():.36)),t0+o+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+o+.18);os.connect(g);g.connect(actx.destination);os.start(t0+o);os.stop(t0+o+.2)})}catch(_){}
  try{if(navigator.vibrate)navigator.vibrate([400,200,400])}catch(_){}};one();alBeepT=setInterval(one,1500)}
 function alShow(){if(alCur||!alQueue.length)return;alCur=alQueue.shift();$('alfTask').textContent=alCur.text;$('alFire').classList.add('show');alBeep(true)}
-function alFire(t,r){if(t.lock)t={id:t.id,text:t.ltitle||TR('Notiță blocată')};alQueue.push({r:r,text:t.text,med:t.med?t.id:null});alShow();
- var _nt=window.ntSplit?ntSplit(t.text):{t:'⏰ Notis',b:String(t.text||'')};/* v181: alarm due at app start fired before ntSplit existed → threw, alarm never cleared → re-rang every 15 s */try{if(window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.showNotification(_nt.t,{body:_nt.b,tag:'jv-al-'+t.id,renotify:true,requireInteraction:true,vibrate:[400,200,400],icon:'icons/icon-192.png'});else new Notification(_nt.t,{body:_nt.b})}).catch(function(){})}catch(_){}}
+function alNotify(t){var _nt=window.ntSplit?ntSplit(t.text):{t:'⏰ Notis',b:String(t.text||'')};var data={id:String(t.id||''),text:String(t.text||''),med:t.med?String(t.id||t.med):''};var acts=[{action:'s10',title:'10'},{action:'s20',title:'20'},{action:'s30',title:'30'},{action:'stop',title:'STOP'}];
+ try{if(window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.showNotification(_nt.t,{body:_nt.b||_nt.t,tag:'jv-al-'+t.id,renotify:true,requireInteraction:true,vibrate:[400,200,400],icon:'icons/icon-192.png',actions:acts,data:data});else new Notification(_nt.t,{body:_nt.b})}).catch(function(){})}catch(_){}}
+function alFire(t,r){if(t.lock)t={id:t.id,text:t.ltitle||TR('Notiță blocată')};alQueue.push({r:r,text:t.text,med:t.med?t.id:null});alShow();alNotify(t)}
 /* v181: snooze 10 / 20 / 30 min (true = 10, legacy) */
-function alStop(snooze){alBeep(false);$('alFire').classList.remove('show');var c=alCur;alCur=null;var mn=snooze===20||snooze===30?snooze:10,ms=mn*60000,tm=mn===20?TR('Amânat 20 min'):mn===30?TR('Amânat 30 min'):TR('Amânat 10 min');
+function alStop(snooze){alBeep(false);try{if(window.NotisNative&&NotisNative.ringStop)NotisNative.ringStop()}catch(_){} $('alFire').classList.remove('show');var c=alCur;alCur=null;var mn=snooze===20||snooze===30?snooze:10,ms=mn*60000,tm=mn===20?TR('Amânat 20 min'):mn===30?TR('Amânat 30 min'):TR('Amânat 10 min');
  if(c&&snooze&&c.med&&window.medSnooze){medSnooze(c.med,c.text,mn);toast(tm)}
  else if(c&&snooze){var t=alGet(c.r);if(t){var at=Date.now()+ms;if(!t.alarm)t.alarm={at:at,rep:0,until:null};t.alarm.snz=at;alPersist(c.r);alSchedule(t);toast(tm)}}
- setTimeout(alShow,300)}
+ try{saveNotes(true)}catch(_){}setTimeout(alShow,300)}
+function nsAlAct(e){var d=e.data||{};if(!d||d.type!=='notis-al')return;var act=d.action||'';if(act!=='stop'&&act!=='s10'&&act!=='s20'&&act!=='s30')return;
+ try{alBeep(false);if(window.NotisNative&&NotisNative.ringStop)NotisNative.ringStop();$('alFire').classList.remove('show');alCur=null}catch(_){}
+ if(act!=='stop'){var mn=act==='s30'?30:act==='s20'?20:10;if(d.med&&window.medSnooze)medSnooze(d.med,d.text||'',mn);else{var n=typeof findN==='function'?findN(d.id):null;if(n){var at=Date.now()+mn*60000;if(!n.alarm)n.alarm={at:at,rep:0,until:null};n.alarm.snz=at;try{alSchedule(n)}catch(_){}}}}
+ try{saveNotes(true)}catch(_){}}
 /* v183: in the Android app the native alarm rings when Notis is in the background; the in-page check must not ring the same occurrence again (after a snooze from the notification it rang a 2nd time on app open) */
 function alNatDone(t,nx,now){try{if(!(window.NotisNative&&NotisNative.alarmHandled))return false;if(document.hidden)return true;var h=JSON.parse(NotisNative.alarmHandled(String(t.id))||'{}');if(h.snz&&h.snz>now)return true;if(h.fired&&h.fired>=nx-120000)return true}catch(_){}return false}
 function alCheck(){var now=Date.now(),chg=[];alAll().forEach(function(e){var t=e.o,a=t.alarm;if(!a||!a.at)return;
@@ -2812,12 +2817,14 @@ var n=findN(c.n),now=new Date().toISOString();
   if(ch){saveNotes();renderNotes();open=fullId&&findN(fullId);if(open){if(open.type==='check')chkRender();else if(open.type==='mix')mRender();try{edState()}catch(_){}}}
   push();try{N.ackPending(p.length)}catch(_){}}finally{syncing=false}}
  /* native alarms ring via Android notifications; the in-page ring only while the app is on screen */
- var af=alFire;alFire=function(){if(document.visibilityState==='hidden')return;return af.apply(this,arguments)};
+ var af=alFire;alFire=function(t){if(document.visibilityState==='hidden'){try{alNotify(t)}catch(_){}return}return af.apply(this,arguments)};
  var ac=alCheck;alCheck=function(){try{sync()}catch(_){}return ac.apply(this,arguments)};
  window.NotisApp={launch:function(u){nsLaunch(u)},sync:sync};
  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')sync();else push()});
  var th=thApply;thApply=function(){var r=th.apply(this,arguments);pushSoon();return r};
- setTimeout(sync,400)})();
+ if(navigator.serviceWorker&&!navigator.serviceWorker._nsAl){navigator.serviceWorker._nsAl=1;navigator.serviceWorker.addEventListener('message',nsAlAct);}
+setTimeout(sync,400)})();
+if(navigator.serviceWorker&&!navigator.serviceWorker._nsAl){navigator.serviceWorker._nsAl=1;navigator.serviceWorker.addEventListener('message',nsAlAct);}
 /* ---------- v57: automatic backups (see NOTIS_AB in the pre-script) ---------- */
 var AB_MAX=5;
 function abIdb(){return new Promise(function(res,rej){var r=indexedDB.open('notis-autobk',1);r.onupgradeneeded=function(){r.result.createObjectStore('b',{keyPath:'id'})};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
