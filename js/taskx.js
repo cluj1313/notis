@@ -206,9 +206,15 @@ window.__tkLPon=function(){var v=tkLP;tkLP=0;return !!v};
 document.addEventListener('tkpv',function(e){var q=e.detail||{},t=q.t&&find(q.t),s=t&&q.s?subOf(t,q.s):null;if(t&&q.p)view(t,s,q.p)});
 window.tkDbg={st:function(){return JSON.parse(JSON.stringify(TK))},set:function(o){TK=tkNorm(o)||{list:[]};tkSave();rr()}};
 window.tkSnap=function(){var ids=noteTabs.filter(function(t){return t.kind==='task'}).map(function(t){return t.id}),o=[];
- (TK.list||[]).forEach(function(x){if(ids.indexOf(x.tab)<0)return;o.push({id:'tk-'+x.id,tab:x.tab,type:'task',title:ttl(x),text:String(x.t||'').slice(0,4000),upd:new Date(x.ts||x.dt||0).toISOString(),d:!!x.done,tk:x.id})});
+ (TK.list||[]).forEach(function(x){if(ids.indexOf(x.tab)<0)return;o.push({id:'tk-'+x.id,tab:x.tab,type:'text',title:ttl(x),text:String(x.t||'').slice(0,4000),upd:new Date(x.ts||x.dt||0).toISOString(),d:!!x.done,tk:x.id})});
  return o};
-(function(){var prev=window.secApply;window.secApply=function(c){if(c&&c.op==='tt'){try{var t=find(c.tk||(c.n||'').replace(/^tk-/,''));if(!t)return false;var want=!!c.d;if(!!t.done===want)return false;t.done=want?1:0;if(want)t.dt=Date.now();else delete t.dt;tkSave();try{rr()}catch(_){}return true}catch(e){return false}}return prev?prev(c):false}})();
+(function(){var prev=window.secApply;function tkOf(c){return find(c.tk||String(c.n||'').replace(/^tk-/,''))}
+window.secApply=function(c){if(c&&String(c.n||'').indexOf('tk-')===0){try{
+ if(c.op==='tt'){var t=tkOf(c);if(!t)return false;var want=!!c.d;if(!!t.done===want)return false;t.done=want?1:0;if(want)t.dt=Date.now();else delete t.dt;tkSave();try{rr()}catch(_){}return true}
+ if(c.op==='en'){var t2=tkOf(c);if(!t2)return false;var tx=String(c.text||'').replace(/\r\n?/g,'\n').replace(/[ \t]+$/gm,'').replace(/^\s*\n/,'').replace(/\s+$/,'').slice(0,2000);if(!tx.trim())return false;if(tx===t2.t)return true;t2.t=tx;tkSave();try{rr()}catch(_){}return true}
+ if(c.op==='dn'){var t3=tkOf(c);if(!t3)return false;delTask(t3);return true}
+}catch(e){return false}}
+return prev?prev(c):false}})();
 })();
 /* v206: robust photo-chip tap (2.23.6 phone report: tapping a named photo row did not open the viewer).
    Opens on a short pointer tap itself (no dependence on the synthetic click, which a WebView can drop after a
