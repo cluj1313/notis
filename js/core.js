@@ -2605,12 +2605,12 @@ bgkApply(LS.get('ns_bgk',0));$('sBgk').addEventListener('input',function(){bgkAp
  window.spApply=function(d){var r=a&&a.apply(this,arguments);try{if(d&&d.ns_tabst){LS.set('ns_tabst',d.ns_tabst);ap(d.ns_tabst)}}catch(_){}return r}}
  wrap();if(!window.spCollect||!window.spCollect._v90)window.addEventListener('load',wrap)})();
 /* v100: Setări → Design → Font (bundled OFL woff2 in fonts/, offline; scripts a font lacks fall back to the phone font). Key ns_font: mirrored to native prefs, included in backups. */
-(function(){var R=document.documentElement,FN=[['sys','Fontul telefonului',''],['oswald','Oswald','"Oswald"'],['barlow','Barlow Condensed','"Barlow Condensed"'],['inter','Inter','"Inter"'],['nunito','Nunito','"Nunito"'],['lora','Lora','"Lora"'],['cinzel','Cinzel','"NsCinzel"']];
+(function(){var R=document.documentElement,FN=[['sys','Fontul telefonului',''],['oswald','Oswald','"Oswald"'],['barlow','Barlow Condensed','"Barlow Condensed"'],['inter','Inter','"Inter"'],['nunito','Nunito','"Nunito"'],['lora','Lora','"Lora"'],['oslight','Oswald Light','"Oswald"']];
  var PV='Notis — Aa Bb 123 · ăâîșț ĂÂÎȘȚ · Жж Щщ · Ωω';
  function f(v){for(var i=0;i<FN.length;i++)if(FN[i][0]===v)return FN[i];return FN[0]}
  function ap(v){var x=f(v);if(x[0]==='sys'){R.removeAttribute('data-font');R.style.removeProperty('--uifont')}else{R.setAttribute('data-font',x[0]);R.style.setProperty('--uifont',x[2])}
-  var row=document.getElementById('fontRow');if(row)[].forEach.call(row.children,function(b){b.classList.toggle('on',b.dataset.f===x[0])});var pv=document.getElementById('fontPv');if(pv)pv.style.fontFamily=(x[2]?x[2]+',':'')+'Roboto,system-ui,sans-serif'}
- var row=document.getElementById('fontRow');if(row){row.innerHTML=FN.map(function(x){var st=' style="font-family:'+(x[2]?x[2].replace(/"/g,"'")+',':'')+'Roboto,system-ui,sans-serif"';return '<button type="button" class="fnc" data-f="'+x[0]+'"'+st+'><span class="ux">'+(x[0]==='sys'?TR(x[1]):x[1])+'</span><small class="ux">Aa ăâîșț Жж</small></button>'}).join('');
+  var row=document.getElementById('fontRow');if(row)[].forEach.call(row.children,function(b){b.classList.toggle('on',b.dataset.f===x[0])});var pv=document.getElementById('fontPv');if(pv){pv.style.fontFamily=(x[2]?x[2]+',':'')+'Roboto,system-ui,sans-serif';pv.style.fontWeight=x[0]==='oslight'?'300':''}}
+ var row=document.getElementById('fontRow');if(row){row.innerHTML=FN.map(function(x){var st=' style="font-family:'+(x[2]?x[2].replace(/"/g,"'")+',':'')+'Roboto,system-ui,sans-serif'+(x[0]==='oslight'?';font-weight:300':'')+'"';return '<button type="button" class="fnc" data-f="'+x[0]+'"'+st+'><span class="ux">'+(x[0]==='sys'?TR(x[1]):x[1])+'</span><small class="ux">Aa ăâîșț Жж</small></button>'}).join('');
   document.getElementById('fontPv').textContent=PV;
   row.addEventListener('click',function(e){var b=e.target.closest('.fnc');if(!b)return;LS.set('ns_font',b.dataset.f);ap(b.dataset.f)})}
  window.fontApply=ap;ap(LS.get('ns_font','sys'));
