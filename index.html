@@ -2163,6 +2163,27 @@ html.norg #noteFab,#noteFab{padding:0!important;font-size:0!important;line-heigh
 :root #noteFab,:root[data-theme] #noteFab,:root:not([data-theme]) #noteFab,html.norg #noteFab{background:#05080c!important;background-image:none!important;border:1px solid rgba(176,182,190,.28)!important;box-shadow:none!important}
 #notesList .fdots,.nfo .fdots,.spsep .fdots{color:rgba(255,255,255,.22)!important}
 #notesList .fdots:active,.nfo .fdots:active,.spsep .fdots:active{color:rgba(255,255,255,.7)!important;background:transparent!important}
+#tsMenu{width:min(340px,calc(100vw - 20px));max-height:min(86vh,680px);overflow:auto}
+#tsMenu .tsgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:6px 0 8px}
+#tsMenu .tsgrid button{width:100%;aspect-ratio:1;border-radius:6px;border:1px solid rgba(255,255,255,.22);padding:0;cursor:pointer}
+#tsMenu .tsgrid button.on{box-shadow:0 0 0 2px #fff}
+#tsMenu .tsprow{display:flex;align-items:center;gap:8px;margin-top:4px}
+#tsMenu .tsauto{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.35);padding:0;background:conic-gradient(#fff 0 50%,#18181b 0)}
+#tsMenu .tsauto.on{box-shadow:0 0 0 2px #fff}
+#tsMenu #tsPlus{position:relative;width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:transparent;padding:0;font-size:0;color:#ddd}
+#tsMenu #tsPlus::before,#tsMenu #tsPlus::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;transform:translate(-50%,-50%)}
+#tsMenu #tsPlus::before{width:12px;height:1.5px}
+#tsMenu #tsPlus::after{width:1.5px;height:12px}
+#tsMenu #tsHex{width:44px;height:28px;padding:0;border:0;background:transparent}
+#tsMenu .tsal,#tsMenu .tscl{font-size:12px;opacity:.8}
+#tsMenu .tsop{display:flex;align-items:center;gap:8px;margin:10px 0 6px;font-size:13px}
+#tsMenu .tsop input{flex:1}
+#notesList .note.nsep{position:relative;padding:14px 4px 12px}
+#notesList .nsep .sept{margin:0!important;position:relative;display:flex!important;justify-content:center;align-items:center;width:100%;min-height:26px}
+#notesList .nsep .sept::before{content:""!important;position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;opacity:.55;flex:none;min-width:0;width:auto}
+#notesList .nsep .sept::after{content:none!important;display:none}
+#notesList .nsep .sepp{position:relative;z-index:1;max-width:calc(100% - 36px);margin:0 auto;text-align:center}
+
 
 #noteFab::before{width:16px;height:1.6px}
 #noteFab::after{width:1.6px;height:16px}
