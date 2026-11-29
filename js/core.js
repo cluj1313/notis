@@ -2997,19 +2997,35 @@ document.addEventListener('click',function(e){if(e.target&&e.target.id==='ndDone
   window.spApply=function(d){var r=prevA&&prevA.apply(this,arguments);try{if(d&&'ns_cardbd' in d){LS.set('ns_cardbd',d.ns_cardbd?1:0);cbdApply()}}catch(_){}return r}}}
 )();
 
-/* Upgrade: removable accent ring + adjustable folder icon size (settings sNorg / sFico; keys ns_norg / ns_fico) */
+/* Upgrade: icon-ring ON/OFF + icon size (ns_norg / ns_icos) and folder icon size (ns_fico) */
 (function(){
  function lsNum(k,d){var v=LS.get(k,d);if(v===''||v===null||v===undefined)return d;v=+v;return isFinite(v)?v:d}
- var norgSaved=new WeakMap(),norgObs=null;
- function norgSweep(){if(!document.documentElement.classList.contains('norg'))return;Array.prototype.forEach.call(document.querySelectorAll('*'),function(el){if(!norgSaved.has(el))norgSaved.set(el,{outline:el.style.outline,boxShadow:el.style.boxShadow,filter:el.style.filter});el.style.setProperty('outline','none','important');el.style.setProperty('box-shadow','none','important');el.style.setProperty('filter','none','important')})}
- function norgRestore(){Array.prototype.forEach.call(document.querySelectorAll('*'),function(el){var s=norgSaved.get(el);if(!s)return;if(s.outline)el.style.outline=s.outline;else el.style.removeProperty('outline');if(s.boxShadow)el.style.boxShadow=s.boxShadow;else el.style.removeProperty('box-shadow');if(s.filter)el.style.filter=s.filter;else el.style.removeProperty('filter');norgSaved.delete(el)})}
- function norgApply(){var on=lsNum('ns_norg',0)?1:0;document.documentElement.classList.toggle('norg',on);if(on){norgSweep();if(!norgObs&&window.MutationObserver){norgObs=new MutationObserver(function(){norgSweep()});norgObs.observe(document.documentElement,{childList:true,subtree:true,attributeFilter:['class']})}}else{if(norgObs){norgObs.disconnect();norgObs=null}norgRestore()}var c=$('sNorg');if(c)c.checked=!!on}
- window.norgApply=norgApply;norgApply();
- var nc=$('sNorg');if(nc)nc.addEventListener('change',function(){LS.set('ns_norg',this.checked?1:0);norgApply()});
+ function ringsOff(){return lsNum('ns_norg',0)?1:0}
+ function icoApply(){
+  var off=ringsOff();
+  if(off && LS.get('ns_icos',null)==null)LS.set('ns_icos',125);
+  var v=lsNum('ns_icos',off?125:100);
+  v=Math.max(100,Math.min(160,Math.round(v/5)*5));
+  document.documentElement.classList.toggle('norg',!!off);
+  document.documentElement.style.setProperty('--icos',(v/100).toFixed(3));
+  var box=$('fIco');if(box)box.hidden=!off;
+  var s=$('sIco');if(s&&+s.value!==v)s.value=v;
+  var out=$('vIco');if(out)out.textContent=v+'%';
+  var onB=$('irOn'),offB=$('irOff');
+  if(onB)onB.classList.toggle('on',!off);
+  if(offB)offB.classList.toggle('on',!!off);
+ }
+ function setRings(off){LS.set('ns_norg',off?1:0);if(off&&LS.get('ns_icos',null)==null)LS.set('ns_icos',125);icoApply()}
+ window.norgApply=icoApply;window.icoApply=icoApply;icoApply();
+ var onB=$('irOn'),offB=$('irOff');
+ if(onB)onB.addEventListener('click',function(){setRings(0)});
+ if(offB)offB.addEventListener('click',function(){setRings(1)});
+ var is=$('sIco');
+ if(is){is.addEventListener('input',function(){LS.set('ns_icos',+this.value||125);icoApply()});is.addEventListener('change',function(){LS.set('ns_icos',+this.value||125);icoApply()})}
  function ficoApply(){var v=lsNum('ns_fico',100);v=Math.max(100,Math.min(200,Math.round(v/5)*5));document.documentElement.style.setProperty('--fico',(v/100).toFixed(3));var s=$('sFico');if(s&&+s.value!==v)s.value=v;var out=$('vFico');if(out)out.textContent=v+'%'}
  window.ficoApply=ficoApply;ficoApply();
  var fs=$('sFico');if(fs){fs.addEventListener('input',function(){LS.set('ns_fico',+this.value||100);ficoApply()});fs.addEventListener('change',function(){LS.set('ns_fico',+this.value||100);ficoApply()})}
  var prevC=window.spCollect,prevA=window.spApply;
- if(prevC&&!prevC._notisUpg){window.spCollect=function(){var o=prevC.apply(this,arguments)||{};o.ns_norg=lsNum('ns_norg',0)?1:0;o.ns_fico=lsNum('ns_fico',100);return o};window.spCollect._notisUpg=1;
-  window.spApply=function(d){var r=prevA&&prevA.apply(this,arguments);try{if(d&&'ns_norg' in d){LS.set('ns_norg',d.ns_norg?1:0);norgApply()}if(d&&'ns_fico' in d){LS.set('ns_fico',+d.ns_fico||100);ficoApply()}}catch(_){}return r}}
+ if(prevC&&!prevC._notisUpg){window.spCollect=function(){var o=prevC.apply(this,arguments)||{};o.ns_norg=lsNum('ns_norg',0)?1:0;o.ns_icos=lsNum('ns_icos',125);o.ns_fico=lsNum('ns_fico',100);return o};window.spCollect._notisUpg=1;
+  window.spApply=function(d){var r=prevA&&prevA.apply(this,arguments);try{if(d&&'ns_norg' in d){LS.set('ns_norg',d.ns_norg?1:0)}if(d&&'ns_icos' in d){LS.set('ns_icos',+d.ns_icos||125)}if(d&&('ns_norg' in d||'ns_icos' in d))icoApply();if(d&&'ns_fico' in d){LS.set('ns_fico',+d.ns_fico||100);ficoApply()}}catch(_){}return r}}
 })();
