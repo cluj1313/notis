@@ -2081,6 +2081,12 @@ b,strong,h1,h2,h3,h4,h5,h6,th,dt,summary,legend,caption{font-weight:400}
 <script src="js/v231.js"></script>
 
 <style id="notis-norg-css">
+/* Note titles match the tab/separator face: Oswald Light 300 (weight 400 was picking the thicker 500 cut). */
+#notesList .nfo .t,#notesList .note .t,#notesList .note .npl,#notesList .note.npeek .npk{
+  font-family:"Oswald",Roboto,system-ui,sans-serif!important;
+  font-weight:300!important;
+}
+
 /* The lime/gold ring is a border-box gradient, not a border-color. OFF drops that layer and grows the glyph. */
 html.norg #notesPg .ntop .hb,
 html.norg #noteFull .ntop .hb,
