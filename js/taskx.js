@@ -42,7 +42,9 @@ function cmpAlpha(a,b){var c=ttl(a).localeCompare(ttl(b),'ro',{sensitivity:'base
 function cmpAlarm(a,b){var aa=whenAt(a),bb=whenAt(b),ea=!aa,eb=!bb;if(ea!==eb)return ea?1:-1;if(aa!==bb)return aa-bb;return (a.ts||0)-(b.ts||0)}
 function cmpManual(a,b){var oa=a.ord!=null,ob=b.ord!=null;if(oa&&ob&&a.ord!==b.ord)return a.ord-b.ord;if(oa!==ob)return oa?-1:1;return cmpAlarm(a,b)}
 function cmpOf(m){return m==='alpha'?cmpAlpha:m==='manual'?cmpManual:cmpAlarm}
-window.tkRender=function(){var tab=noteTab,mode=tsort(),L=TK.list.filter(function(x){return x.tab===tab}),u=L.filter(function(x){return !x.done}).sort(cmpOf(mode)),d=L.filter(function(x){return x.done}).sort(function(a,b){return(b.dt||0)-(a.dt||0)});
+function tkOpenVis(mode){mode=mode||tsort();var u=TK.list.filter(function(x){return x.tab===noteTab&&!x.done}).sort(cmpOf(mode));if(mode==='manual')return u;var top=[],mid=[],bot=[];u.forEach(function(x){if(x.edge==='top')top.push(x);else if(x.edge==='bot')bot.push(x);else mid.push(x)});top.sort(function(a,b){return (b.ts||0)-(a.ts||0)});bot.sort(function(a,b){return (a.ts||0)-(b.ts||0)});return top.concat(mid,bot)}
+function tkStampNew(o){var tab=o.tab;if(tsort()==='manual'){var open=TK.list.filter(function(x){return x.tab===tab&&!x.done});if(open.some(function(x){return x.ord==null})){var has=open.filter(function(x){return x.ord!=null}).map(function(x){return x.ord}),n=has.length?Math.max.apply(null,has)+1:0;open.filter(function(x){return x.ord==null}).sort(cmpAlarm).forEach(function(x){x.ord=n++})}}var ords=TK.list.filter(function(x){return x.tab===tab&&!x.done&&x.ord!=null}).map(function(x){return x.ord}),top=typeof addAtTop==='function'&&addAtTop();o.edge=top?'top':'bot';o.ord=ords.length?(top?Math.min.apply(null,ords)-1:Math.max.apply(null,ords)+1):0}
+window.tkRender=function(){var tab=noteTab,mode=tsort(),L=TK.list.filter(function(x){return x.tab===tab}),u=tkOpenVis(mode),d=L.filter(function(x){return x.done}).sort(function(a,b){return(b.dt||0)-(a.dt||0)});
  var h='<div class="tkv'+(mode==='manual'?' tkman':'')+'"><div class="tkhd"><button type="button" class="btn pill tknew" data-ta="new">+ <span class="ux">'+esc(TR('Sarcină nouă'))+'</span></button><button type="button" class="btn pill tksort" data-ta="sort" aria-label="'+esc(TR('Sortare'))+'">'+esc(TR('Sortare'))+'</button></div>';
  if(!L.length)h+='<div class="tkemp ux">'+esc(TR('Nicio sarcină încă. Adaugă una cu ora de început.'))+'</div>';
  function one(x){var s=ord(x.sub);return '<div class="tki'+(x.done?' done':'')+'" data-id="'+esc(x.id)+'">'+row(x,0)+chips(x.ph,x.id)+(x.sub.length?'<div class="tksb">'+s.u.concat(s.d).map(function(q){return '<div class="tksi'+(q.done?' done':'')+'" data-sid="'+esc(q.id)+'">'+row(q,1)+chips(q.ph,x.id,q.id)+'</div>'}).join('')+'</div>':'')+'</div>'}
@@ -60,7 +62,7 @@ function edTask(t){var isNew=!t,x=t||{t:'',d:'',s:'',e:''};
   '<div class="field"><label class="ux">'+esc(TR('Data'))+'</label><input type="date" id="tkD" value="'+esc(x.d||(isNew?today():''))+'"></div>'+
   '<div class="al2"><div class="field"><label class="ux">'+esc(TR('Început'))+'</label><input type="time" id="tkS" value="'+esc(x.s)+'"></div><div class="field"><label class="ux">'+esc(TR('Sfârșit (opțional)'))+'</label><input type="time" id="tkE" value="'+esc(x.e)+'"></div></div>'+alBox('tkA',x);
  var b=X().dOpen(TR(isNew?'Sarcină nouă':'Editează sarcina'),body,function(){var v=$('tkT').value.replace(/\r\n?/g,'\n').replace(/[ \t]+$/gm,'').replace(/^\s*\n/,'').replace(/\s+$/,'');if(!v.trim()){$('tkT').focus();return false}
-  var o=t||{id:tkId('t'),tab:noteTab,done:0,ts:Date.now(),sub:[],ph:[]};o.t=v.slice(0,2000);o.d=$('tkD').value||'';o.s=$('tkS').value||'';o.e=$('tkE').value||'';alArm(o,!!($('tkA')&&$('tkA').checked));if(isNew)TK.list.push(o);tkSave();rr()},
+  var o=t||{id:tkId('t'),tab:noteTab,done:0,ts:Date.now(),sub:[],ph:[]};o.t=v.slice(0,2000);o.d=$('tkD').value||'';o.s=$('tkS').value||'';o.e=$('tkE').value||'';alArm(o,!!($('tkA')&&$('tkA').checked));if(isNew){tkStampNew(o);TK.list.push(o)}tkSave();rr()},
   isNew?null:function(){X().ask('Ștergi sarcina?',function(){X().close();delTask(t)})});
  alWire('tkA','tkS');taGrow($('tkT'));setTimeout(function(){try{if(isNew)$('tkT').focus()}catch(_){}},40);return b}
 /* auto-growing textarea; Enter = new line (stopPropagation so no dialog-level handler can treat it as submit) */
@@ -155,7 +157,7 @@ document.addEventListener('pointermove',function(e){if(Math.abs(e.movementX)+Mat
 document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('.tkch'))e.preventDefault()});
 document.addEventListener('click',function(e){var v=$('spView');if(!v||!v.contains(e.target))return;if(window.__tkDragAt&&Date.now()-window.__tkDragAt<500)return;var a=e.target.closest('[data-ta]');if(!a)return;
  if(tkLP===2){tkLP=0;return}if(tkLP&&a.dataset.ta==='pv'){tkLP=0;return}var k=a.dataset.ta,q=ctx(a),t=q.t,s=q.s;
- if(k==='sort'){var cur=tsort();lpCur={li:a,xs:'tksort'};$('lpBox').innerHTML='<div class="lph">'+esc(TR('Sortare'))+'</div>'+[['manual',TR('Drag & drop')],['alpha',TR('Alfabetic')],['alarm',TR('Ora alarmei')]].map(function(o){return '<button type="button" data-tks="'+o[0]+'"'+(o[0]===cur?' class="cur"':'')+'>'+esc(o[1])+(o[0]===cur?' ✓':'')+'</button>'}).join('');$('lpMenu').classList.add('show');try{lpJust=false}catch(_){}lpPos();return}
+ if(k==='sort'){var cur=tsort();lpCur={li:a,xs:'tksort'};$('lpBox').innerHTML='<div class="lph">'+esc(TR('Sortare'))+'</div>'+[['manual',TR('Drag & drop')],['alpha',TR('Alfabetic')],['alarm',TR('Ora alarmei')]].map(function(o){return '<button type="button" data-tks="'+o[0]+'"'+(o[0]===cur?' class="cur"':'')+'>'+esc(o[1])+(o[0]===cur?' ✓':'')+'</button>'}).join('')+(typeof addPosBtns==='function'?addPosBtns():'');$('lpMenu').classList.add('show');try{lpJust=false}catch(_){}lpPos();return}
  if(k==='new'){edTask(null);return}if(!t)return;
  if(k==='chk'){t.done=t.done?0:1;if(t.done)t.dt=Date.now();else delete t.dt;tkSave();rr()}
  else if(k==='schk'&&s){s.done=s.done?0:1;tkSave();rr()}
@@ -163,7 +165,7 @@ document.addEventListener('click',function(e){var v=$('spView');if(!v||!v.contai
  else if(k==='ph')phMenu(a,function(f){addPh(t,null,f)});else if(k==='sph'&&s)phMenu(a,function(f){addPh(t,s,f)});
  else if(k==='pv')view(t,s,a.dataset.p)});
 
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#lpMenu [data-tks]');if(!b)return;e.stopPropagation();e.preventDefault();var mode=b.dataset.tks,tb=typeof findNT==='function'&&findNT(noteTab);if(tb){if(mode==='manual'&&tb.tsort!=='manual'){TK.list.filter(function(x){return x.tab===noteTab&&!x.done}).sort(cmpOf(tsort())).forEach(function(x,i){x.ord=i})}tb.tsort=mode;try{saveNotes()}catch(_){}tkSave()}try{lpClose()}catch(_){}rr();if(mode==='manual')toast(TR('Ține apăsat și trage'))},true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#lpMenu [data-tks]');if(!b)return;e.stopPropagation();e.preventDefault();var mode=b.dataset.tks,tb=typeof findNT==='function'&&findNT(noteTab);if(tb){if(mode==='manual'&&tb.tsort!=='manual'){tkOpenVis(tsort()).forEach(function(x,i){x.ord=i})}tb.tsort=mode;try{saveNotes()}catch(_){}tkSave()}try{lpClose()}catch(_){}rr();if(mode==='manual')toast(TR('Ține apăsat și trage'))},true);
 /* v262: manual order — same hold-then-drag as Parole (touch, not pointer capture; pointercancel was dropping the row). */
 (function(){var dr=null,lt=null,raf=0,lastY=0;
  function rows(){return dr?[].filter.call(dr.box.children,function(x){return x.classList&&x.classList.contains('tki')&&!x.classList.contains('done')}):[]}
@@ -205,7 +207,7 @@ function isTT(){var t=typeof findNT==='function'&&findNT(noteTab);return t&&t.ki
 document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('#noteFab');if(!f||!isTT())return;e.preventDefault();e.stopImmediatePropagation();if(window.sxFab&&sxFab(f))return;edTask(null)},true);
 function strip(s){return String(s||'').replace(/^\s*(?:[-*•]\s*)?(?:\[[ xX]?\]\s*)?/,'').trim()}
 function migNotes(){if(!isTT())return;var ch=0;notes.forEach(function(n){if(n.del||n.sep||n.tab!==noteTab||(n.fd||'')!==''||n.lock)return;var L=String(n.text||'').split('\n').map(strip).filter(Boolean);if(!L.length)return;
- TK.list.push({id:tkId('t'),tab:noteTab,t:L[0].slice(0,200),d:'',s:'',e:'',done:0,ts:Date.parse(n.createdAt||n.ts)||Date.now(),ph:[],from:n.id,sub:L.slice(1).map(function(x){return{id:tkId('s'),t:x.slice(0,200),done:0,ph:[]}})});
+ var mo={id:tkId('t'),tab:noteTab,t:L[0].slice(0,200),d:'',s:'',e:'',done:0,ts:Date.parse(n.createdAt||n.ts)||Date.now(),ph:[],from:n.id,sub:L.slice(1).map(function(x){return{id:tkId('s'),t:x.slice(0,200),done:0,ph:[]}})};tkStampNew(mo);TK.list.push(mo);
  try{saveNotes()}catch(_){}n.del=new Date().toISOString();n.delTab=n.tab;ch=1});if(ch){tkSave();try{nFlush()}catch(_){}}}
 window.tkMig=migNotes;
 /* v201: Sarcini tab ON by default (once per install; an existing task tab, even hidden with t.off, is respected; appended at the end, nothing reordered) */
