@@ -14,12 +14,11 @@ function sepNew(){jvPrompt(TR('Separator'),'',function(v){v=String(v||'').trim()
 window.sepMenu=sepMenu;function sepMenu(li){var n=findN(li.dataset.id);if(!n)return;menu(li,'<div class="lph">'+esc(String(n.text||'').trim())+'</div>'+B('ren',TR('📛 Redenumește'))+B('col',TR('🎨 Culoare'))+B('mv','✥ '+TR('Mută (drag & drop)'))+'<button data-spx="del" class="dng">🗑 '+esc(TR('Șterge'))+'</button>','sep')}
 /* v231: separator pill colours — 12 vivid + 12 pale shades, plus "Implicit" (theme colour). Text colour is chosen automatically (sepInk). */
 var SP_V=['#ef4444','#f97316','#f59e0b','#eab308','#84cc16','#22c55e','#14b8a6','#06b6d4','#3b82f6','#6366f1','#a855f7','#ec4899'],SP_P=['#fecaca','#fed7aa','#fde68a','#fef08a','#d9f99d','#bbf7d0','#99f6e4','#a5f3fc','#bfdbfe','#c7d2fe','#e9d5ff','#fbcfe8'];
-window.sepPalHtml=function(cur,attr){function g(A){return '<div class="npal sp6">'+A.map(function(c){return '<button '+attr+'="'+c+'" class="'+(c===cur?'cur':'')+'" style="--nc:'+c+'" aria-label="'+c+'"><i></i></button>'}).join('')+'</div>'}
- return '<div class="lph">'+esc(TR('Culoare'))+'</div>'+g(SP_V)+g(SP_P)+'<button type="button" '+attr+'="" class="spdef'+(cur?'':' cur')+'">'+esc(TR('Implicit'))+'</button>'};
+window.sepPalHtml=function(cur,attr){var name=String(attr||'data-spc').replace(/^data-/,'');if(window.nsPickHtml)return '<div class="lph">'+esc(TR('Culoare'))+'</div>'+window.nsPickHtml(name,cur||'');return ''};
 function sepPal(li){var n=findN(li.dataset.id);if(!n)return;menu(li,sepPalHtml(n.color||'','data-spc'),'sepc')}
 $('lpMenu').addEventListener('click',function(e){var c=lpCur;if(!c||!c.spx||lpJust)return;var b=e.target.closest('button');if(!b)return;e.stopPropagation();e.preventDefault();
  var li=c.li,id=li&&li.dataset&&li.dataset.id,n=id&&findN(id),a=b.dataset.spx;
- if(c.spx==='sepc'){if(!n){lpClose();return}var col=b.dataset.spc;if(col==null)return;lpClose();if(col)n.color=col;else delete n.color;n.updatedAt=new Date().toISOString();saveNotes();renderNotes();return}
+ if(c.spx==='sepc'){if(!n){lpClose();return}if(b.classList.contains('nsplus')){var ix=b.parentNode.querySelector('.nshex');if(ix)ix.click();return}var col=b.dataset.spc;if(col==null)return;if(col)n.color=col;else delete n.color;n.updatedAt=new Date().toISOString();saveNotes();renderNotes();return}
  lpClose();
  if(a==='newn'){fullNew();return}if(a==='news'){sepNew();return}if(!n)return;
  if(a==='ren'){jvPrompt(TR('Redenumește'),String(n.text||'').trim(),function(v){v=String(v||'').trim();if(!v)return;n.text=v;n.updatedAt=new Date().toISOString();saveNotes();renderNotes()});return}
