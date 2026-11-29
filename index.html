@@ -1632,7 +1632,7 @@ NOTIS_AB.restore=function(why){var R=NOTIS_AB;if(!R.changed||R.restored||!R.raw)
 
 <style id="v64css">
 /* v64: clearer tab strip over photo backgrounds */
-#noteTabs{position:relative}#noteTabs.tmon{touch-action:none;overflow-x:hidden}#noteTabs .ntab.tmv{position:relative;z-index:2;transform:scale(1.08);box-shadow:0 0 0 1.5px var(--cyan),0 6px 16px rgba(0,0,0,.45);transition:transform .12s}#noteTabs .ntab.tmv.tmdn{transform:scale(1.14)}
+#noteTabs{position:relative}#noteTabs.tmon{touch-action:none;overflow-x:hidden}#noteTabs .ntab.tmv{position:relative;z-index:2;box-shadow:inset 0 0 0 1px rgba(176,182,190,.35);transition:none}#noteTabs .ntab.tmv.tmdn{box-shadow:inset 0 0 0 1px rgba(176,182,190,.45)}
 #noteTabs .ntab{background-color:rgba(var(--s1R),.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-shadow:0 1px 2px rgba(0,0,0,.35)}
 #noteTabs .ntab.on{background:linear-gradient(color-mix(in srgb,var(--nc) 24%,transparent),color-mix(in srgb,var(--nc) 24%,transparent)),rgba(var(--s1R),.88)}
 #noteTabs .ntab:not(.on):not(.nadd1){opacity:1}
@@ -1871,7 +1871,7 @@ label.chk.alsil{display:flex!important;flex-direction:row-reverse;align-items:ce
 <script src="js/taskx.js"></script>
 <style id="v199css">
 #spView .tkv{font-family:"Oswald",Roboto,system-ui,sans-serif;font-weight:300;margin:0 0 10px}
-.tkhd{display:flex;align-items:center;gap:8px;margin:0 0 10px}.tknew{display:flex;align-items:center;gap:6px;margin:0;font-size:15px;padding:7px 14px;font-weight:300}.tksort{margin-left:auto;font-size:14px;font-weight:300;padding:7px 12px}.tki.tkdrag{opacity:.7;box-shadow:0 0 0 1px rgba(255,255,255,.28)}#spView .tki:not(.tkopen)>.tksb,#spView .tki:not(.tkopen) .tkx{display:none!important}#spView .tkv>.tki.tkrdrg{position:relative;z-index:4;opacity:1;box-shadow:0 6px 18px rgba(0,0,0,.5);outline:2px solid var(--cyan);transition:none}#spView .tkv.tkrdon{touch-action:none}
+.tkhd{display:flex;align-items:center;gap:8px;margin:0 0 10px}.tknew{display:flex;align-items:center;gap:6px;margin:0;font-size:15px;padding:7px 14px;font-weight:300}.tksort{margin-left:auto;font-size:14px;font-weight:300;padding:7px 12px}.tki.tkdrag{opacity:.7;box-shadow:0 0 0 1px rgba(255,255,255,.28)}#spView .tki:not(.tkopen)>.tksb,#spView .tki:not(.tkopen) .tkx{display:none!important}#spView .tkv>.tki.tkrdrg{position:relative;z-index:4;opacity:1;box-shadow:inset 0 0 0 1px rgba(176,182,190,.28);outline:none;transition:none}#spView .tkv.tkrdon{touch-action:none}
 .tkemp{opacity:.7;font-size:14px;padding:6px 2px}
 .tki{position:relative;border:1px solid var(--line);border-radius:14px;padding:6px 8px;margin:0 0 7px;background:rgba(var(--s1,18,22,30),.35)}
 .tkr{display:flex;align-items:center;gap:10px;min-height:38px}
@@ -2100,11 +2100,13 @@ b,strong,h1,h2,h3,h4,h5,h6,th,dt,summary,legend,caption{font-weight:400}
 .pwen.pwcard .pwdv{font-size:18px;letter-spacing:.02em;color:var(--txt);font-weight:300}
 .pwcats .ntab{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pwcats .ntab.pwpdrg{position:relative;z-index:4;box-shadow:0 4px 14px rgba(0,0,0,.5);outline:2px solid var(--cyan);transition:none}.pwcats.pwpdon{touch-action:none}
 .pwbnl>.pwbn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pwbnl>.pwbn.pwrdrg{position:relative;z-index:4;box-shadow:0 6px 18px rgba(0,0,0,.5);outline:2px solid var(--cyan);transition:none;background:rgb(var(--s2R,16,32,48))}.pwbnl.pwrdon{touch-action:none}
-#notesList>.note.nrdrg{position:relative;z-index:4;box-shadow:0 6px 18px rgba(0,0,0,.5);outline:2px solid var(--cyan);transition:none!important;background:rgb(var(--s2R,16,32,48))}
+#notesList>.note.nrdrg{position:relative;z-index:4;box-shadow:inset 0 0 0 1px rgba(176,182,190,.28);outline:none;transition:none!important;background:transparent}
 #notesList.nrdon{touch-action:none}
-#spView .spsep.drag{position:relative;z-index:4;outline:2px solid var(--cyan);transition:none}
-#spView .mdlib .lbit.lbrdrg{position:relative;z-index:4;box-shadow:0 6px 18px rgba(0,0,0,.5);outline:2px solid var(--cyan);transition:none;background:rgb(var(--s2R,16,32,48))}
+#spView .spsep.drag{position:relative;z-index:4;outline:none;box-shadow:inset 0 0 0 1px rgba(176,182,190,.28);transition:none}
+#spView .mdlib .lbit.lbrdrg{position:relative;z-index:4;box-shadow:inset 0 0 0 1px rgba(176,182,190,.28);outline:none;transition:none;background:transparent}
 #spView .lblist.lbrdon{touch-action:none}
+#noteTabs .ntab.ntdrg{position:relative;z-index:4;transition:none;box-shadow:inset 0 0 0 1px rgba(176,182,190,.35)}
+#noteTabs.ntdon{touch-action:none}
 </style>
 <script src="js/v223.js"></script>
 <script src="js/v224.js"></script>

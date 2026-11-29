@@ -486,7 +486,7 @@ document.addEventListener('pointerdown',function(e){dndEatClick=false;lpJust=fal
  if(e.pointerType==='mouse'&&e.button!==0)return;
  var hd=e.target.closest&&e.target.closest('.ctab .lbl');if(hd&&!e.target.closest('.spk,.tcol')&&!document.querySelector('.modal.show')&&!$('lpMenu').classList.contains('show')){
   lp={id:e.pointerId,x:e.clientX,y:e.clientY,t:setTimeout(function(){lp=null;try{if(navigator.vibrate)navigator.vibrate(20)}catch(_){}lpJust=true;lpUnsel();lpTabOpen(hd)},LP_MS)};return}
- var np=e.target.closest&&e.target.closest('#noteTabs .ntab:not(.nadd1)');if(np){lp={id:e.pointerId,x:e.clientX,y:e.clientY,t:setTimeout(function(){lp=null;try{if(navigator.vibrate)navigator.vibrate(20)}catch(_){}lpJust=true;lpUnsel();lpNTOpen(np)},LP_MS)};return}
+ var np=e.target.closest&&e.target.closest('#noteTabs .ntab:not(.nadd1)');if(np)return;/* v263: hold the tab and drag it; a still hold opens the menu */
  var fo=e.target.closest&&e.target.closest('#notesList .nfo');if(fo&&!selOn()){lp={id:e.pointerId,x:e.clientX,y:e.clientY,t:setTimeout(function(){lp=null;try{if(navigator.vibrate)navigator.vibrate(20)}catch(_){}lpJust=true;lpUnsel();fdMenu(fo)},LP_MS)};return}
  var nl=e.target.closest&&e.target.closest('#notesList .note');if(nl&&!nl.classList.contains('editing')&&!e.target.closest('textarea,.edb'))return;/* v262: hold-and-drag is the touch gesture below, not a second long-press */var li=e.target.closest&&e.target.closest('.task');
  if(!li||!li.dataset.id||li.classList.contains('editing')||e.target.closest('textarea,.edb'))return;
@@ -1727,6 +1727,31 @@ document.addEventListener('click',function(e){if(Date.now()-ndragT<400&&e.target
  document.addEventListener('contextmenu',function(e){if((dr||lt)&&e.target.closest&&e.target.closest('#notesList .note'))e.preventDefault()});
  document.addEventListener('click',function(e){if(Date.now()-(window.__nRDT||0)<500&&e.target.closest&&e.target.closest('#notesList')){e.stopPropagation();e.preventDefault()}},true);
 })();
+/* v263: tab pills — same as Parole sub-tabs. Hold ~0.45s (vibrates), drag left/right in that gesture; the row auto-scrolls. A short tap still opens the tab. A still hold opens the menu (Redenumește / Culoare / …), so Mută is no longer required. */
+(function(){var dr=null,lt=null,raf=0,lastX=0;
+ function pills(){return dr?[].slice.call(dr.row.querySelectorAll('.ntab[data-id]')):[]}
+ function tr(){var d=lastX-dr.x0+(dr.row.scrollLeft-dr.sc0);dr.el.style.transform='translateX('+d+'px)';return d}
+ function begin(el){var row=el.closest('#noteTabs');dr={el:el,row:row,x0:lastX,sx:lastX,sc0:row.scrollLeft,moved:0};window.__tPD=1;lpJust=true;el.classList.add('ntdrg');row.classList.add('ntdon');try{if(navigator.vibrate)navigator.vibrate(20)}catch(_){}try{lpCancel()}catch(_){}}
+ function place(){if(!dr)return;var d=tr(),L=pills(),i=L.indexOf(dr.el),nx=L[i+1],pv=L[i-1],g=8;
+  if(d>0&&nx&&d>nx.offsetWidth/2+g/2){var o=dr.el.offsetLeft;dr.row.insertBefore(nx,dr.el);dr.x0+=dr.el.offsetLeft-o;tr();dr.moved=1}
+  else if(d<0&&pv&&-d>pv.offsetWidth/2+g/2){var o2=dr.el.offsetLeft;dr.row.insertBefore(dr.el,pv);dr.x0+=dr.el.offsetLeft-o2;tr();dr.moved=1}}
+ function auto(){raf=0;if(!dr)return;var r=dr.row.getBoundingClientRect(),z=44,v=0;if(lastX<r.left+z)v=-Math.ceil((r.left+z-lastX)/3);else if(lastX>r.right-z)v=Math.ceil((lastX-(r.right-z))/3);if(v){var o=dr.row.scrollLeft;dr.row.scrollLeft=o+Math.max(-14,Math.min(14,v));if(dr.row.scrollLeft!==o)place();raf=requestAnimationFrame(auto)}}
+ function blocked(){if(TM)return true;if($('noteFull')&&$('noteFull').classList.contains('show'))return true;if(document.querySelector('.modal.show,#lpMenu.show'))return true;return false}
+ function st(e,x,y){if(dr||blocked())return;var t=e.target;if(!t||!t.closest)return;var el=t.closest('#noteTabs .ntab[data-id]');if(!el||el.classList.contains('nadd1'))return;lastX=x;lt={x:x,y:y,el:el,t:setTimeout(function(){var q=lt;lt=null;if(q&&q.el.isConnected&&!blocked())begin(q.el)},450)}}
+ function mv(e,x,y){if(lt){if(Math.abs(x-lt.x)>8||Math.abs(y-lt.y)>8){clearTimeout(lt.t);lt=null}return}if(!dr)return;if(e.cancelable)e.preventDefault();if(Math.abs(x-dr.sx)>10)dr.moved=1;lastX=x;place();if(!raf)raf=requestAnimationFrame(auto)}
+ function en(e){var cancel=e&&e.type==='touchcancel';if(lt){clearTimeout(lt.t);lt=null;return}if(!dr)return;var d=dr;dr=null;window.__tPD=0;window.__tRDT=Date.now();if(raf)cancelAnimationFrame(raf);d.el.classList.remove('ntdrg');d.row.classList.remove('ntdon');d.el.style.transform='';lpJust=true;
+  if(!d.moved){if(!cancel){try{lpUnsel()}catch(_){}lpNTOpen(d.el)}return}
+  var ids=[].map.call(d.row.querySelectorAll('.ntab[data-id]'),function(x){return x.dataset.id}),VT=noteTabs.filter(function(t){return !t.off});
+  if(ids.length&&ids.length===VT.length&&ids.join()!==VT.map(function(t){return t.id}).join()){ntApplyOrder(ids);saveNotes()}}
+ document.addEventListener('touchstart',function(e){if(e.touches.length===1)st(e,e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+ document.addEventListener('touchmove',function(e){if(e.touches.length)mv(e,e.touches[0].clientX,e.touches[0].clientY)},{passive:false});
+ document.addEventListener('touchend',en);document.addEventListener('touchcancel',en);
+ document.addEventListener('mousedown',function(e){if(e.button===0)st(e,e.clientX,e.clientY)});
+ document.addEventListener('mousemove',function(e){mv(e,e.clientX,e.clientY)});
+ document.addEventListener('mouseup',en);
+ document.addEventListener('contextmenu',function(e){if((dr||lt)&&e.target.closest&&e.target.closest('#noteTabs'))e.preventDefault()});
+ document.addEventListener('click',function(e){if(Date.now()-(window.__tRDT||0)<500&&e.target.closest&&e.target.closest('#noteTabs')){e.stopPropagation();e.preventDefault()}},true);
+})();
 /* read-aloud word bar over editor fields: mirror overlays, inputs untouched (read-only while reading) */
 var nrMir=[],nrBusy=false;window.__nr={read:function(){noteRead()},stop:function(){stopSpeaking()},seg:function(){return activeSeg}};
 function nrClear(){nrMir.forEach(function(m){if(m.d&&m.own&&m.d.parentNode)m.d.parentNode.removeChild(m.d);if(m.bar&&m.bar.parentNode)m.bar.parentNode.removeChild(m.bar);if(m.host)m.host.classList.remove('nrHost');m.ta.readOnly=m.ro});nrMir=[];
@@ -1844,7 +1869,7 @@ function nHlApply(q){nHlClear();var qs=nFold(q).trim().split(/\s+/).filter(Boole
  if(first){var d=first._d,ta=d._ta;if(d.style.overflow==='hidden'){ta.scrollTop=Math.max(0,first.offsetTop-ta.clientHeight/2);d.scrollTop=ta.scrollTop;var r=ta.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-80)ta.scrollIntoView({block:'nearest'})}else first.scrollIntoView({block:'center'})}}
 ['input','keydown','focusin','click'].forEach(function(ev){$('noteFull').addEventListener(ev,function(){if(nHlM.length)nHlClear()},true)});
 window.addEventListener('resize',function(){if(nHlM.length)nHlClear()});
-$('noteTabs').addEventListener('click',function(e){var b=e.target.closest('.ntab');if(!b)return;if(draftId)draftFinish();
+$('noteTabs').addEventListener('click',function(e){if(Date.now()-(window.__tRDT||0)<500){e.preventDefault();e.stopPropagation();return}var b=e.target.closest('.ntab');if(!b)return;if(draftId)draftFinish();
  if(b.classList.contains('nadd1')){jvPrompt(TR('Tab nou'),'',function(nm){var t={id:ntUid(),name:nm};noteTabs.push(t);noteTab=t.id;saveNotes();renderNotes()});return}
  if(nFolder||fdHist)fdGo('');noteTab=b.dataset.id;saveNotes();renderNotes()});
 /* v22: horizontal swipe on the list switches tabs */
