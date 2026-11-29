@@ -2633,6 +2633,11 @@ bgkApply(LS.get('ns_bgk',0));$('sBgk').addEventListener('input',function(){bgkAp
  function wrap(){var c=window.spCollect,a=window.spApply;if(!c||c._v100)return;window.spCollect=function(){var o=c.apply(this,arguments)||{};o.ns_font=LS.get('ns_font','sys');return o};window.spCollect._v100=1;
   window.spApply=function(d){var r=a&&a.apply(this,arguments);try{if(d&&d.ns_font){LS.set('ns_font',d.ns_font);ap(d.ns_font)}}catch(_){}return r}}
  wrap();if(!window.spCollect||!window.spCollect._v100)window.addEventListener('load',wrap)})();
+(function(){var s=document.getElementById('sTx');if(!s)return;
+ function apply(p){p=Math.max(85,Math.min(170,Math.round(+p||100)));document.documentElement.style.setProperty('--tx',(p/100).toFixed(2));var v=document.getElementById('vTx');if(v)v.textContent=p+'%';if(document.activeElement!==s)s.value=String(p);return p}
+ apply(LS.get('ns_tx',100));
+ s.addEventListener('input',function(){var p=apply(s.value);LS.set('ns_tx',p);try{nspPush('ns_tx')}catch(_){}})})();
+
 /* v86: gallery background + live preview */
 (function(){var R=document.documentElement,M=document.getElementById('modal'),row=document.getElementById('bgRow'),fi=document.getElementById('bgFile');if(!M||!row||!fi)return;
 var KEY=function(){return (typeof PFX==='string'?PFX:'')+'bgphoto'},cur=null,curB64=null;
