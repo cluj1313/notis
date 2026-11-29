@@ -2605,7 +2605,7 @@ bgkApply(LS.get('ns_bgk',0));$('sBgk').addEventListener('input',function(){bgkAp
  window.spApply=function(d){var r=a&&a.apply(this,arguments);try{if(d&&d.ns_tabst){LS.set('ns_tabst',d.ns_tabst);ap(d.ns_tabst)}}catch(_){}return r}}
  wrap();if(!window.spCollect||!window.spCollect._v90)window.addEventListener('load',wrap)})();
 /* v100: Setări → Design → Font (bundled OFL woff2 in fonts/, offline; scripts a font lacks fall back to the phone font). Key ns_font: mirrored to native prefs, included in backups. */
-(function(){var R=document.documentElement,FN=[['sys','Fontul telefonului',''],['oswald','Oswald','"Oswald"'],['barlow','Barlow Condensed','"Barlow Condensed"'],['inter','Inter','"Inter"'],['nunito','Nunito','"Nunito"'],['lora','Lora','"Lora"']];
+(function(){var R=document.documentElement,FN=[['sys','Fontul telefonului',''],['oswald','Oswald','"Oswald"'],['barlow','Barlow Condensed','"Barlow Condensed"'],['inter','Inter','"Inter"'],['nunito','Nunito','"Nunito"'],['lora','Lora','"Lora"'],['cinzel','Cinzel','"NsCinzel"']];
  var PV='Notis — Aa Bb 123 · ăâîșț ĂÂÎȘȚ · Жж Щщ · Ωω';
  function f(v){for(var i=0;i<FN.length;i++)if(FN[i][0]===v)return FN[i];return FN[0]}
  function ap(v){var x=f(v);if(x[0]==='sys'){R.removeAttribute('data-font');R.style.removeProperty('--uifont')}else{R.setAttribute('data-font',x[0]);R.style.setProperty('--uifont',x[2])}
