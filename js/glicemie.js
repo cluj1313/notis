@@ -16,7 +16,7 @@ var BUILT={p:'Pastile 💊',g:'Glicemie',n:'Naturiste'};
 /* ---------- state ---------- */
 function catLoad(){var c=LSG('ns_medcat',null);if(!c||typeof c!=='object')c={};
  if(!Array.isArray(c.cats))c.cats=[];if(!Array.isArray(c.ord))c.ord=['p','g','n'];if(!Array.isArray(c.act)||!c.act.length)c.act=['p'];
- if(!c.items||typeof c.items!=='object')c.items={};if(['a','t','b'].indexOf(c.ps)<0)c.ps='a';
+ if(!c.items||typeof c.items!=='object')c.items={};if(['a','t','b','h'].indexOf(c.ps)<0)c.ps='a';
  var all=['p','g','n'].concat(c.cats.map(function(x){return x.id}));all.forEach(function(id){if(c.ord.indexOf(id)<0)c.ord.push(id)});
  c.ord=c.ord.filter(function(id,i,a){return all.indexOf(id)>=0&&a.indexOf(id)===i});c.act=c.ord.filter(function(id){return c.act.indexOf(id)>=0});if(!c.act.length)c.act=['p'];return c}
 var C=catLoad();function cSave(){LSS('ns_medcat',C)}
@@ -77,17 +77,15 @@ function giList(q){q=nrm(q||'');var r=GI.filter(function(g){return nrm(g[0]).ind
 function listRender(id){var L=C.items[id]||[];var h='<div class="ngcard"><div class="nghd"><span class="ngh2">'+E(cname(id))+'</span><button type="button" class="ngpill" data-g="iadd" data-c="'+E(id)+'">+ '+E(T('Adaugă'))+'</button></div>';
  if(!L.length)h+='<div class="ngempty">'+E(T('Nimic încă'))+'</div>';
  L.forEach(function(it){h+='<div class="ngit" data-g="iedit" data-c="'+E(id)+'" data-i="'+E(it.id)+'"><span class="nginm">'+E(it.name)+'</span>'+(it.t?'<span class="ngit-t">'+E(it.t)+'</span>':'')+(it.note?'<div class="ngit-n">'+E(it.note)+'</div>':'')+'</div>'});return h+'</div>'}
-function pastRender(medRender){var x=X(),h='',ps=C.ps;
- h+='<div class="ngsub"><button type="button" class="ngpill'+(ps!=='t'?' on':'')+'" data-g="ps" data-v="a">'+E(T('Actuale'))+'</button><button type="button" class="ngpill'+(ps!=='a'?' on':'')+'" data-g="ps" data-v="t">'+E(T('Toate'))+'</button></div>';
- if(ps==='a')h+=x.sched();else if(ps==='t')h+=x.lib();else h+=x.sched()+x.lib();
- try{if(x.hist)h+=x.hist()}catch(_){}
- h+='<div class="afrow ngpsaf">'+E(T('Afișează'))+' <select class="afsel" data-g="pssel"><option value="a"'+(ps==='a'?' selected':'')+'>'+E(T('Actuale'))+'</option><option value="t"'+(ps==='t'?' selected':'')+'>'+E(T('Toate'))+'</option><option value="b"'+(ps==='b'?' selected':'')+'>'+E(T('Actuale + Toate'))+'</option></select></div>';return h}
+function subTabs(){var ps=C.ps==='t'?'t':C.ps==='h'?'h':'a';function b(v,l){return'<button type="button" class="ngpill'+(ps===v?' on':'')+'" data-g="ps" data-v="'+v+'">'+E(T(l))+'</button>'}return'<div class="ngsub">'+b('a','Actuale')+b('t','Toate')+b('h','Istoric')+'</div>'}
+function pastRender(){var x=X(),ps=C.ps;if(x&&x.setView)x.setView('p');if(!x)return '';if(ps==='h')return x.hist?x.hist():'';if(ps==='t')return x.lib();return x.sched()}
+function natRender(){var x=X(),ps=C.ps;if(x&&x.setView)x.setView('n');if(!x)return '';if(ps==='h')return x.hist?x.hist():'';if(ps==='t')return x.lib();var h=x.sched(),bucket=x.hasBucket&&x.hasBucket('naturiste');if((C.items.n||[]).length||!bucket)h+=listRender('n');return h}
 function syncV(){var x=X();if(!x)return;var v=x.getV()?1:0;if(LASTV!==null&&v!==LASTV){if(C.act.indexOf('p')<0){C.act=C.act.length>1?['p'].concat(C.act):['p']}if(v&&C.ps==='a')C.ps='t';if(!v&&C.ps==='t')C.ps='a';cSave()}
  var want=C.ps==='t'?1:0;if(v!==want)x.setV(want);LASTV=want}
-function render(medRender){var x=X();if(!x)return medRender();C=catLoad();G=gLoad();syncV();var multi=C.act.length>1;
- var h='<div class="ngwrap"><div class="ngpills">'+C.ord.map(function(id){return'<button type="button" class="ngpill'+(C.act.indexOf(id)>=0?' on':'')+'" data-g="cat" data-c="'+E(id)+'">'+E(cname(id))+'</button>'}).join('')+'<button type="button" class="ngpill ngplus" data-g="cadd" aria-label="'+E(T('Categorie nouă'))+'">+</button></div>';
- C.act.forEach(function(id){h+='<section class="ngsec" data-c="'+E(id)+'">'+(multi?'<div class="ngsecT">'+E(cname(id))+'</div>':'')+(id==='p'?pastRender(medRender):id==='g'?gRender():listRender(id))+'</section>'});
- h+='<div class="afrow ngaf">'+E(T('Afișează'))+' <button type="button" class="ngpill" data-g="afopen">'+E(C.act.map(cname).join(' · '))+' <i class="sparr sp19" aria-hidden="true"></i></button></div></div>';
+function render(medRender){var x=X();if(!x)return medRender();C=catLoad();G=gLoad();syncV();var cur=C.act[0]||'p';if(C.ord.indexOf(cur)<0)cur=C.ord[0]||'p';
+ var h='<div class="ngwrap"><div class="ngpills">'+C.ord.map(function(id){return'<button type="button" class="ngpill'+(id===cur?' on':'')+'" data-g="cat" data-c="'+E(id)+'">'+E(cname(id))+'</button>'}).join('')+'<button type="button" class="ngpill ngplus" data-g="cadd" aria-label="'+E(T('Categorie nouă'))+'">+</button></div>';
+ if(cur==='p'||cur==='n')h+=subTabs();
+ h+='<section class="ngsec" data-c="'+E(cur)+'">'+(cur==='p'?pastRender():cur==='g'?gRender():cur==='n'?natRender():listRender(cur))+'</section></div>';
  setTimeout(post,0);return h}
 function post(){var v=document.getElementById('spView');if(!v)return;v.querySelectorAll('.ngchw').forEach(function(w){var cw=w.clientWidth-2;if(cw>0){w.innerHTML=gChart(cw)}w.scrollLeft=w.scrollWidth})}
 function rr(){if(window.spRender)window.spRender()}
@@ -125,7 +123,7 @@ function doExp(a,root){var ms=selM(root);
   msg(root,T('Trimiterea nu e suportată aici – folosește CSV/HTML'))}}
 /* ---------- events (delegated on document; only our data-g elements) ---------- */
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-g]');if(!t||!t.closest('.ngwrap'))return;var a=t.dataset.g,x=X();if(!x)return;
- if(a==='cat'){var id=t.dataset.c;if(C.act.length>1&&C.act.indexOf(id)>=0){var s=document.querySelector('.ngsec[data-c="'+id+'"]');if(s)s.scrollIntoView({block:'start',behavior:'smooth'});return}C.act=[id];cSave();rr();return}
+ if(a==='cat'){C.act=[t.dataset.c];cSave();rr();return}
  if(a==='cadd')return editCat(null);if(a==='afopen')return afPanel();
  if(a==='ps'){C.ps=t.dataset.v;cSave();rr();return}
  if(a==='mtog'){var k=t.parentNode.dataset.m;if(OPEN[k])delete OPEN[k];else OPEN[k]=1;if(!Object.keys(OPEN).length)OPEN['_']=1;rr();return}
