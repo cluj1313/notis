@@ -1866,6 +1866,37 @@ label.chk.alsil{display:flex!important;flex-direction:row-reverse;align-items:ce
 .ngafl{display:flex;flex-direction:column;gap:4px}.ngafr{display:flex;align-items:center;gap:10px;padding:6px 4px;border:1px solid rgba(var(--lnR),.18);border-radius:10px;touch-action:none}.ngafr.drag{opacity:.6;border-color:var(--cyan)}.ngafr label{flex:1}.ngdrag{cursor:grab;padding:0 6px;font-size:18px;color:var(--mut)}
 #nfEnd{position:fixed;right:calc(70px + env(safe-area-inset-right));bottom:calc(78px + env(safe-area-inset-bottom));z-index:11;width:36px;height:36px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;color:var(--cyan);background:rgba(var(--s1R),.72);border:1px solid rgba(var(--acR),.55);box-shadow:0 2px 8px rgba(0,0,0,.28),0 0 6px rgba(var(--acR),.18);font-weight:300;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .18s,transform .18s;-webkit-tap-highlight-color:transparent;cursor:pointer}#nfEnd.on{opacity:1;pointer-events:auto;transform:none}#nfEnd svg{display:block}/* v193 */
 </style>
+<style id="v265css">/* v265: Istoric medicamente */
+.mhist{margin:12px 3px 12px}.mhist>.ngh2{padding:2px 8px 4px}
+.mhsec{border-top:1px solid rgba(var(--lnR),.14)}
+.mhhd{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;color:var(--txt);font:inherit;font-weight:300;font-size:16px;padding:11px 8px;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mhhd .mht{flex:1;min-width:0}.mhcnt{flex:none;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.mhsec:not(.open) .mhbd{display:none}
+.mhnm{margin:0 8px 6px;padding:9px 10px;border-radius:10px;background:rgba(var(--lnR),.08);font-size:16.5px;font-weight:300;line-height:1.25;overflow-wrap:anywhere}
+.mhnm.mhok{background:rgba(34,197,94,.2);box-shadow:inset 3px 0 0 #22c55e;color:#4ade80}
+.mhnm.mhbad{background:rgba(239,68,68,.18);box-shadow:inset 3px 0 0 #ef4444;color:#fca5a5}
+:root[data-theme=light] .mhnm.mhok{color:#166534}:root[data-theme=light] .mhnm.mhbad{color:#991b1b}
+.mhper{margin:0 8px 8px;padding:8px 8px 6px;border:1px solid rgba(var(--lnR),.16);border-radius:12px}
+.mhr{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.mhr+.mhr{margin-top:8px;padding-top:8px;border-top:1px solid rgba(var(--lnR),.12)}
+.mhl{display:block;font-size:11px;color:var(--mut);margin-bottom:2px}
+.mhv{display:block;font-size:14.5px;font-weight:300;line-height:1.25;overflow-wrap:anywhere}
+.mhw{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.mhck{display:flex;align-items:flex-start;gap:6px;width:100%;margin-top:6px;background:none;border:0;padding:2px 0;color:var(--txt);font:inherit;font-weight:300;font-size:13px;line-height:1.25;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mhck i{flex:none;width:16px;height:16px;margin-top:1px;border:1.5px solid currentColor;border-radius:3px;box-sizing:border-box;position:relative;opacity:.75}
+.mhck.on.ok{color:#4ade80}.mhck.on.bad{color:#f87171}
+:root[data-theme=light] .mhck.on.ok{color:#166534}:root[data-theme=light] .mhck.on.bad{color:#991b1b}
+.mhck.on i{background:currentColor;opacity:1}
+.mhck.on i::after{content:'';position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid var(--bg,#06111f);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.mhnn,.mhot,.mhne,.mhte{display:block;width:calc(100% - 16px);margin:0 8px 6px;box-sizing:border-box;background:transparent;color:var(--txt);border:1px solid rgba(var(--lnR),.3);border-radius:10px;padding:8px 10px;font:inherit;font-weight:300;font-size:15px}
+.mhte,.mhot{resize:vertical;min-height:52px}
+.ngwrap .mhhit{font-weight:700!important;font-size:18px!important;line-height:1.25}
+.mhcks{display:flex;align-items:flex-start;flex-wrap:wrap;gap:6px 10px;margin:0 8px 8px}
+.mhcks .mhck{width:auto;flex:1 1 42%;margin-top:0}
+.mhgo{margin-left:auto;padding:6px 12px;font-size:14px;font-weight:300}
+.mhx{margin-left:auto;background:none;border:0;color:var(--mut);font-size:20px;line-height:1;padding:0 2px;cursor:pointer}
+.mhnt{border-top:1px solid rgba(var(--lnR),.12);padding-top:8px;margin-top:4px}
+</style>
 
 <script src="js/glicemie.js"></script>
 <script src="js/taskx.js"></script>

@@ -80,6 +80,7 @@ function listRender(id){var L=C.items[id]||[];var h='<div class="ngcard"><div cl
 function pastRender(medRender){var x=X(),h='',ps=C.ps;
  h+='<div class="ngsub"><button type="button" class="ngpill'+(ps!=='t'?' on':'')+'" data-g="ps" data-v="a">'+E(T('Actuale'))+'</button><button type="button" class="ngpill'+(ps!=='a'?' on':'')+'" data-g="ps" data-v="t">'+E(T('Toate'))+'</button></div>';
  if(ps==='a')h+=x.sched();else if(ps==='t')h+=x.lib();else h+=x.sched()+x.lib();
+ try{if(x.hist)h+=x.hist()}catch(_){}
  h+='<div class="afrow ngpsaf">'+E(T('Afișează'))+' <select class="afsel" data-g="pssel"><option value="a"'+(ps==='a'?' selected':'')+'>'+E(T('Actuale'))+'</option><option value="t"'+(ps==='t'?' selected':'')+'>'+E(T('Toate'))+'</option><option value="b"'+(ps==='b'?' selected':'')+'>'+E(T('Actuale + Toate'))+'</option></select></div>';return h}
 function syncV(){var x=X();if(!x)return;var v=x.getV()?1:0;if(LASTV!==null&&v!==LASTV){if(C.act.indexOf('p')<0){C.act=C.act.length>1?['p'].concat(C.act):['p']}if(v&&C.ps==='a')C.ps='t';if(!v&&C.ps==='t')C.ps='a';cSave()}
  var want=C.ps==='t'?1:0;if(v!==want)x.setV(want);LASTV=want}
