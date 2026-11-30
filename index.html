@@ -1270,7 +1270,7 @@ body.ndmode #ndDone{display:grid!important}
  <div class="barbtns"><button class="btn pill hist" id="bUndo" aria-label="Anulează" title="Anulează" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="btn pill hist" id="bRedo" aria-label="Refă" title="Refă" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="matrix(-1 0 0 1 24 0)"><path d="M19 12H5M11 6l-6 6 6 6"/></g></svg></button><button class="btn pill newtab" id="bNewTab" aria-label="Tab nou">+ Tab nou</button><button class="btn pill" id="bRead">Citește</button><button class="btn pill" id="bHi">Salut</button></div>
 </div></div>
 
-<div class="modal" id="modal"><div class="card"><div class="lbl"><span>Setări</span></div>
+<div class="modal" id="modal"><div class="card"><div class="lbl"><span>Setări</span><button type="button" class="hb" id="sX" aria-label="Închide">×</button></div>
  <div class="field"><label for="sName">Nume</label><input id="sName"></div>
  <div class="field"><label class="chk"><input type="checkbox" id="sRemindUrg" checked> Amintește-mi urgentele</label><div class="hint">La deschiderea aplicației, o notificare scurtă o dată pe zi dacă ai taskuri urgente azi.</div></div>
  <div class="field" id="fAddPos"><label>Intrări noi</label><div class="tsrow" id="addPosRow" role="group" aria-label="Unde apar intrările noi"><button type="button" class="tsc" id="addPosTop" data-addpos="top">Sus</button><button type="button" class="tsc" id="addPosBot" data-addpos="bot">Jos</button></div><div class="hint">Notițele, sarcinile și folderele noi apar sus sau jos. La notițe se vede când sortarea e Manuală.</div></div>
@@ -2551,10 +2551,40 @@ html.jv-notes #nHistBar{
   line-height:1.2;
 }
 #notesList .note .nts .npin{margin:0;line-height:1;font-size:14px}
+#modal{align-items:flex-start!important;padding:calc(8px + env(safe-area-inset-top)) 10px 16px!important;background:rgba(0,0,0,.32)!important}
+#modal .lbl{display:flex;align-items:center;gap:8px}
+#sX{margin-left:auto;width:40px;height:40px;border:0;background:transparent;color:#e6ebf1;font-size:30px;line-height:1;padding:0;cursor:pointer}
+#dsgn .dsh,#dsgn .dsh>span{font-size:13px!important;font-weight:300!important;letter-spacing:.02em!important}
+#dsgn .dsh::after{width:14px!important;height:14px!important;opacity:.55!important}
+#modal .secb .field>label,#aboutBox .abh,#bkGrp .ssec{font-size:13px!important;font-weight:300!important}
+#secAbout{justify-content:flex-start!important}
+#secAbout .abver{margin-left:auto;margin-right:8px;font-size:12px;font-weight:300;letter-spacing:0;opacity:.72;text-transform:none}
+#modal #secAbout::after{margin-left:0!important}
+#notesPg.sptab #spView,#notesPg.pwtab #spView{padding-bottom:0!important;margin-bottom:0!important;flex:1 1 auto;display:flex;flex-direction:column}
+#notesPg.sptab #spView>.ngwrap{flex:1 1 auto;display:flex;flex-direction:column}
+#notesPg.sptab #spView .ngsec{flex:1 1 auto;display:flex;flex-direction:column}
+#notesPg.sptab #spView .spv,#notesPg.pwtab #spView .spv{flex:1 1 auto;min-height:calc(100dvh - 112px);border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;box-sizing:border-box;padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+.pwfull{position:relative;overflow:hidden;display:flex;flex-direction:column}
+.pwblur{position:absolute;inset:0;padding:54px 10px 12px;filter:blur(6px);opacity:.5;pointer-events:none}
+.pwblur .pwcats{display:flex;gap:8px;overflow:hidden}
+.pwblur .pwcats i{display:block;height:30px;width:72px;border-radius:999px;background:rgba(255,255,255,.16)}
+.pwblur .pwbnl b{display:block;height:44px;margin:8px 0;border-radius:12px;background:rgba(255,255,255,.1)}
+.pwhdbox{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 2px 0;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(0,0,0,.42)}
+.pwhdbox b{font-family:Oswald,sans-serif;font-weight:300;font-size:17px;letter-spacing:.02em}
+.pwhdbox .pwlink{padding:0;font-size:14px;font-weight:300}
+.pwmid{position:relative;z-index:2;margin:28px auto auto;width:min(300px,92%);padding:14px 12px 16px;border-radius:18px;background:rgba(8,12,16,.82);border:1px solid rgba(255,255,255,.16);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.pwfp2{display:block;margin:6px auto;font-size:74px;line-height:1;background:none;border:0;padding:6px;cursor:pointer}
+.ulkpick{display:flex;flex-direction:column;gap:8px}
+.ulkpick button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(127,127,127,.12);color:inherit;font:inherit;font-size:16px;font-weight:300;text-align:start;cursor:pointer}
+.ulkpick .em{font-size:22px;width:28px;text-align:center;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.ulkpick .p9{width:18px;height:18px;display:inline-grid;grid-template-columns:repeat(3,4px);gap:3px}
+.ulkpick .p9 b{width:4px;height:4px;border-radius:50%;background:currentColor;display:block;padding:0}
+#ulkAsk{z-index:96;align-items:center;background:rgba(0,0,0,.45)}
+#ulkAsk .hint{margin:8px 0 0;line-height:1.35}
 </style>
 
 <script>
-window.NOTIS_SHELL=275;
+window.NOTIS_SHELL=276;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}

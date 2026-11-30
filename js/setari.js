@@ -9,7 +9,7 @@
  '#tbLib .tblk{display:flex;align-items:center;gap:8px;width:100%;background:rgba(var(--s1R),.35);border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--txt);font:inherit;cursor:pointer}#tbLib .tblk i{flex:1;border-bottom:2px dotted var(--line);height:0;margin-top:8px}#tbLib .tblk b{font-weight:400;font-size:12px;opacity:.75}'+
  '#tbLib .tbpin{display:none;gap:8px;margin-top:6px}#tbLib .tbpin.on{display:flex}#tbLib .tbpin .btn{flex:1}#tbLib.lkd .tbl,#tbLib.lkd .tbsep,#tbLib.lkd .tbex,#tbLib.lkd #tbHint{display:none}'+
  '#tbLib .tbuic{display:none;flex-wrap:wrap;gap:6px;margin-top:8px}#tbLib .tbuic.on{display:flex}#tbLib .tbuic button{font-size:20px;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(var(--s1R),.35);cursor:pointer}#tbLib .tbuic button.cur{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}'+
- '#dsgn .dsub{border-top:1px solid var(--line)}#dsgn .dsub:first-child{border-top:0}#dsgn .dsh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 2px;font-family:Oswald,sans-serif;font-weight:400;font-size:16px;letter-spacing:.03em;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}#dsgn .dsb{display:none;padding-bottom:8px}#dsgn .dsub.open>.dsb{display:block}#dsgn .dsub.open>.dsh{color:var(--cyan)}'+
+ '#dsgn .dsub{border-top:1px solid var(--line)}#dsgn .dsub:first-child{border-top:0}#dsgn .dsh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px;font-family:Oswald,sans-serif;font-weight:300;font-size:13px;letter-spacing:.02em;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}#dsgn .dsb{display:none;padding-bottom:8px}#dsgn .dsub.open>.dsb{display:block}#dsgn .dsub.open>.dsh{color:var(--cyan)}'+
  '#fMsg textarea{width:100%;box-sizing:border-box;margin:8px 0;min-height:84px;resize:vertical}#fMsg .hint{font-size:12.5px;opacity:.8;line-height:1.4;white-space:pre-line}#sVer .sverv{font-size:13px;opacity:.85;font-family:system-ui,sans-serif;font-weight:400;letter-spacing:0;text-transform:none}.upre{margin-right:2px}';
  document.head.appendChild(css);
  /* ---- DESIGN ---- */
@@ -106,7 +106,8 @@
  function vn(s){return String(s||'').replace(/[^0-9.]/g,'').split('.').map(function(x){return +x||0})}
  function gt(a,b){a=vn(a);b=vn(b);for(var i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0)}return false}
  function curLabel(){var v=ver();return v?v:('web '+(window.NOTIS_SHELL||NOTIS_WEB_REL))}
- function paint(){var has=!!(apkN||webN);vv.textContent=curLabel();var dot=vv.querySelector('.sverd');if(has&&!dot){dot=document.createElement('i');dot.className='sverd';dot.setAttribute('aria-hidden','true');vv.appendChild(dot)}if(!has&&dot)dot.remove();$('sVerAskR').hidden=!has;vb.classList.toggle('hasup',has);var ab=$('secAbout');if(ab)ab.classList.toggle('hasup',has)}
+ function paint(){var has=!!(apkN||webN);vv.textContent=curLabel();var dot=vv.querySelector('.sverd');if(has&&!dot){dot=document.createElement('i');dot.className='sverd';dot.setAttribute('aria-hidden','true');vv.appendChild(dot)}if(!has&&dot)dot.remove();$('sVerAskR').hidden=!has;vb.classList.toggle('hasup',has);var ab=$('secAbout');if(ab)ab.classList.toggle('hasup',has);abPut()}
+ function abPut(){var ab=$('secAbout');if(!ab)return;var s=ab.querySelector('.abver');if(!s){s=document.createElement('span');s.className='abver';ab.appendChild(s)}s.textContent=curLabel()}
  function shellNow(){return new Promise(function(ok){var n=+(window.NOTIS_SHELL||0);try{var c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(!c){ok(n);return}var to=setTimeout(function(){ok(n)},700);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));ok(m?+m[1]:n)}navigator.serviceWorker.addEventListener('message',on);c.postMessage('notis-ver')}catch(_){ok(n)}})}
  function checkApk(v){return fetch('https://cluj1313.github.io/notis/apk/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch('https://api.github.com/repos/cluj1313/notis-android/releases/latest',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){return{versionName:j.name}})}).then(function(j){var t=(/\d+\.\d+\.\d+/.exec(String(j.versionName||''))||[''])[0];return t&&gt(t,v)?t:null}).catch(function(){return null})}
  function checkShell(){return Promise.all([shellNow(),fetch('sw.js',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/notis-shell-v(\d+)/.exec(t);return m?+m[1]:0}).catch(function(){return 0})]).then(function(a){return a[1]>a[0]?a[1]:0})}
@@ -184,7 +185,16 @@
   bak();if(!window.spCollect||!window.spCollect._v275)window.addEventListener('load',bak)}
  nsRegroup();
  paint();if(LS.get('ns_autoupd',0))setTimeout(check,1200);else showIdle();
- function showIdle(){vv.textContent=curLabel()}
+ function showIdle(){vv.textContent=curLabel();abPut()}
+ function ulkAsk(){if(LS.get('ns_unlock',''))return;if($('ulkAsk')||typeof ulkSet!=='function')return;
+  var d=document.createElement('div');d.id='ulkAsk';d.className='modal show';
+  d.innerHTML='<div class="card jvdlg" role="dialog"><div class="lbl"><span>'+esc(TR('Deblocare'))+'</span></div><p class="hint">'+esc(TR('Alege cum deschizi Notis. Poți schimba modul oricând din Setări, la Deblocare.'))+'</p><div class="ulkpick" id="ulkAskB"><button type="button" data-m="pin"><span class="em">📌</span><span>'+esc(TR('PIN'))+'</span></button><button type="button" data-m="bio"><span class="em">🫆</span><span>'+esc(TR('Amprentă'))+'</span></button><button type="button" data-m="pat"><span class="em"><i class="p9" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></span><span>'+esc(TR('9 puncte'))+'</span></button></div><div class="hint" id="ulkAskH"></div><div id="ulkAskP" hidden></div></div>';
+  document.body.appendChild(d);
+  function bioOk(){try{return !!(window.NotisNative&&NotisNative.bioAvail&&NotisNative.bioAvail())}catch(_){return false}}
+  function done(){var n=$('ulkAsk');if(n)n.remove()}
+  function draw(){var host=$('ulkAskP');host.hidden=false;host.innerHTML='';var msg=$('ulkAskH');msg.textContent=TR('Desenează între 4 și 6 puncte, apoi încă o dată la fel.');var box=document.createElement('div');host.appendChild(box);var one='',board=patBoard(box,{onBad:function(m){msg.textContent=m},onDone:function(seq){if(!one){one=seq;msg.textContent=TR('Desenează din nou, la fel.');board.clear();return}if(seq!==one){one='';msg.textContent=TR('Nu se potrivește. Începe din nou.');board.clear();return}msg.textContent='…';patSave(seq).then(function(){ulkSet('pat');done()}).catch(function(){msg.textContent=TR('Nu s-a putut salva modelul')})}})}
+  $('ulkAskB').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var m=b.dataset.m;if(m==='bio'&&!bioOk()){$('ulkAskH').textContent=TR('Amprenta merge în aplicația Notis pentru Android.');return}if(m==='pat'){draw();return}ulkSet(m);done()})}
+ setTimeout(ulkAsk,700);
 })();
 try{renderNotes()}catch(_){}
 

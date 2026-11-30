@@ -891,6 +891,7 @@ $('bSettings').onclick=function(){draft={clockFont:cfg.clockFont,clockColor:cfg.
  $('sRemindUrg').checked=cfg.remindUrgent!==false;addPosPaint();showVals();updEngineUI();updVoiceRow();buildFontGrid();buildColors();renderBkList();$('modal').classList.add('show')};
 function closeModal(){applyClock(cfg);applyNewsSize(newsScale);renderNews(newsCats);$('modal').classList.remove('show')}
 $('sCancel').onclick=closeModal;
+if($('sX'))$('sX').onclick=closeModal;
 $('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
 function geocode(q){return fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=5&language=ro&format=json').then(function(r){return r.json()}).then(function(j){return j.results||[]})}
 var gT=null;
@@ -2314,6 +2315,7 @@ $('sShareApp').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key=
 (function(){var M=$('modal');if(!M)return;var F=1.12;
  function fz(root){if(root.nodeType!==1||!M.contains(root))return;var L=[root].concat([].slice.call(root.querySelectorAll('*'))),W=[];
   L.forEach(function(e){if(e.hasAttribute('data-fz')||/^(OPTION|SCRIPT|STYLE|svg|path|circle|rect|line|g|INPUT)$/i.test(e.tagName))return;
+   if(e.closest&&e.closest('#dsgn .dsh'))return;
    var px=parseFloat(getComputedStyle(e).fontSize),pp=e.parentElement?parseFloat(getComputedStyle(e.parentElement).fontSize):0;if(!(px>0))return;
    e.setAttribute('data-fz',px);if(px>18||(e!==M&&Math.abs(px-pp)<.01&&e.parentElement&&e.parentElement!==M&&M.contains(e.parentElement)))return;W.push([e,px])});
   W.forEach(function(x){x[0].style.setProperty('font-size',(Math.round(x[1]*F*2)/2)+'px','important')})}
