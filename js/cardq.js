@@ -64,9 +64,10 @@ function warp(src,W,H,Q){var sw=src.width,sh=src.height,sd=src.data,x0=Q[0][0],y
 /* cardCrop(blob) → Promise<Blob|null>: the card alone, perspective-corrected (tight, edge to edge); null when no card is found for sure */
 window.cardCrop=function(blob){return new Promise(function(res){if(!blob)return res(null);var u=URL.createObjectURL(blob),im=new Image();im.onerror=function(){URL.revokeObjectURL(u);res(null)};im.onload=function(){URL.revokeObjectURL(u);try{
   var w=im.naturalWidth,h=im.naturalHeight,Q=window.cardQuad(im,w,h);if(!Q)return res(null);
+  var capS=Math.min(1,1600/Math.max(w,h));if(capS<1){Q=Q.map(function(p){return[p[0]*capS,p[1]*capS]});w=Math.max(8,Math.round(im.naturalWidth*capS));h=Math.max(8,Math.round(im.naturalHeight*capS))}
   /* 0.4% inward so not one background pixel survives on the border */
   var mx=(Q[0][0]+Q[1][0]+Q[2][0]+Q[3][0])/4,my=(Q[0][1]+Q[1][1]+Q[2][1]+Q[3][1])/4;Q=Q.map(function(p){return[mx+(p[0]-mx)*0.992,my+(p[1]-my)*0.992]});
   var W=Math.max(Math.hypot(Q[1][0]-Q[0][0],Q[1][1]-Q[0][1]),Math.hypot(Q[2][0]-Q[3][0],Q[2][1]-Q[3][1])),H=Math.max(Math.hypot(Q[3][0]-Q[0][0],Q[3][1]-Q[0][1]),Math.hypot(Q[2][0]-Q[1][0],Q[2][1]-Q[1][1])),sc=Math.min(1,1600/Math.max(W,H));W=Math.max(8,Math.round(W*sc));H=Math.max(8,Math.round(H*sc));
-  var fc=document.createElement('canvas');fc.width=w;fc.height=h;var fx=fc.getContext('2d');fx.drawImage(im,0,0);var o=warp(fx.getImageData(0,0,w,h),W,H,Q),oc=document.createElement('canvas');oc.width=W;oc.height=H;oc.getContext('2d').putImageData(o,0,0);fc.width=fc.height=0;
+  var fc=document.createElement('canvas');fc.width=w;fc.height=h;var fx=fc.getContext('2d');fx.drawImage(im,0,0,w,h);var o=warp(fx.getImageData(0,0,w,h),W,H,Q),oc=document.createElement('canvas');oc.width=W;oc.height=H;oc.getContext('2d').putImageData(o,0,0);fc.width=fc.height=0;
   oc.toBlob(function(b){res(b||null)},'image/jpeg',0.9)}catch(_){res(null)}};im.src=u})};
 })();

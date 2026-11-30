@@ -370,8 +370,8 @@ function enTap(en){var p=en.dataset.eid,was=XO[p];XO={};if(!was)XO[p]=1;rer()}
 function enOf(e){var r=e.target.closest('.pwen');return r&&xIt(r.dataset.eid)}
 /* v228: Cărți de vizită + Poze acte = list of one-line names; tap a name → the photo opens (front only); tap the photo → back to the name. Names are only labels: the old fields (firm, tel, mail, note, back photo) stay stored untouched. Document names live in D.dn {photoId:name}. */
 function xTopN(){return '<div class="pwtop"><button type="button" class="btn pwbig" data-pa="pcam">📷 '+esc(TR('Cameră'))+'</button><button type="button" class="btn pwbig" data-pa="pgal">🖼 '+esc(TR('Galerie'))+'</button></div>'}
-/* v264: store cards toggle like business cards. Open = only the QR (no card number) when a code exists, else the photo. Tap the QR or the photo to return to the name. */
-function xNRow(pid,lb,f,b,kind,x){var o=!!XO[pid],loy=kind==='loy'&&x,qr=o&&loy&&x.code?xCodeSVG({code:x.code,fmt:'qr_code'}):'';
+/* v264: store cards toggle like business cards. Open = the whole card photo. A code is never read on its own when the photo is added; tap the photo to return to the name. */
+function xNRow(pid,lb,f,b,kind,x){var o=!!XO[pid],loy=kind==='loy'&&x,qr=o&&loy&&!f&&x.code?xCodeSVG({code:x.code,fmt:'qr_code'}):'';
  var head='<div class="pwbh"><span class="pwbl'+(lb?'':' pwbe')+'">'+esc(lb||TR('Fără nume'))+'</span></div>';
  if(!o)return '<div class="pwbn" data-bid="'+esc(pid)+'" data-bk="'+kind+'">'+head+'</div>';
  var pic=qr?'<div class="pwqf" data-qr="1">'+qr+'</div>':(f?'<div class="pwpf" data-pr="'+esc(f)+'"></div>':'')+(b&&kind==='doc'&&!qr?'<div class="pwpf pwpb" data-pr="'+esc(b)+'"></div>':'');
@@ -383,12 +383,15 @@ function xPhL(it,kind){var R=reps(),a=ordSort(it.slice(),function(x){return x.id
  return xTopN()+'<div class="pwbnl">'+(a.length?a.map(function(x){return xEnt(x,R)}).join(''):'<p class="pwhint">'+esc(TR('Nimic aici încă.'))+'</p>')+'</div>'+(kind==='loy'?'<button type="button" class="btn pwbig pwadd" data-pa="xnew">+ '+esc(TR('Adaugă card'))+'</button>':'')}
 function xNRef(kind){if(kind!=='doc')rer();else xDocs()}
 function xNPrompt(kind,pid){setTimeout(function(){jvPrompt(TR('Nume'),'',function(v){if(!K||!D)return;if(kind!=='doc'){var x=xIt(pid);if(!x)return;x.name=v;x.mod=Date.now()}else{D.dn=D.dn||{};D.dn[pid]=v}save().then(function(){xNRef(kind)})})},80)}
-/* add: photo → automatic crop (corners found: saved straight away, bar "✂ Decupat automat · Original · Ajustează") or the manual crop editor (drag corners) when nothing is found → ask the name */
-function xAddN(kind,cap){xPickCrop(cap,function(b,orig){if(!K||!D)return;var got=kind==='loy'?xReadCode(b):Promise.resolve(null);got.then(function(code){return xPut(b,'pw:'+kind).then(function(rid){if(!K||!D)return phDel(rid);var n=Date.now(),pid=rid;if(kind!=='doc'){pid=id();var it={id:pid,t:kind,cat:cat,name:'',ph:rid,ts:n,mod:n};if(code){it.code=code;it.fmt='qr_code'}D.items.push(it)}else{D.dn=D.dn||{};D.dn[rid]=''}
+/* add: photo → crop editor (the whole picture, frame on the edges). Store cards do not auto-scan a QR and do not run the slow card detector — the photo stays the whole card. Other photos still auto-crop when a card is found. */
+function xAddN(kind,cap){xPickCrop(cap,function(b,orig){if(!K||!D)return;xPut(b,'pw:'+kind).then(function(rid){if(!K||!D)return phDel(rid);var n=Date.now(),pid=rid;if(kind!=='doc'){pid=id();var it={id:pid,t:kind,cat:cat,name:'',ph:rid,ts:n,mod:n};D.items.push(it)}else{D.dn=D.dn||{};D.dn[rid]=''}
   if(orig){XCR={rid:rid,b:orig};xCropBar()}
-  return save().then(function(){xNRef(kind);xNPrompt(kind,pid);if(code)toast(TR('Cod găsit'))})})}).catch(function(){toast(TR('Nu am putut adăuga poza'))})})}
-function xPickCrop(cap,fn){xFile(cap,function(l){var f=l[0];if(!f||typeof cropEdit!=='function')return;var c0=null;
- phCompress(f).then(function(c){c0=c;return xCrop(c0).catch(function(){return null})}).then(function(a){if(a)return{b:a,o:c0};window.__cropCard=1;return cropEdit(c0,1,1).then(function(b){return{b:b,o:null}})}).then(function(r){window.__cropCard=0;if(!r||!r.b)return;fn(r.b,r.o)}).catch(function(){window.__cropCard=0;toast(TR('Nu am putut adăuga poza'))})})}
+  return save().then(function(){xNRef(kind);xNPrompt(kind,pid)})}).catch(function(){toast(TR('Nu am putut adăuga poza'))})},kind==='loy')}
+function xPickCrop(cap,fn,whole){xFile(cap,function(l){var f=l[0];if(!f||typeof cropEdit!=='function')return;
+ if(typeof cropBusy==='function')cropBusy(1);
+ if(whole){window.__cropCard=0;cropEdit(f,1,1).then(function(b){window.__cropCard=0;if(!b){if(typeof cropBusy==='function')cropBusy(0);var o=$('crop');if(o)o.classList.remove('show','ld');return}fn(b,null)}).catch(function(){window.__cropCard=0;if(typeof cropBusy==='function')cropBusy(0);var o=$('crop');if(o)o.classList.remove('show','ld');toast(TR('Nu am putut adăuga poza'))});return}
+ var c0=null;function manual(c){window.__cropCard=0;return cropEdit(c,1,1).then(function(b){return{b:b,o:null}})}
+ phCompress(f).then(function(c){c0=c;return xCrop(c0).catch(function(){return null}).then(function(a){if(a)return{b:a,o:c0};return manual(c0)})}).then(function(r){window.__cropCard=0;if(!r||!r.b){if(typeof cropBusy==='function')cropBusy(0);var o=$('crop');if(o)o.classList.remove('show','ld');return}fn(r.b,r.o)}).catch(function(){window.__cropCard=0;if(typeof cropBusy==='function')cropBusy(0);var o=$('crop');if(o)o.classList.remove('show','ld');toast(TR('Nu am putut adăuga poza'))})})}
 function xReadCode(blob){if(!('BarcodeDetector' in window)||!blob)return Promise.resolve(null);
  var p=Promise.resolve(BarcodeDetector.getSupportedFormats?BarcodeDetector.getSupportedFormats():null).then(function(fm){var bd=fm&&fm.length?new BarcodeDetector({formats:fm}):new BarcodeDetector();return createImageBitmap(blob).then(function(bm){return bd.detect(bm).then(function(r){try{bm.close()}catch(_){}return r})})}).then(function(r){if(!r||!r.length||!r[0].rawValue)return null;return String(r[0].rawValue).trim()||null}).catch(function(){return null});
  return Promise.race([p,new Promise(function(res){setTimeout(function(){res(null)},2500)})])}
