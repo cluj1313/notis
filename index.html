@@ -2158,7 +2158,37 @@ b,strong,h1,h2,h3,h4,h5,h6,th,dt,summary,legend,caption{font-weight:400}
 </style>
 <script src="js/v223.js"></script>
 <script src="js/v224.js"></script>
+<style id="v278css">
+/* v278: section titles follow the theme (light card = dark ink). Share dialog sits above Setări. Solid page colour is the page, not a grey veil. */
+#modal .sec,#modal .sect,#modal .secact{color:var(--txt)!important;border-top-color:var(--line)!important}
+#sX{color:var(--txt)!important}
+#modal .shBox,#modal .shTx,#modal .fCode,#modal .fCode .btn,#modal .fCode input{color:var(--txt)!important}
+#spModal.show{z-index:80!important}
+:root[data-bg=color] #notesPg,:root[data-bg=color] #noteFull{background:var(--bgcol,#1b3a5c)!important}
+:root[data-bglum=light][data-bg=color] #spView .tki{background:rgba(255,255,255,.94)!important;color:#1a2330!important;border-color:rgba(20,30,40,.14)!important}
+:root[data-bglum=light][data-bg=color] #notesPg #notesList .note .t,
+:root[data-bglum=light][data-bg=color] #notesPg #spView :is(.ux,.tkt,.tkx,.tks,.tkemp),
+:root[data-bglum=light][data-bg=color] #noteFull :is(#nfText,#nfTitle,#nfView,#nfItems .cit){color:#1a2330!important}
+:root[data-bglum=light][data-bg=color] #spView :is(.tknew,.tksort){background:rgba(255,255,255,.94)!important;color:#1a2330!important;border-color:rgba(20,30,40,.16)!important}
+:root[data-bglum=dark][data-bg=color] #spView .tki{background:rgba(8,12,20,.84)!important;color:#f4f7fb!important;border-color:rgba(255,255,255,.16)!important}
+:root[data-bglum=dark][data-bg=color] #notesPg #spView :is(.ux,.tkt,.tkx,.tks,.tkemp){color:#f4f7fb!important}
+#bgMenu{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(280px,calc(100vw - 24px));max-height:min(78vh,520px);overflow:auto;background:#18181b;color:#f4f4f5;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5);font-weight:300}
+#bgMenu .tsh{display:flex;align-items:center;font-family:Oswald,sans-serif;font-weight:300;font-size:17px;margin-bottom:8px}
+#bgMenu .tsh span{flex:1}#bgMenu .tsx{background:none;border:0;color:#f4f4f5;font-size:22px;padding:0 4px;cursor:pointer}
+#bgMenu .tsgrid{display:grid;grid-template-columns:repeat(8,22px);gap:4px;margin:6px 0 8px}
+#bgMenu .tsgrid button{width:22px;height:22px;border-radius:4px;border:1px solid rgba(255,255,255,.22);padding:0;cursor:pointer}
+#bgMenu .tsgrid button.on{box-shadow:0 0 0 2px #fff}
+#bgMenu .tsprow{display:flex;align-items:center;gap:4px;margin-top:8px}
+#bgMenu .tsauto,#bgMenu #bgPlus{width:22px;height:22px;border-radius:5px;border:1px solid rgba(255,255,255,.35);padding:0;background:transparent;color:#ddd;cursor:pointer}
+#bgMenu .tsauto{background:conic-gradient(#fff 0 50%,#18181b 0)}
+#bgMenu .tsauto.on{box-shadow:0 0 0 2px #fff}
+#bgMenu .tsal{font-size:12px;margin:0 6px 0 1px}
+#bgMenu #bgHex{width:44px;height:26px;padding:0;border:1px solid rgba(255,255,255,.5);border-radius:6px;background:transparent}
+#bgMenu .bghint{font-size:12px;line-height:1.35;opacity:.75;margin:8px 0}
+#bgMenu .tsrs{margin-top:8px;width:100%;height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#d4d4d8;font-size:14px;cursor:pointer}
+</style>
 <script src="js/v231.js"></script>
+<script src="js/v278.js"></script>
 
 <style id="notis-norg-css">
 /* Note titles match the tab/separator face: Oswald Light 300 (weight 400 was picking the thicker 500 cut). */
@@ -2586,9 +2616,15 @@ html.jv-notes #nHistBar{
 #ulkAsk{z-index:96;align-items:center;background:rgba(0,0,0,.45)}
 #ulkAsk .hint{margin:8px 0 0;line-height:1.35}
 </style>
+<style id="v278late">
+#modal .sec,#modal .sect,#modal .secact{color:var(--txt)!important;border-top-color:var(--line)!important}
+#sX{color:var(--txt)!important}
+#modal .shBox,#modal .shTx,#modal .fCode,#modal .fCode .btn,#modal .fCode input,#modal .shGo{color:var(--txt)!important}
+#spModal.show{z-index:80!important}
+</style>
 
 <script>
-window.NOTIS_SHELL=277;
+window.NOTIS_SHELL=278;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
