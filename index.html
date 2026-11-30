@@ -2505,9 +2505,22 @@ html.norg #noteFull #nfPin.nfpinb{font-size:calc(14px * var(--icos,1.25))!import
   border-radius:12px!important;
 }
 </style>
+<style id="v272css">
+/* v272: editor text is Oswald Light. Weight 400 was picking the thicker 500 cut. */
+#noteFull #nfTitle,
+#noteFull #nfItems .cit,
+#noteFull .nbc .cit,
+#noteFull #nfText,
+#noteFull #nfBlocks .nbt,
+#noteFull #nfView{
+  font-family:"Oswald",Roboto,system-ui,sans-serif!important;
+  font-weight:300!important;
+  font-synthesis:none!important;
+}
+</style>
 
 <script>
-window.NOTIS_SHELL=271;
+window.NOTIS_SHELL=272;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
