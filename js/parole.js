@@ -371,7 +371,7 @@ function enOf(e){var r=e.target.closest('.pwen');return r&&xIt(r.dataset.eid)}
 /* v228: Cărți de vizită + Poze acte = list of one-line names; tap a name → the photo opens (front only); tap the photo → back to the name. Names are only labels: the old fields (firm, tel, mail, note, back photo) stay stored untouched. Document names live in D.dn {photoId:name}. */
 function xTopN(){return '<div class="pwtop"><button type="button" class="btn pwbig" data-pa="pcam">📷 '+esc(TR('Cameră'))+'</button><button type="button" class="btn pwbig" data-pa="pgal">🖼 '+esc(TR('Galerie'))+'</button></div>'}
 /* v264: store cards toggle like business cards. Open = the whole card photo. A code is never read on its own when the photo is added; tap the photo to return to the name. */
-function xNRow(pid,lb,f,b,kind,x){var o=!!XO[pid],loy=kind==='loy'&&x,qr=o&&loy&&!f&&x.code?xCodeSVG({code:x.code,fmt:'qr_code'}):'';
+function xNRow(pid,lb,f,b,kind,x){var o=!!XO[pid],loy=kind==='loy'&&x;if(loy&&x.ph)f=x.ph;var qr=o&&loy&&!f&&x.code?xCodeSVG({code:x.code,fmt:'qr_code'}):'';
  var head='<div class="pwbh"><span class="pwbl'+(lb?'':' pwbe')+'">'+esc(lb||TR('Fără nume'))+'</span></div>';
  if(!o)return '<div class="pwbn" data-bid="'+esc(pid)+'" data-bk="'+kind+'">'+head+'</div>';
  var pic=qr?'<div class="pwqf" data-qr="1">'+qr+'</div>':(f?'<div class="pwpf" data-pr="'+esc(f)+'"></div>':'')+(b&&kind==='doc'&&!qr?'<div class="pwpf pwpb" data-pr="'+esc(b)+'"></div>':'');
@@ -411,7 +411,7 @@ function pcTap(el,e){var pid=el.dataset.pid,doc=el.classList.contains('pwdoc'),x
  if(TRM===cat){if(doc)ask(TR('Ștergi această poză?'),function(){xDocDel(pid)});else{openId=x.id;delE()}return}
  var im=e.target.closest('[data-pr]'),now=Date.now(),dbl=XOT.id===pid&&now-XOT.t<350;XOT={id:pid,t:dbl?0:now};
  if(dbl){if(!(x&&x.code)){if(XO[pid])delete XO[pid];else XO[pid]=1;(doc?xDocs():rer())}var rid=im&&im.dataset.pr;if(rid&&XU[rid])xZoom(rid,1);return}
- if(x&&x.t==='loy'&&x.code){xShow(x);return}
+ if(x&&x.t==='loy'&&x.code&&!x.ph){xShow(x);return}
  if(XO[pid])delete XO[pid];else XO[pid]=1;(doc?xDocs():rer())}
 function xAddPh(kind,l){var f=l[0];if(!f)return;xPutC(f,'pw:'+kind).then(function(rid){if(!K||!D)return phDel(rid);var n=Date.now();D.items.push({id:id(),t:kind,cat:cat,name:'',ph:rid,ts:n,mod:n});return save().then(rer)}).catch(function(){toast(TR('Nu am putut adăuga poza'))})}
 function xAddBack(pid,cap){var x=xIt(pid);xFile(cap,function(l){if(!l[0])return;xPutC(l[0],x?'pw:'+x.t:'pw:docb:'+pid).then(function(rid){if(!K)return;if(x){if(x.ph2)phDel(x.ph2).catch(function(){});x.ph2=rid;x.mod=Date.now();XO[pid]=1;return save().then(rer)}XO[pid]=1;xDocs()}).catch(function(){toast(TR('Nu am putut adăuga poza'))})})}
@@ -538,7 +538,8 @@ function xCodeSVG(x){var t=String(x.code||'').trim();if(!t)return '';var qr=x.fm
  if(qr){var m=bQR(t);if(!m)return '';var N=m.length,Q=4,p='';m.forEach(function(r,y){r.forEach(function(v,xx){if(v)p+='M'+(xx+Q)+' '+(y+Q)+'h1v1h-1z'})});return '<svg class="pwqr" viewBox="0 0 '+(N+2*Q)+' '+(N+2*Q)+'" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="'+p+'" fill="#000"/></svg>'}
  var bars=(/^\d{8}$|^\d{12,13}$/.test(t)&&eChk(t)&&x.fmt!=='code_128')?bEAN(t):bC128(t);if(!bars)return '';var Q2=12,W=bars.length+2*Q2,r='';bars.forEach(function(v,i){if(v)r+='M'+(i+Q2)+' 0h1v60h-1z'});
  return '<svg class="pwbar" viewBox="0 0 '+W+' 60" preserveAspectRatio="none" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="'+r+'" fill="#000"/></svg>'}
-function xShow(x){if(!x||!x.code)return;var z=document.createElement('div');z.id='pwBig';z.className='pwbig2';z.innerHTML='<b>'+esc(x.name||'')+'</b>'+xCodeSVG({code:x.code,fmt:'qr_code'})+'<button type="button" class="btn pwbig" data-z="x">'+esc(TR('Închide'))+'</button>';
+function xShow(x){if(!x)return;if(x.ph){var rid=x.ph;xGet(rid).then(function(r){if(!r){xShowCode(x);return}return xOpen(r).then(function(){if(XU[rid])xZoom(rid,1);else xShowCode(x)})}).catch(function(){xShowCode(x)});return}xShowCode(x)}
+function xShowCode(x){if(!x||!x.code)return;var z=document.createElement('div');z.id='pwBig';z.className='pwbig2';z.innerHTML='<b>'+esc(x.name||'')+'</b>'+xCodeSVG({code:x.code,fmt:'qr_code'})+'<button type="button" class="btn pwbig" data-z="x">'+esc(TR('Închide'))+'</button>';
  document.body.appendChild(z);try{var n=NN();n&&n.bright&&n.bright(1)}catch(_){}z.addEventListener('click',function(e){if(e.target.closest('[data-z]'))xBigC()})}
 function xBigC(){var z=$('pwBig');if(!z)return;z.remove();try{var n=NN();n&&n.bright&&n.bright(-1)}catch(_){}}
 /* ---- scan with the camera / from a gallery image: BarcodeDetector (no image is stored) ---- */

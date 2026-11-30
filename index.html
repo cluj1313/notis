@@ -2280,14 +2280,7 @@ html.norg #noteFab,#noteFab{padding:0!important;font-size:0!important;line-heigh
 #noteFull .nfhist .btn.pill.hist svg,#noteFull .nfhist #nfMic svg{stroke-width:1.15!important}
 </style>
 <style id="v268css">
-/* v268: Oswald Light one-line titles were clipped under the row (descenders). Room under the glyphs, ellipsis kept. */
-html[data-font="oslight"] #notesList .note:not(.npeek):not(.nsep) .t,
-html[data-font="oslight"] #notesList .nfo .t{
-  line-height:1.55;
-  padding-top:.08em;
-  padding-bottom:.28em;
-  overflow:hidden;
-}
+/* v268 kept below; v269 replaces the title clip (titles are always Oswald 300, not only data-font=oslight). */
 html[data-font="oslight"] #notesList .note:not(.npeek):not(.nsep){align-items:center}
 /* pin: smaller, washed until it is on, then a hotter red */
 #noteFull #nfPin.nfpinb{
@@ -2307,8 +2300,77 @@ html.norg #noteFull #nfPin.nfpinb{font-size:calc(14px * var(--icos,1.25))!import
 #cropBar #cropSkip{min-width:44px;min-height:44px;font-size:22px;line-height:1;padding:0 12px}
 #cropBar #cropSkip[hidden]{display:none!important}
 </style>
+<style id="v269css">
+/* v269: one-line titles are always Oswald 300. A tight line-height (tab spacing) was clipping the descenders. */
+#notesList .note:not(.npeek):not(.nsep) .t,
+#notesList .nfo .t,
+#notesPg.tsL #notesList .note:not(.npeek):not(.nsep) .t,
+#notesPg.tsL #notesList .nfo .t{
+  line-height:max(1.8,var(--tslh,1.5))!important;
+  padding-top:.2em!important;
+  padding-bottom:.5em!important;
+  overflow:hidden!important;
+}
+#notesList .note:not(.npeek):not(.nsep),
+#notesList .nfo{align-items:center}
+/* bottom icons: a bit smaller and thinner */
+#noteFull .nfhist svg,
+#nHistBar .btn.pill.hist svg{
+  width:14px!important;height:14px!important;stroke-width:.8!important;
+}
+#noteFull .nfhist .btn.pill.hist{
+  width:34px!important;height:34px!important;min-width:34px!important;flex:0 0 34px!important;
+}
+#noteFull .nfhist #nfMic,#noteFull .nfhist #nfRead{
+  width:38px!important;height:38px!important;min-width:38px!important;flex:0 0 38px!important;
+}
+#noteFull .nfhist .nfhistpill{height:36px}
+#noteFull .nfhist .nfhistpill #nfUndo.btn,
+#noteFull .nfhist .nfhistpill #nfRedo.btn{
+  width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;
+  min-height:32px!important;max-height:32px!important;flex:0 0 32px!important;
+}
+#nHistBar{height:36px}
+#nHistBar .btn.pill.hist{width:36px!important;height:32px!important}
+/* color picker: Auto / + / Custom stay left so the second custom (the swatch) is fully inside */
+#lpBox:has(.nspick),#tsMenu{
+  width:min(280px,calc(100vw - 24px));
+  max-width:min(280px,calc(100vw - 24px));
+  overflow-x:hidden;
+}
+#lpBox .nsprow,#tsMenu .tsprow{
+  display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;
+  gap:4px;width:100%;box-sizing:border-box;margin-top:8px;
+}
+#lpBox .nsprow .nsnone,#lpBox .nsprow .nsplus,
+#tsMenu .tsprow .tsauto,#tsMenu .tsprow #tsPlus{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  width:22px!important;min-width:22px!important;max-width:22px!important;height:22px!important;
+  flex:0 0 22px!important;padding:0!important;margin:0!important;
+}
+#lpBox .nsprow .nslbl,#tsMenu .tsprow .tsal,#tsMenu .tsprow .tscl{
+  flex:0 0 auto;font-size:12px;line-height:1;margin:0 6px 0 1px;white-space:nowrap;
+}
+#lpBox .nshex,#tsMenu #tsHex{
+  -webkit-appearance:none;appearance:none;
+  flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;
+  height:26px!important;margin:0!important;padding:0!important;
+  border:1px solid rgba(255,255,255,.5)!important;border-radius:6px;background:transparent;
+  box-sizing:border-box;overflow:hidden;
+}
+#lpBox .nshex::-webkit-color-swatch-wrapper,#tsMenu #tsHex::-webkit-color-swatch-wrapper{padding:0}
+#lpBox .nshex::-webkit-color-swatch,#tsMenu #tsHex::-webkit-color-swatch{border:0;border-radius:5px}
+/* version row: badge + update ask */
+#sVer .sverv{display:inline-flex;align-items:center;gap:6px}
+#sVer .sverd{width:9px;height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 3px rgba(255,59,48,.28);flex:none}
+#sVerUp{padding:2px 2px 8px}
+#sVerUp .svrow{display:flex;align-items:flex-start;gap:10px;margin:6px 0;font-size:14px;line-height:1.35;font-weight:300}
+#sVerUp .svrow input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--cyan)}
+#sVerUp .svrow[hidden]{display:none!important}
+</style>
 
 <script>
+window.NOTIS_SHELL=269;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}

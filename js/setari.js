@@ -95,17 +95,33 @@
   if(!CREATOR_CONTACT){noMail();return}
   try{location.href=mt}catch(_){noMail();return}
   setTimeout(function(){if(!gone&&!document.hidden)noMail()},1500)});
- /* ---- Versiune ---- */
- var vb=$('sVer'),vv=$('sVerV'),newer=null;$('sVerL').textContent=TR('Versiune');
+ /* ---- Versiune: badge + „fă update acum” + update automat. Shell-ul se compară cu versiunea instalată, nu cu NOTIS_WEB_REL. ---- */
+ var vb=$('sVer'),vv=$('sVerV'),apkN=null,webN=0;$('sVerL').textContent=TR('Versiune');
+ var up=document.createElement('div');up.id='sVerUp';
+ up.innerHTML='<label class="svrow" id="sVerAskR" hidden><input type="checkbox" id="sVerNow"> <span id="sVerAsk"></span></label><label class="svrow"><input type="checkbox" id="sVerAuto"> <span id="sVerAutoL"></span></label>';
+ vb.insertAdjacentElement('afterend',up);
+ $('sVerAsk').textContent=TR('Există versiune mai recentă, dorești să faci update acum?');
+ $('sVerAutoL').textContent=TR('Update automat');
+ $('sVerAuto').checked=!!LS.get('ns_autoupd',0);
  function vn(s){return String(s||'').replace(/[^0-9.]/g,'').split('.').map(function(x){return +x||0})}
  function gt(a,b){a=vn(a);b=vn(b);for(var i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0)}return false}
- function show(st){var v=ver();vv.textContent=(v?v:'web '+NOTIS_WEB_REL)+' · '+st}
- window.__updGt=gt;function check(){show(TR('se verifică…'));var v=ver();
-  if(v){/* v178: compare versionName with versionName (apk/version.json, fallback release title) — never the vNNN tag */fetch('https://cluj1313.github.io/notis/apk/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch('https://api.github.com/repos/cluj1313/notis-android/releases/latest',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){return{versionName:j.name}})}).then(function(j){var t=(/\d+\.\d+\.\d+/.exec(String(j.versionName||''))||[''])[0];if(t&&gt(t,v)){newer=t;show('🆕 '+TR('Update nou')+': '+newer)}else{newer=null;show('✓ '+TR('Ultima versiune'))}}).catch(function(){show(TR('verificare indisponibilă'))});return}
-  fetch('sw.js',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/notis-shell-v(\d+)/.exec(t),n=m?+m[1]:0;if(n>+NOTIS_WEB_REL.slice(1)){newer='v'+n;show('🆕 '+TR('Update nou')+': web v'+n)}else{newer=null;show('✓ '+TR('Ultima versiune'))}}).catch(function(){show(TR('verificare indisponibilă'))})}
- vb.addEventListener('click',function(){if(newer){if(ver()){try{if(NotisNative.updCheck){NotisNative.updCheck();return}}catch(_){}location.href='https://cluj1313.github.io/notis/apk/'}else location.reload();return}check()});
- vb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();vb.click()}});
- var vck=0;new MutationObserver(function(){if(M.classList.contains('show')&&Date.now()-vck>60000){vck=Date.now();check()}}).observe(M,{attributes:true,attributeFilter:['class']});show('');
+ function curLabel(){var v=ver();return v?v:('web '+(window.NOTIS_SHELL||NOTIS_WEB_REL))}
+ function paint(){var has=!!(apkN||webN);vv.textContent=curLabel();var dot=vv.querySelector('.sverd');if(has&&!dot){dot=document.createElement('i');dot.className='sverd';dot.setAttribute('aria-hidden','true');vv.appendChild(dot)}if(!has&&dot)dot.remove();$('sVerAskR').hidden=!has;vb.classList.toggle('hasup',has)}
+ function shellNow(){return new Promise(function(ok){var n=+(window.NOTIS_SHELL||0);try{var c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(!c){ok(n);return}var to=setTimeout(function(){ok(n)},700);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));ok(m?+m[1]:n)}navigator.serviceWorker.addEventListener('message',on);c.postMessage('notis-ver')}catch(_){ok(n)}})}
+ function checkApk(v){return fetch('https://cluj1313.github.io/notis/apk/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch('https://api.github.com/repos/cluj1313/notis-android/releases/latest',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){return{versionName:j.name}})}).then(function(j){var t=(/\d+\.\d+\.\d+/.exec(String(j.versionName||''))||[''])[0];return t&&gt(t,v)?t:null}).catch(function(){return null})}
+ function checkShell(){return Promise.all([shellNow(),fetch('sw.js',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/notis-shell-v(\d+)/.exec(t);return m?+m[1]:0}).catch(function(){return 0})]).then(function(a){return a[1]>a[0]?a[1]:0})}
+ function doUp(){var sw=navigator.serviceWorker,prep=sw&&sw.getRegistration?sw.getRegistration().then(function(r){if(r&&r.update)return r.update()}).catch(function(){}):Promise.resolve();
+  if(apkN&&ver()){prep.then(function(){try{if(window.NotisNative&&NotisNative.updCheck){NotisNative.updCheck();return}}catch(_){}location.href='https://cluj1313.github.io/notis/apk/'});return}
+  if(webN)prep.then(function(){location.reload()})}
+ function maybeAuto(){if(!LS.get('ns_autoupd',0)||!(apkN||webN))return;var id=(apkN||'')+'|'+(webN||''),k='ns_autoupd_did';if(LS.get(k,'')===id)return;LS.set(k,id);doUp()}
+ window.__updGt=gt;function check(){vv.textContent=curLabel()+' · '+TR('se verifică…');var v=ver(),jobs=[];if(v)jobs.push(checkApk(v));else jobs.push(Promise.resolve(null));jobs.push(checkShell());Promise.all(jobs).then(function(rs){apkN=rs[0];webN=rs[1]||0;paint();maybeAuto()}).catch(function(){paint()})}
+ up.addEventListener('change',function(e){if(e.target.id==='sVerAuto'){LS.set('ns_autoupd',e.target.checked?1:0);if(!e.target.checked)LS.set('ns_autoupd_did','');if(e.target.checked)maybeAuto();return}if(e.target.id==='sVerNow'&&e.target.checked){e.target.checked=false;doUp()}});
+ up.addEventListener('click',function(e){e.stopPropagation()});
+ vb.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#sVerUp'))return;check()});
+ vb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();check()}});
+ var vck=0;new MutationObserver(function(){if(M.classList.contains('show')&&Date.now()-vck>60000){vck=Date.now();check()}}).observe(M,{attributes:true,attributeFilter:['class']});
+ paint();if(LS.get('ns_autoupd',0))setTimeout(check,1200);else showIdle();
+ function showIdle(){vv.textContent=curLabel()}
 })();
 try{renderNotes()}catch(_){}
 
