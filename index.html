@@ -2520,18 +2520,26 @@ html.norg #noteFull #nfPin.nfpinb{font-size:calc(14px * var(--icos,1.25))!import
 </style>
 <style id="v273css">
 /* v273: undo pill matches the + button — same height, same line */
+/* v274: + is 38px. The undo pill matches that circle, not 56px. */
 html.jv-notes #nHistBar{
   bottom:calc(22px + env(safe-area-inset-bottom))!important;
-  height:56px!important;
-  min-height:56px!important;
-  padding:0 8px!important;
+  height:38px!important;
+  min-height:38px!important;
+  max-height:38px!important;
+  padding:0 4px!important;
   align-items:center!important;
   box-sizing:border-box!important;
 }
+#nHistBar #nUndo.btn,
+#nHistBar #nRedo.btn,
 #nHistBar .btn.pill.hist{
-  width:44px!important;
-  height:48px!important;
-  min-height:48px!important;
+  width:32px!important;
+  height:32px!important;
+  min-width:32px!important;
+  max-width:32px!important;
+  min-height:32px!important;
+  max-height:32px!important;
+  flex:0 0 32px!important;
 }
 #notesList .note .nts .nalt{
   display:inline-flex!important;
@@ -2546,7 +2554,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=273;
+window.NOTIS_SHELL=274;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
