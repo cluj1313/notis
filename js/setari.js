@@ -18,7 +18,7 @@
  var icF=$('icoField'),icH=icF&&icF.previousElementSibling;
  if(thH&&bgH&&icF){var D=document.createElement('div');D.className='sec';D.textContent=TR('Design');var B=document.createElement('div');B.className='field';B.id='dsgn';
   var ds={};try{ds=JSON.parse(localStorage.getItem('nt_dsub')||'{}')||{}}catch(e){}
-  function sub(k,title,peek,els){var w=document.createElement('div');w.className='dsub'+(ds[k]?' open':'');var h=document.createElement('div');h.className='dsh';h.setAttribute('role','button');h.setAttribute('tabindex','0');var sp=document.createElement('span');sp.textContent=title;h.appendChild(sp);if(peek)h.appendChild(peek);var b=document.createElement('div');b.className='dsb';els.forEach(function(e){if(e)b.appendChild(e)});w.appendChild(h);w.appendChild(b);
+  function sub(k,title,peek,els){var w=document.createElement('div');w.className='dsub'+(ds[k]?' open':'');w.dataset.k=k;var h=document.createElement('div');h.className='dsh';h.setAttribute('role','button');h.setAttribute('tabindex','0');var sp=document.createElement('span');sp.textContent=title;h.appendChild(sp);if(peek)h.appendChild(peek);var b=document.createElement('div');b.className='dsb';els.forEach(function(e){if(e)b.appendChild(e)});w.appendChild(h);w.appendChild(b);
    var tg=function(e){if(e&&e.target.closest('.peekb'))return;var o=!w.classList.contains('open');w.classList.toggle('open',o);ds[k]=o?1:0;try{localStorage.setItem('nt_dsub',JSON.stringify(ds))}catch(_){}};h.addEventListener('click',tg);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}});B.appendChild(w)}
   thH.parentNode.insertBefore(D,thH);thH.parentNode.insertBefore(B,thH);
   var thF=thH.nextElementSibling,bgF=bgH.nextElementSibling;
@@ -106,7 +106,7 @@
  function vn(s){return String(s||'').replace(/[^0-9.]/g,'').split('.').map(function(x){return +x||0})}
  function gt(a,b){a=vn(a);b=vn(b);for(var i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0)}return false}
  function curLabel(){var v=ver();return v?v:('web '+(window.NOTIS_SHELL||NOTIS_WEB_REL))}
- function paint(){var has=!!(apkN||webN);vv.textContent=curLabel();var dot=vv.querySelector('.sverd');if(has&&!dot){dot=document.createElement('i');dot.className='sverd';dot.setAttribute('aria-hidden','true');vv.appendChild(dot)}if(!has&&dot)dot.remove();$('sVerAskR').hidden=!has;vb.classList.toggle('hasup',has)}
+ function paint(){var has=!!(apkN||webN);vv.textContent=curLabel();var dot=vv.querySelector('.sverd');if(has&&!dot){dot=document.createElement('i');dot.className='sverd';dot.setAttribute('aria-hidden','true');vv.appendChild(dot)}if(!has&&dot)dot.remove();$('sVerAskR').hidden=!has;vb.classList.toggle('hasup',has);var ab=$('secAbout');if(ab)ab.classList.toggle('hasup',has)}
  function shellNow(){return new Promise(function(ok){var n=+(window.NOTIS_SHELL||0);try{var c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(!c){ok(n);return}var to=setTimeout(function(){ok(n)},700);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));ok(m?+m[1]:n)}navigator.serviceWorker.addEventListener('message',on);c.postMessage('notis-ver')}catch(_){ok(n)}})}
  function checkApk(v){return fetch('https://cluj1313.github.io/notis/apk/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch('https://api.github.com/repos/cluj1313/notis-android/releases/latest',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){return{versionName:j.name}})}).then(function(j){var t=(/\d+\.\d+\.\d+/.exec(String(j.versionName||''))||[''])[0];return t&&gt(t,v)?t:null}).catch(function(){return null})}
  function checkShell(){return Promise.all([shellNow(),fetch('sw.js',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/notis-shell-v(\d+)/.exec(t);return m?+m[1]:0}).catch(function(){return 0})]).then(function(a){return a[1]>a[0]?a[1]:0})}
@@ -120,6 +120,69 @@
  vb.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#sVerUp'))return;check()});
  vb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();check()}});
  var vck=0;new MutationObserver(function(){if(M.classList.contains('show')&&Date.now()-vck>60000){vck=Date.now();check()}}).observe(M,{attributes:true,attributeFilter:['class']});
+ /* v275: Setări — totul în secțiuni, plus deblocarea aleasă o singură dată */
+ function nsRegroup(){if($('secApp'))return;var card=M.querySelector('.card'),anchor=$('sCancel')&&$('sCancel').closest('.mrow');if(!card||!anchor)return;
+  var st=document.createElement('style');st.id='v275set';st.textContent='html[data-txc] #notesList .note>.t,html[data-txc] #notesList .note .nsl,html[data-txc] #notesList .note .sepp,html[data-txc] #nfTitle,html[data-txc] #nfText,html[data-txc] #nfItems .ci:not(.done) .cit,html[data-txc] #nfBlocks .nbt,html[data-txc] #nfView{color:var(--txc)!important}'+
+   '#ulkPick{display:flex;flex-direction:column;gap:8px;margin-top:4px}#ulkPick button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(var(--s1R),.35);color:inherit;font:inherit;font-size:16px;text-align:start;cursor:pointer}#ulkPick button.on{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}#ulkPick .em{font-size:22px;width:28px;text-align:center;flex:none;display:inline-flex;align-items:center;justify-content:center}#ulkPick .p9{width:18px;height:18px;display:inline-grid;grid-template-columns:repeat(3,4px);gap:3px}#ulkPick .p9 b{width:4px;height:4px;border-radius:50%;background:currentColor;display:block;padding:0}'+
+   '#ulkPatSet .prow{display:flex;gap:8px;margin-top:8px}#ulkPatSet .prow .btn{flex:1}'+
+   '#txcRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}#txcRow button{min-width:44px;height:36px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:rgba(var(--s1R),.35);color:inherit;font:inherit;font-size:13px;cursor:pointer}#txcRow button.on{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}#txcRow button i{display:block;width:18px;height:18px;border-radius:50%;border:1px solid rgba(127,127,127,.45)}#txcRow input[type=color]{width:44px;height:36px;padding:0;border:0;background:none;cursor:pointer}'+
+   '#aboutBox .abh{font-weight:300;font-size:15px;letter-spacing:.04em;padding:12px 2px 4px}'+
+   '#modal #secAbout.hasup::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 3px rgba(255,59,48,.28);flex:none;margin-right:8px}';
+  document.head.appendChild(st);
+  window.txcApply=function(c){c=String(c||'').trim();if(!/^#[0-9a-fA-F]{6}$/.test(c))c='';var R=document.documentElement;if(!c){R.removeAttribute('data-txc');R.style.removeProperty('--txc')}else{R.setAttribute('data-txc','1');R.style.setProperty('--txc',c)}return c};
+  var curC=LS.get('ns_txc','')||'',cols=[['','Automat'],['#F4F1EA','Crem'],['#FFFFFF','Alb'],['#FFE08A','Galben'],['#9BE7A8','Verde'],['#7FD4FF','Albastru']];txcApply(curC);
+  var fTx=document.createElement('div');fTx.className='field';fTx.id='fTxc';fTx.innerHTML='<label>'+esc(TR('Culoare text'))+'</label><div id="txcRow"></div><div class="hint">'+esc(TR('Culoarea textului din notițe. Automat folosește culoarea temei.'))+'</div>';
+  var trow=fTx.querySelector('#txcRow');function paintTx(c){[].forEach.call(trow.querySelectorAll('button'),function(b){b.classList.toggle('on',(b.dataset.c||'')===(c||''))});var inp=trow.querySelector('input');if(inp&&document.activeElement!==inp&&/^#[0-9a-fA-F]{6}$/.test(c||''))inp.value=c}
+  cols.forEach(function(x){var b=document.createElement('button');b.type='button';b.dataset.c=x[0];if(x[0]){var i=document.createElement('i');i.style.background=x[0];b.appendChild(i);b.setAttribute('aria-label',TR(x[1]))}else b.textContent=TR(x[1]);b.addEventListener('click',function(){var v=txcApply(x[0]);LS.set('ns_txc',v);paintTx(v)});trow.appendChild(b)});
+  var cin=document.createElement('input');cin.type='color';cin.setAttribute('aria-label',TR('Culoare text'));cin.value=/^#[0-9a-fA-F]{6}$/.test(curC)?curC:'#e6ebf1';cin.addEventListener('input',function(){var v=txcApply(cin.value);LS.set('ns_txc',v);paintTx(v)});trow.appendChild(cin);paintTx(curC);
+  function dsub(k){return document.querySelector('#dsgn .dsub[data-k="'+k+'"]')}
+  var font=$('fFont'),ssv=$('fSsv'),nrp=$('fNrp'),smg=$('fSmg'),bgk=$('fBgk'),bgD=dsub('bg');if(bgD&&bgk){var bb=bgD.querySelector('.dsb');if(bb)bb.appendChild(bgk)}
+  var fine=dsub('fine');if(fine){var sp=fine.querySelector('.dsh>span');if(sp)sp.textContent=TR('Carduri')}
+  var frag=document.createDocumentFragment();[font,ssv,nrp,smg].forEach(function(el){if(el)frag.appendChild(el)});['font','ssv'].forEach(function(k){var s=dsub(k);if(s)s.remove()});
+  var bio=$('bioOn'),hold=document.createElement('div');hold.id='bioHold';hold.hidden=true;if(bio)hold.appendChild(bio);card.appendChild(hold);var fb=$('fBio');if(fb)fb.remove();
+  var app=document.createElement('div');app.className='sec';app.id='secApp';app.textContent=TR('Aplicație');
+  var appB=document.createElement('div');appB.id='appBox';[font,fTx,nrp,smg,$('fAddPos'),$('fNorg'),$('fIco'),$('fFico')].forEach(function(el){if(el)appB.appendChild(el)});
+  var aspect=$('dsgn')&&$('dsgn').previousElementSibling;if(aspect&&aspect.classList.contains('sec')){aspect.id='secAspect';aspect.textContent=TR('Aspect')}
+  var uSec=document.createElement('div');uSec.className='sec';uSec.id='secUnlock';uSec.textContent=TR('Deblocare');
+  var uBox=document.createElement('div');uBox.id='unlockBox';
+  uBox.innerHTML='<div class="field"><div class="ulkpick" id="ulkPick" role="radiogroup" aria-label="'+esc(TR('Deblocare'))+'"><button type="button" data-m="pin" role="radio"><span class="em">📌</span><span>'+esc(TR('PIN'))+'</span></button><button type="button" data-m="bio" role="radio"><span class="em">🫆</span><span>'+esc(TR('Amprentă'))+'</span></button><button type="button" data-m="pat" role="radio"><span class="em"><i class="p9" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></span><span>'+esc(TR('9 puncte'))+'</span></button></div><div class="hint" id="ulkHint"></div><div id="ulkPatSet" hidden></div></div>';
+  var hint=uBox.querySelector('#ulkHint'),patSet=uBox.querySelector('#ulkPatSet'),pick=uBox.querySelector('#ulkPick');
+  function bioOk(){try{return !!(window.NotisNative&&NotisNative.bioAvail&&NotisNative.bioAvail())}catch(_){return false}}
+  function drawNew(){patSet.hidden=false;patSet.innerHTML='';var msg=document.createElement('div');msg.className='hint';msg.textContent=TR('Desenează între 4 și 6 puncte.');var host=document.createElement('div');patSet.appendChild(msg);patSet.appendChild(host);var one='',board=patBoard(host,{onBad:function(m){msg.textContent=m},onDone:function(seq){if(!one){one=seq;msg.textContent=TR('Desenează din nou, la fel.');board.clear();return}if(seq!==one){one='';msg.textContent=TR('Nu se potrivește. Începe din nou.');board.clear();return}msg.textContent='…';patSave(seq).then(function(){ulkSet('pat');paintU()}).catch(function(){msg.textContent=TR('Nu s-a putut salva modelul')})}})}
+  function patStatus(){patSet.hidden=false;patSet.innerHTML='<div class="hint">'+esc(TR('Model salvat. La deschidere apar doar cele 9 puncte.'))+'</div><div class="prow"><button type="button" class="btn" id="patCh">'+esc(TR('Schimbă'))+'</button><button type="button" class="btn" id="patDl">'+esc(TR('Șterge'))+'</button></div>';
+   patSet.querySelector('#patCh').onclick=function(){drawNew()};patSet.querySelector('#patDl').onclick=function(){patClear();ulkSet('pin');paintU()}}
+  function paintU(){var m=ulkMode();[].forEach.call(pick.querySelectorAll('button'),function(b){var on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')});
+   if(m==='pin'){hint.textContent=TR('La deschidere apare doar PIN-ul.');patSet.hidden=true;patSet.innerHTML=''}
+   else if(m==='bio'){hint.textContent=TR('La deschidere apare doar semnul de amprentă.');patSet.hidden=true;patSet.innerHTML=''}
+   else if(patHas()){hint.textContent=TR('La deschidere apar doar cele 9 puncte. Traseul are între 4 și 6 puncte.');patStatus()}
+   else{hint.textContent=TR('Desenează un model din 4, 5 sau 6 puncte. Îl confirmi desenându-l încă o dată.');drawNew()}}
+  pick.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var m=b.dataset.m;if(m==='bio'&&!bioOk()){hint.textContent=TR('Amprenta merge în aplicația Notis pentru Android.');return}if(m==='pat'&&!patHas()){[].forEach.call(pick.querySelectorAll('button'),function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false')});hint.textContent=TR('Desenează un model din 4, 5 sau 6 puncte. Îl confirmi desenându-l încă o dată.');drawNew();return}ulkSet(m);paintU()});
+  function secBefore(el){var n=el;while(n&&n!==card){var p=n.previousElementSibling;while(p){if(p.classList&&p.classList.contains('sec')&&!p.classList.contains('secact'))return p;p=p.previousElementSibling}n=n.parentNode}return null}
+  function take(sec){if(!sec)return[];var nodes=[sec],n=sec.nextSibling;while(n){if(n.nodeType===1&&(n.classList.contains('sec')||n.classList.contains('mrow')||(n.querySelector&&n.querySelector('.sec'))))break;nodes.push(n);n=n.nextSibling}return nodes}
+  function put(nodes){nodes.forEach(function(n){anchor.parentNode.insertBefore(n,anchor)})}
+  var tabs=$('secTabs'),widget=secBefore(tabs),voce=secBefore(widget),limba=secBefore(voce);
+  var backup=$('bkGrp')?secBefore($('bkGrp')):null;
+  var alarm=$('alsField')?secBefore($('alsField')):null;if(alarm)alarm.textContent=TR('Alarmă');
+  var cum=$('bDemo')?secBefore($('bDemo')):null,priv=$('secPriv');
+  var bkA=$('bkAuto');if(bkA)bkA.classList.remove('sec');
+  var bLimba=take(limba),bVoce=take(voce),bWidget=take(widget),bTabs=take(tabs),bAspect=take(aspect),bBackup=take(backup),bAlarm=take(alarm),bCum=take(cum),bPriv=take(priv);
+  var sc=document.createElement('div');sc.className='sec';sc.id='secScreen';sc.textContent=TR('Protecție ecran');var scB=document.createElement('div');if(ssv)scB.appendChild(ssv);
+  var ab=document.createElement('div');ab.className='sec';ab.id='secAbout';ab.textContent=TR('Despre');var abB=document.createElement('div');abB.id='aboutBox';
+  function into(nodes){nodes.forEach(function(n){abB.appendChild(n)})}
+  if(cum){cum.classList.remove('sec');cum.classList.add('abh');into(bCum)}
+  ['shRowN','shBoxN','shRowJ','shBoxJ'].forEach(function(id){var n=$(id);if(n){n.classList.remove('sec');abB.appendChild(n)}});
+  if($('fInstall'))abB.appendChild($('fInstall'));if($('secMsg'))abB.appendChild($('secMsg'));if($('ccBox'))abB.appendChild($('ccBox'));
+  if(priv){priv.classList.remove('sec');priv.classList.add('abh');into(bPriv)}
+  if($('sVer'))abB.appendChild($('sVer'));if($('sVerUp'))abB.appendChild($('sVerUp'));
+  [].forEach.call(abB.querySelectorAll('.sec'),function(s){s.classList.remove('sec')});
+  put([app,appB]);put(bAspect);put(bTabs);put(bLimba);put(bVoce);put(bAlarm);put([uSec,uBox]);put(bBackup);put(bWidget);put([sc,scB]);put([ab,abB]);
+  var ns=card.querySelector('.nsx');if(ns)anchor.parentNode.insertBefore(ns,anchor);
+  try{localStorage.removeItem('nt_secopen')}catch(_){}
+  paintU();
+  function bak(){var c=window.spCollect,a=window.spApply;if(!c||c._v275)return;window.spCollect=function(){var o=c.apply(this,arguments)||{};o.ns_unlock=LS.get('ns_unlock','pin');o.ns_pat=LS.get('ns_pat',null);o.ns_patw=LS.get('ns_patw',{});o.ns_txc=LS.get('ns_txc','');return o};window.spCollect._v275=1;
+   window.spApply=function(d){var r=a&&a.apply(this,arguments);try{if(d){if(d.ns_unlock)ulkSet(d.ns_unlock);if(d.ns_pat)LS.set('ns_pat',d.ns_pat);if(d.ns_patw)LS.set('ns_patw',d.ns_patw);if('ns_txc' in d){LS.set('ns_txc',d.ns_txc||'');txcApply(d.ns_txc||'')}}}catch(_){}return r}}
+  bak();if(!window.spCollect||!window.spCollect._v275)window.addEventListener('load',bak)}
+ nsRegroup();
  paint();if(LS.get('ns_autoupd',0))setTimeout(check,1200);else showIdle();
  function showIdle(){vv.textContent=curLabel()}
 })();
