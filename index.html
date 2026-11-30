@@ -2518,9 +2518,35 @@ html.norg #noteFull #nfPin.nfpinb{font-size:calc(14px * var(--icos,1.25))!import
   font-synthesis:none!important;
 }
 </style>
+<style id="v273css">
+/* v273: undo pill matches the + button — same height, same line */
+html.jv-notes #nHistBar{
+  bottom:calc(22px + env(safe-area-inset-bottom))!important;
+  height:56px!important;
+  min-height:56px!important;
+  padding:0 8px!important;
+  align-items:center!important;
+  box-sizing:border-box!important;
+}
+#nHistBar .btn.pill.hist{
+  width:44px!important;
+  height:48px!important;
+  min-height:48px!important;
+}
+#notesList .note .nts .nalt{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:flex-end;
+  gap:6px;
+  white-space:nowrap;
+  font-size:12px;
+  line-height:1.2;
+}
+#notesList .note .nts .npin{margin:0;line-height:1;font-size:14px}
+</style>
 
 <script>
-window.NOTIS_SHELL=272;
+window.NOTIS_SHELL=273;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
