@@ -75,7 +75,7 @@ function catOf(id){return D.cats.filter(function(c){return c.id===id})[0]}
 function pwLockFace(m,bio){var g=(typeof ulkMode==='function')?ulkMode():'',face=g==='pin'||g==='bio'||g==='pat'?g:(function(){var t=lkType(m);return t==='pin'||t==='pat'||t==='bio'?t:'pw'})();
  if((face==='pat'||face==='pin')&&(LKV==='pw'||qf()>=QMAX))face='pw';
  var mid='',attr='';
- if(face==='bio'&&bio){attr=' data-bio="1"';mid='<button type="button" class="pwfp2" data-pa="bio" aria-label="'+esc(TR('Amprentă'))+'">🫆</button>'}
+ if(face==='bio'&&bio){attr=' data-bio="1"';mid=''}
  else if(face==='bio')mid='<p class="pwhint pwsm">'+esc(TR('O dată parola principală. Apoi rămâne amprenta.'))+'</p><input type="password" id="pwIn" class="pwin" autocomplete="off" data-lpignore="true" enterkeyhint="done" placeholder="'+esc(TR('Parola principală'))+'"><div id="pwErr" class="pwerr"></div>';
  else if(face==='pat'&&m.wq)mid=patH('un')+'<div id="pwErr" class="pwerr"></div>';
  else if(face==='pat')mid='<p class="pwhint pwsm">'+esc(TR('Desenează modelul, între 4 și 6 puncte.'))+'</p>'+patH('cap')+'<div id="pwErr" class="pwerr"></div>';
@@ -84,7 +84,7 @@ function pwLockFace(m,bio){var g=(typeof ulkMode==='function')?ulkMode():'',face
  else mid='<input type="password" id="pwIn" class="pwin" autocomplete="off" data-lpignore="true" enterkeyhint="done" placeholder="'+esc(TR('Parola principală'))+'"><div id="pwErr" class="pwerr">'+qOutMsg(m)+'</div>';
  var sk='<div class="pwblur" aria-hidden="true"><div class="ntabs pwcats"><i></i><i></i><i></i><i></i></div><div class="pwbnl"><b></b><b></b><b></b><b></b><b></b></div></div>';
  var hd='<div class="pwhdbox"><b>🔒 '+esc(TR('Seif blocat'))+'</b><button type="button" class="pwlink" data-pa="forgot">'+esc(TR('Am uitat parola'))+'</button></div>';
- return '<div class="spv pwv pwlk pwfull"'+attr+'>'+sk+hd+'<div class="pwmid">'+mid+'</div></div>'}
+ return '<div class="spv pwv pwlk pwfull"'+attr+'>'+sk+hd+(mid?'<div class="pwmid">'+mid+'</div>':'')+'</div>'}
 function H(){var m=M();if(!C)return '<div class="spv pwv"><p class="pwhint">'+esc(TR('Seiful are nevoie de o conexiune securizată (HTTPS).'))+'</p></div>';
  if(!m)return '<div class="spv pwv"><div class="pwhd"><b>🔑 '+esc(TR('Parole'))+'</b></div><p class="pwhint">'+esc(TR('Păstrează aici parolele tale, criptate doar pe telefon. Alege o parolă principală pe care n-o uiți.'))+'</p><button type="button" class="btn pwbig" data-pa="setup">'+esc(TR('Creează seiful'))+'</button></div>';
  if(!K){var bio=m.bio&&NN()&&NN().bioHas&&NN().bioHas('vault');return pwLockFace(m,bio);/* v176: fingerprint enabled -> fingerprint only (auto prompt), password only after a failure/cancel; otherwise password only */
@@ -658,6 +658,7 @@ document.addEventListener('click',function(e){var v=$('spView'),s=$('pwSheet'),i
  var fb=e.target.closest('#pwFmt button');if(fb){fb.parentNode.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===fb)});if(XE)XE.fmt=fb.dataset.f==='qr'?'qr_code':'auto';return}
  var md=e.target.closest('#pwMode [data-m]');if(md){setMode(md.dataset.m);return}
  var row=e.target.closest('.pwi'),a=e.target.closest('[data-pa]'),k=a&&a.dataset.pa;
+ if(!k&&v&&v.querySelector('.pwlk[data-bio="1"]')&&!e.target.closest('button,a,input')){bio('open');return}
  if(row&&(!a)){var x=D.items.filter(function(y){return y.id===row.dataset.id})[0];if(x&&TRM===cat){openId=x.id;delE();return}if(x)(x.t&&x.t!=='acct'?xEdit(x):edit(x));return}
  if(!k)return;var x2=row&&D&&D.items.filter(function(y){return y.id===row.dataset.id})[0];
  if(k==='cu'&&x2){clip(x2.user,0);toast(TR('Utilizator copiat'));return}

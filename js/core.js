@@ -888,8 +888,11 @@ $('sTest').onclick=function(){var old={engine:cfg.engine,rate:cfg.rate,pitch:cfg
 $('bSettings').onclick=function(){draft={clockFont:cfg.clockFont,clockColor:cfg.clockColor,clockSize:cfg.clockSize,newsSize:newsScale,newsCats:newsCats.slice()};
  $('sName').value=cfg.name;$('sCity').value=cfg.city;$('cityList').innerHTML='';pending=null;$('citySel').textContent='';
  fillEngineSelect();$('sEngine').value=NL==='ro'?cfg.engine:'browser';$('sTone').value=cfg.tone;loadVoices();fillVoiceSelect();$('sVoice').value=cfg.voiceURI||'';$('sRate').value=curRate();$('sPitch').value=curPitch();$('sSize').value=cfg.clockSize;$('sNewsSize').value=newsScale;buildNewsCats(draft.newsCats);
- $('sRemindUrg').checked=cfg.remindUrgent!==false;addPosPaint();showVals();updEngineUI();updVoiceRow();buildFontGrid();buildColors();renderBkList();$('modal').classList.add('show')};
-function closeModal(){applyClock(cfg);applyNewsSize(newsScale);renderNews(newsCats);$('modal').classList.remove('show')}
+ $('sRemindUrg').checked=cfg.remindUrgent!==false;addPosPaint();showVals();updEngineUI();updVoiceRow();buildFontGrid();buildColors();renderBkList();$('modal').classList.add('show');setSheet()};
+function setSheet(){var M=$('modal');if(!M)return;var top=0,tabs=$('noteTabs'),pg=$('notesPg');
+ if(pg&&pg.classList.contains('show')&&tabs){var r=tabs.getBoundingClientRect();if(r.top>=-4&&r.height>10&&r.bottom<window.innerHeight*0.62)top=Math.round(r.bottom)}
+ M.style.top=top+'px'}
+function closeModal(){applyClock(cfg);applyNewsSize(newsScale);renderNews(newsCats);var M=$('modal');M.classList.remove('show');M.style.top=''}
 $('sCancel').onclick=closeModal;
 if($('sX'))$('sX').onclick=closeModal;
 $('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
@@ -1600,7 +1603,7 @@ function ulkTitle(mode){var t=$('pinTitle').textContent||'';if(mode==='pat'){$('
 function ulkPinOnce(msg){ulkFace('pin');$('pinTitle').textContent=TR('Introdu PIN-ul');$('pinMsg').textContent=msg;setTimeout(function(){try{$('pinIn').focus()}catch(_){}},50)}
 function ulkOpen(o){ulkInit();var mode=o.bio&&!o.warn?ulkMode():'pin';if(mode==='bio'&&!bioNat())mode='pin';if(mode==='pat'&&!patHas())mode='pin';
  if(mode==='bio'&&!bioCan(o)){ulkPinOnce(TR('Introdu PIN-ul o dată. Apoi rămâne doar amprenta.'));return}
- if(mode==='bio'){ulkFace('bio');ulkTitle('bio');o.bioW=true;try{if(!NotisNative.bioAuth(o.bio,TR('Amprentă'),TR('Anulează'))){o.bioW=false;ulkPinOnce('')}}catch(_){o.bioW=false;ulkPinOnce('')}return}
+ if(mode==='bio'){ulkFace('bio');ulkTitle('bio');o.bioW=true;$('pinModal').classList.add('ulk-sys');try{if(!NotisNative.bioAuth(o.bio,TR('Amprentă'),TR('Anulează'))){o.bioW=false;$('pinModal').classList.remove('ulk-sys');ulkPinOnce('')}}catch(_){o.bioW=false;$('pinModal').classList.remove('ulk-sys');ulkPinOnce('')}return}
  if(mode==='pat'){ulkFace('pat');ulkTitle('pat');if(window._ulkPat)window._ulkPat.clear();return}
  ulkFace('pin');setTimeout(function(){try{$('pinIn').focus()}catch(_){}},50)}
 function patTry(seq){var o=pinSt;if(!o||o.busy)return;o.busy=true;$('pinMsg').textContent='…';patCheck(seq).then(function(ok){if(pinSt!==o)return;if(!ok){o.busy=false;pinErr(TR('Model greșit'));return}var w=(LS.get('ns_patw',{})||{})[o.bio];if(!w){o.busy=false;o._patEnroll=1;ulkPinOnce(TR('O singură dată. Apoi se deschide doar cu modelul.'));return}return crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(w.iv)},window._patKey,b64d(w.ct)).then(function(buf){var pin=new TextDecoder().decode(buf);return Promise.resolve(o.done(pin)).then(function(r){o.busy=false;if(r===true){if(pinSt===o)pinHide()}else{var m=LS.get('ns_patw',{})||{};delete m[o.bio];LS.set('ns_patw',m);o._patEnroll=1;ulkPinOnce(r||TR('Introdu PIN-ul o dată'))}})})}).catch(function(){if(pinSt===o){o.busy=false;pinErr(TR('Model greșit'))}})}
@@ -1613,14 +1616,14 @@ function bioSv(k,p){if(!k||!bioOnG()||!bioNat())return;try{NotisNative.bioSave(k
 function bioRm(k){k=(typeof PFX==='string'?PFX:'')+k;try{if(window.NotisNative&&NotisNative.bioDel)NotisNative.bioDel(k)}catch(_){}}
 (function(){var f=$('fBio'),c=$('bioOn');if(!f||!c||!bioNat())return;f.style.display='';c.checked=bioOnG();c.addEventListener('change',function(){localStorage.setItem('ns_bio',c.checked?'1':'0');if(!c.checked){try{NotisNative.bioClear()}catch(_){}}})})();
 window.__bioRes=function(k,pin){var o=pinSt;if(!o||o.bio!==k||!o.bioW)return;o.bioW=false;var i=$('pinIn');function man(){if(pinSt!==o)return;$('pinMsg').textContent='';if($('pinBox').classList.contains('ulk-bio'))return;setTimeout(function(){try{i.focus()}catch(_){}},50)}
- if(pin==null){man();return}o.busy=true;$('pinMsg').textContent='…';Promise.resolve(o.done(pin)).then(function(r){o.busy=false;if(r===true){if(pinSt===o)pinHide()}else{bioDk(k);ulkPinOnce(TR('Introdu PIN-ul o dată. Apoi rămâne doar amprenta.'))}},function(){o.busy=false;bioDk(k);ulkPinOnce(TR('Introdu PIN-ul o dată. Apoi rămâne doar amprenta.'))})};
+ if(pin==null){if($('pinModal').classList.contains('ulk-sys'))return;man();return}o.busy=true;$('pinMsg').textContent='…';Promise.resolve(o.done(pin)).then(function(r){o.busy=false;if(r===true){if(pinSt===o)pinHide()}else{bioDk(k);$('pinModal').classList.remove('ulk-sys');ulkPinOnce(TR('Introdu PIN-ul o dată. Apoi rămâne doar amprenta.'))}},function(){o.busy=false;bioDk(k);$('pinModal').classList.remove('ulk-sys');ulkPinOnce(TR('Introdu PIN-ul o dată. Apoi rămâne doar amprenta.'))})};
 function bioDk(k){try{NotisNative.bioDel(k)}catch(_){}}
 function pinDots(){var v=$('pinIn').value;[].forEach.call($('pinDots').children,function(d,k){d.classList.toggle('on',k<v.length)})}
-function pinHide(){$('pinModal').classList.remove('show');pinSt=null;ulkFace('pin');try{$('pinIn').blur()}catch(_){}}
+function pinHide(){$('pinModal').classList.remove('show','ulk-sys');pinSt=null;ulkFace('pin');try{$('pinIn').blur()}catch(_){}}
 function pinErr(m){$('pinMsg').textContent=m;var b=$('pinBox');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');try{if(navigator.vibrate)navigator.vibrate(120)}catch(_){}$('pinIn').value='';pinDots();if(window._ulkPat)window._ulkPat.clear()}
 $('pinIn').addEventListener('input',function(){var pl=pinSt&&pinSt.len===6?6:4;this.value=this.value.replace(/\D/g,'').slice(0,pl);pinDots();if(this.value.length===pl&&pinSt&&!pinSt.busy){var o=pinSt,v=this.value;o.busy=true;$('pinMsg').textContent='…';Promise.resolve(o.done(v)).then(function(r){o.busy=false;if(r===true){if(o.bio&&ulkMode()==='bio')bioSv(o.bio,v);if(o.bio)patWrap(o.bio,v);if(pinSt===o)pinHide()}else if(pinSt===o)pinErr(r||TR('PIN greșit'))},function(){o.busy=false;if(pinSt===o)pinErr(TR('PIN greșit'))})}});
 $('pinDots').addEventListener('click',function(){try{$('pinIn').focus()}catch(_){}});
-$('pinCancel').addEventListener('click',pinHide);$('pinModal').addEventListener('click',function(e){if(e.target===this)pinHide()});
+$('pinCancel').addEventListener('click',pinHide);$('pinModal').addEventListener('click',function(e){if(e.target!==this)return;if(this.classList.contains('ulk-sys')&&pinSt&&pinSt.bio){pinSt.bioW=true;try{NotisNative.bioAuth(pinSt.bio,TR('Amprentă'),TR('Anulează'))}catch(_){}return}pinHide()});
 function lkLock(id){var n=findN(id);if(!n||n.lock)return;if(!window.crypto||!crypto.subtle){toast(TR('Criptarea nu e disponibilă aici'));return}
  function step1(msg){pinShow({title:TR('Alege un PIN de 4 cifre'),warn:true,msg:msg,done:function(p1){setTimeout(function(){step2(p1)},0);return true}})}
  function step2(p1){pinShow({title:TR('Confirmă PIN-ul'),warn:true,done:function(p2){if(p2!==p1){setTimeout(function(){step1(TR('PIN-urile nu se potrivesc'))},0);return true}

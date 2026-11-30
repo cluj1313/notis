@@ -2551,7 +2551,9 @@ html.jv-notes #nHistBar{
   line-height:1.2;
 }
 #notesList .note .nts .npin{margin:0;line-height:1;font-size:14px}
-#modal{align-items:flex-start!important;padding:calc(8px + env(safe-area-inset-top)) 10px 16px!important;background:rgba(0,0,0,.32)!important}
+#modal{align-items:stretch!important;justify-content:flex-start!important;padding:0!important;background:transparent!important;z-index:12}
+#modal .card{max-width:none!important;width:100%!important;max-height:none!important;height:100%!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#modal.show~#nHistBar,#modal.show~#noteFab{visibility:hidden!important}
 #modal .lbl{display:flex;align-items:center;gap:8px}
 #sX{margin-left:auto;width:40px;height:40px;border:0;background:transparent;color:#e6ebf1;font-size:30px;line-height:1;padding:0;cursor:pointer}
 #dsgn .dsh,#dsgn .dsh>span{font-size:13px!important;font-weight:300!important;letter-spacing:.02em!important}
@@ -2573,7 +2575,9 @@ html.jv-notes #nHistBar{
 .pwhdbox b{font-family:Oswald,sans-serif;font-weight:300;font-size:17px;letter-spacing:.02em}
 .pwhdbox .pwlink{padding:0;font-size:14px;font-weight:300}
 .pwmid{position:relative;z-index:2;margin:28px auto auto;width:min(300px,92%);padding:14px 12px 16px;border-radius:18px;background:rgba(8,12,16,.82);border:1px solid rgba(255,255,255,.16);box-shadow:0 16px 40px rgba(0,0,0,.45)}
-.pwfp2{display:block;margin:6px auto;font-size:74px;line-height:1;background:none;border:0;padding:6px;cursor:pointer}
+.pwmid:empty{display:none}
+#pinModal.ulk-sys{background:transparent!important}
+#pinModal.ulk-sys .card{display:none!important}
 .ulkpick{display:flex;flex-direction:column;gap:8px}
 .ulkpick button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(127,127,127,.12);color:inherit;font:inherit;font-size:16px;font-weight:300;text-align:start;cursor:pointer}
 .ulkpick .em{font-size:22px;width:28px;text-align:center;flex:none;display:inline-flex;align-items:center;justify-content:center}
@@ -2584,7 +2588,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=276;
+window.NOTIS_SHELL=277;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
