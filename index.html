@@ -574,8 +574,9 @@ html.notis #modal .field:has(#sName),html.notis #modal .field:has(#sRemindUrg),h
 .note.ndel .t{color:#b9cfdd}
 #nfRestore{display:none;position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:12;font-size:14px;padding:8px 16px;border-color:var(--cyan);color:var(--cyan)}
 #noteFull.nro #nfRestore{display:block}#noteFull.nro #nfRead,#noteFull.nro .nfhist,#noteFull.nro #nfTools,#noteFull.nro .nftools{display:none!important}
-#noteFull::after{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));background:rgba(4,11,20,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(var(--acR),.12);z-index:10;pointer-events:none}
-#noteFull .nwrap{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+#noteFull::after{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(58px + env(safe-area-inset-bottom));background:rgba(4,11,20,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(var(--acR),.12);z-index:10;pointer-events:none}
+#noteFull .nwrap{min-height:100%;display:flex;flex-direction:column;box-sizing:border-box;padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+#noteFull .nfcard{flex:1 1 auto;margin-bottom:0}
 
 /* v22 */
 .ntab:not(.on):not(.nadd1){opacity:.72}
@@ -2844,7 +2845,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=307;
+window.NOTIS_SHELL=308;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
