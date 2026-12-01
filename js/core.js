@@ -2516,26 +2516,33 @@ function qrMH(){return QR?'<i class="qrdot"></i> '+esc(TR('Oprește'))+' ⏹ '+r
 function qrMI(){var e=document.querySelector('#nrLM .nrrc');if(e){e.innerHTML=qrMH();e.classList.toggle('on',!!QR)}var b=$('nfRead');if(b)b.classList.toggle('qron',!!QR)}
 function qrUi(){var on=!!QR;qrMI();var r=$('qrBar');if(!r){r=document.createElement('div');r.id='qrBar';r.setAttribute('role','status');r.innerHTML='<i class="qrdot"></i><span class="qrtm">0:00</span><button type="button" class="btn pill qrst"></button>';document.body.appendChild(r);r.querySelector('.qrst').addEventListener('click',function(){qrStop(true)})}
  r.querySelector('.qrst').textContent='■ '+TR('Oprește');r.classList.toggle('show',on);if(!on)r.querySelector('.qrtm').textContent='0:00'}
-function qrTick(){if(!QR||!QR.t0)return;var s=(Date.now()-QR.t0)/1000,t=$('qrBar');if(t)t.querySelector('.qrtm').textContent=recFmt(s);qrMI();if(s>=QR_MAX)qrStop(true)}
+function qrTick(){if(!QR||!QR.t0)return;var s=(Date.now()-QR.t0)/1000,t=$('qrBar'),tm=document.querySelector('.qrtm2');if(t)t.querySelector('.qrtm').textContent=recFmt(s);if(tm)tm.textContent=recFmt(s);qrMI();if(s>=QR_MAX)qrStop(true)}
+function qrLivePref(v){if(v===undefined)return LS.get('ns_reclive',1)!==0;LS.set('ns_reclive',v?1:0);return !!v}
+function qrLiveBegin(q){q.tx=q.tx||'';q.live=1;
+ if(window.NotisNative&&NotisNative.sttStart){q._stt=window.__stt;window.__stt=function(k,t){if(QR!==q)return;if(k==='part'||k==='final'){q.tx=String(t||'').trim();var el=$('qrLive');if(el)el.textContent=q.tx||TR('Ascult…')}if((k==='end'||k==='err')&&QR===q&&q.live){try{NotisNative.sttStart(dictLang())}catch(_){}}};try{var r=NotisNative.sttStart(dictLang());if(r!=='ok'&&r!=='perm'){window.__stt=q._stt;q._stt=null;q.live=0}}catch(_){window.__stt=q._stt;q._stt=null;q.live=0}return}
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){q.live=0;return}
+ try{var rc=new SR();rc.lang=dictLang();rc.continuous=true;rc.interimResults=true;rc.onresult=function(ev){var s='';for(var i=0;i<ev.results.length;i++)s+=(s?' ':'')+ev.results[i][0].transcript;q.tx=s.trim();var el=$('qrLive');if(el)el.textContent=q.tx};rc.onend=function(){if(QR===q&&q.live){try{rc.start()}catch(_){}}};rc.start();q.rec=rc}catch(_){q.live=0}}
+function qrLiveEnd(q){if(!q)return;q.live=0;if(q.rec){try{q.rec.onend=null;q.rec.stop()}catch(_){}}if(q._stt){try{NotisNative.sttStop()}catch(_){}window.__stt=q._stt;q._stt=null}}
+function qrOpen(){var t=qrTab(true);if(!t)return;if(t.off){delete t.off;RECS.vis=1;qrSave()}try{if($('noteFull').classList.contains('show'))fullClose()}catch(_){}notesOpen();noteTab=t.id;nFolder='';saveNotes(true);renderNotes()}
 function qrOthers(){try{if(dict.on)dictStop()}catch(_){}try{if(speaking)stopSpeaking()}catch(_){}qrPStop()}
-function qrStart(){if(QR){qrStop(true);return}if(REC)return;qrOthers();
- var mt=recMime();if(mt!==null&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){QR={wait:1};qrUi();
+function qrStart(){if(QR){qrStop(true);return}if(REC)return;qrOthers();var want=qrLivePref();
+ var mt=recMime();if(mt!==null&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){QR={wait:1,live:want};qrUi();try{renderNotes()}catch(_){}
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){if(!QR||!QR.wait){st.getTracks().forEach(function(t){t.stop()});return}
-   var mr=mt?new MediaRecorder(st,{mimeType:mt}):new MediaRecorder(st),ch=[],q={mr:mr,st:st,ch:ch,t0:Date.now(),mt:mt};QR=q;
+   var mr=mt?new MediaRecorder(st,{mimeType:mt}):new MediaRecorder(st),ch=[],q={mr:mr,st:st,ch:ch,t0:Date.now(),mt:mt,live:want,tx:''};QR=q;
    mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
-   mr.onstop=function(){st.getTracks().forEach(function(t){t.stop()});clearInterval(q.iv);if(q.keep&&ch.length)qrStore(new Blob(ch,{type:(mr.mimeType||mt||'audio/webm').split(';')[0]}),(Date.now()-q.t0)/1000)};
-   mr.start(1000);q.iv=setInterval(qrTick,250);qrUi();toast(TR('Înregistrez… vorbește acum'))}).catch(function(e){QR=null;qrUi();var n=e&&e.name||'';toast(n==='NotAllowedError'||n==='SecurityError'||n==='PermissionDeniedError'?TR('Fără permisiunea Microfon nu pot înregistra'):TR('Microfonul nu este disponibil'))});return}
+   mr.onstop=function(){st.getTracks().forEach(function(t){t.stop()});clearInterval(q.iv);if(q.keep&&ch.length)qrStore(new Blob(ch,{type:(mr.mimeType||mt||'audio/webm').split(';')[0]}),(Date.now()-q.t0)/1000,q.tx)};
+   mr.start(1000);q.iv=setInterval(qrTick,250);if(want)qrLiveBegin(q);qrUi();try{renderNotes()}catch(_){}}).catch(function(e){QR=null;qrUi();try{renderNotes()}catch(_){}var n=e&&e.name||'';toast(n==='NotAllowedError'||n==='SecurityError'||n==='PermissionDeniedError'?TR('Fără permisiunea Microfon nu pot înregistra'):TR('Microfonul nu este disponibil'))});return}
  var N=recNat();if(!N){toast(TR('Microfonul nu este disponibil'));return}var r='';try{r=N.recStart()}catch(e){r='err:'+e.message}
  if(r==='perm'){window.__recPerm=function(ok){window.__recPerm=null;if(ok)qrStart();else toast(TR('Fără permisiunea Microfon nu pot înregistra'))};return}
  if(r!=='ok'){toast(TR('Microfonul nu este disponibil')+' ('+r+')');return}
- QR={nat:N,t0:Date.now()};QR.iv=setInterval(qrTick,250);qrUi();toast(TR('Înregistrez… vorbește acum'))}
-function qrStop(keep){var q=QR;if(!q)return;QR=null;clearInterval(q.iv);qrUi();if(q.wait)return;
+ QR={nat:N,t0:Date.now(),live:want,tx:''};QR.iv=setInterval(qrTick,250);if(want)qrLiveBegin(QR);qrUi();try{renderNotes()}catch(_){}}
+function qrStop(keep){var q=QR;if(!q)return;qrLiveEnd(q);QR=null;clearInterval(q.iv);qrUi();try{renderNotes()}catch(_){}if(q.wait)return;
  if(q.nat){var b64='';try{b64=keep?q.nat.recStop():(q.nat.recCancel(),'')}catch(_){}if(!keep)return;if(!b64||b64.indexOf('err:')===0){toast(TR('Nu am putut salva înregistrarea'));return}
-  var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);qrStore(new Blob([u],{type:'audio/mp4'}),(Date.now()-q.t0)/1000);return}
- q.keep=keep;try{q.mr.stop()}catch(_){}}
-function qrStore(blob,dur){var ts=Date.now(),id='r'+ts.toString(36)+Math.random().toString(36).slice(2,6),aid='a'+id,mt=blob.type||'audio/webm';
+  var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);qrStore(new Blob([u],{type:'audio/mp4'}),(Date.now()-q.t0)/1000,q.tx);return}
+ q.keep=keep;q.tx=q.tx||'';try{q.mr.stop()}catch(_){}}
+function qrStore(blob,dur,tx){var ts=Date.now(),id='r'+ts.toString(36)+Math.random().toString(36).slice(2,6),aid='a'+id,mt=blob.type||'audio/webm';
  return blob.arrayBuffer().then(function(buf){return phPut({id:aid,note:'rec:'+id,ts:ts,buf:buf,k:'a',mt:mt,dur:Math.round(dur)})}).then(function(){
-  RECS.list.unshift({id:id,aid:aid,ts:ts,dur:Math.round(dur),mt:mt,name:TR('Înregistrare')+' '+qrD(ts),sz:blob.size});RECS.ask=id;qrSave();
+  RECS.list.unshift({id:id,aid:aid,ts:ts,dur:Math.round(dur),mt:mt,name:TR('Înregistrare')+' '+qrD(ts),sz:blob.size,tx:String(tx||'').trim()});RECS.ask=id;qrSave();
   var t=qrTab(true);if(RECS.vis===0)t.off=1;saveNotes();renderNotes();qrAsk(id)}).catch(function(e){console.warn(e);toast(TR('Nu am putut salva înregistrarea'))})}
 function qrQ(){return '<div class="qrq"><span>'+esc(TR('Vrei să fie tabul cu înregistrări vizibil?'))+'</span><span class="qrqb"><button type="button" class="btn pill'+(RECS.vis===1?' cur':'')+'" data-qv="1">'+esc(TR('Da'))+'</button><button type="button" class="btn pill'+(RECS.vis===0?' cur':'')+'" data-qv="0">'+esc(TR('Nu'))+'</button></span></div>'}
 function qrAsk(id){var r=qrFind(id),c=$('qrAsk');if(!r)return;if(!c){c=document.createElement('div');c.id='qrAsk';c.setAttribute('role','dialog');document.body.appendChild(c);
@@ -2544,12 +2551,15 @@ function qrAsk(id){var r=qrFind(id),c=$('qrAsk');if(!r)return;if(!c){c=document.
  c.classList.add('show');clearTimeout(qrAsk.t);qrAsk.t=setTimeout(function(){c.classList.remove('show')},15000)}
 function qrVis(v){RECS.vis=v?1:0;RECS.ask=null;qrSave();var t=qrTab(true);if(v)delete t.off;else t.off=1;saveNotes();renderNotes();var c=$('qrAsk');if(c&&c.classList.contains('show')){var r=RECS.list[0];if(r){qrAsk(r.id)}}if(!v)toast(TR('Se găsesc în Setări → Taburi'))}
 function qrGo(){var t=qrTab(false);if(!t||t.off)return;try{if($('noteFull').classList.contains('show'))fullClose()}catch(_){}notesOpen();noteTab=t.id;nFolder='';saveNotes(true);renderNotes()}
-function qrRender(){var h='<div class="qrv"><button type="button" class="btn pill qrnew" data-qa="new"><i class="qrdot"></i> '+esc(TR('Înregistrare rapidă'))+'</button>';
- if(!RECS.list.length)h+='<div class="qremp">'+esc(TR('Încă nu ai înregistrări. Atinge 🔴 din bara de jos a unei notițe.'))+'</div>';
+function qrRender(){var on=!!QR&&!QR.wait,live=on?!!QR.live:qrLivePref();
+ var h='<div class="qrbox'+(on?' on':'')+'"><button type="button" class="qrbig" data-qa="'+(on?'stop':'go')+'" aria-label="'+(on?esc(TR('Oprește')):esc(TR('Înregistrează')))+'"></button><div class="qrinfo"><div class="qrtm2">'+(on&&QR.t0?recFmt((Date.now()-QR.t0)/1000):'0:00')+'</div><label class="qrlv"><input type="checkbox" data-qa="live"'+(live?' checked':'')+(on?' disabled':'')+'> <span>'+esc(TR('Transcriere live în timpul înregistrării'))+'</span></label>'+(on&&live?'<div class="qrlivet" id="qrLive">'+esc(QR.tx||TR('Ascult…'))+'</div>':'')+'</div></div>';
+ if(!RECS.list.length)h+='<div class="qremp">'+esc(TR('Încă nu ai înregistrări. Apasă cercul roșu.'))+'</div>';
  RECS.list.slice().sort(function(a,b){return b.ts-a.ts}).forEach(function(r){if(RECS.ask===r.id)h+=qrQ();var pl=qrP&&qrP.id===r.id;
   h+='<div class="qri'+(pl&&!qrP.a.paused?' play':'')+'" data-id="'+esc(r.id)+'"><div class="qr1"><button type="button" class="qrpb" data-qa="play" aria-label="▶"></button><button type="button" class="qrn ux" data-qa="ren">'+esc(r.name||TR('Înregistrare'))+'</button><span class="qrd">'+esc(qrD(r.ts))+'</span></div>'+
-  '<div class="qr2"><span class="qrbar"><i></i></span><span class="qrt">'+(pl?recFmt(qrP.a.currentTime)+' / ':'')+recFmt(r.dur||0)+'</span><button type="button" class="qrb qrsh qrmn" data-qa="mn" aria-label="'+esc(TR('Mai multe'))+'">'+DOTS_SVG+'</button><button type="button" class="qrb" data-qa="del" aria-label="'+esc(TR('Șterge'))+'">🗑</button></div></div>'});
- return h+'</div>'}
+  (r.tx?'<div class="qrtx">'+esc(r.tx)+'</div>':'')+
+  '<div class="qr2"><span class="qrbar"><i></i></span><span class="qrt">'+(pl?recFmt(qrP.a.currentTime)+' / ':'')+recFmt(r.dur||0)+'</span></div>'+
+  '<div class="qracts"><button type="button" data-qa="ren">'+esc(TR('Redenumește'))+'</button><button type="button" data-qa="dl">Download</button><button type="button" data-qa="sh">Share</button><button type="button" data-qa="del">'+esc(TR('Șterge'))+'</button></div></div>'});
+ return h}
 function qrBlob(r){return phGet(r.aid).then(function(x){if(!x||!x.buf)throw new Error('missing');return new Blob([x.buf],{type:x.mt||r.mt||'audio/webm'})})}
 function qrPStop(){if(!qrP)return;try{qrP.a.pause()}catch(_){}try{URL.revokeObjectURL(qrP.u)}catch(_){}var w=document.querySelector('.qri[data-id="'+qrP.id+'"]');qrP=null;if(w){w.classList.remove('play');w.querySelector('.qrbar i').style.width='0'}}
 function qrPlay(id){var r=qrFind(id);if(!r)return;if(QR){toast(TR('Înregistrez… vorbește acum'));return}var w=function(){return document.querySelector('.qri[data-id="'+id+'"]')};
@@ -2562,6 +2572,9 @@ function qrDel(id){var r=qrFind(id);if(!r)return;var cf=$('cfModal').querySelect
  function back(){cf.textContent=t0;ok.textContent=o0;no.textContent=n0}
  jvConfirm(function(){back();if(qrP&&qrP.id===id)qrPStop();RECS.list=RECS.list.filter(function(x){return x.id!==id});if(RECS.ask===id)RECS.ask=null;qrSave();phDel(r.aid).catch(function(){});renderNotes()});var nf=no.onclick;no.onclick=function(){back();nf&&nf()}}
 function qrExt(mt){return /mp4|m4a|aac/.test(mt)?'m4a':/ogg/.test(mt)?'ogg':'webm'}
+function qrDown(id){var r=qrFind(id);if(!r)return;qrBlob(r).then(function(b){var nm=(r.name||'rec').replace(/[^\w .-]+/g,'_').trim()+'.'+qrExt(b.type);
+  if(window.NotisNative&&NotisNative.shareAudio)return b.arrayBuffer().then(function(buf){try{NotisNative.shareAudio(phAb2b64(buf),qrExt(b.type),r.name||'')}catch(_){toast(TR('Nu am putut salva înregistrarea'))}});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}).catch(function(){toast(TR('Înregistrarea lipsește'))})}
 function qrShare(id){var r=qrFind(id);if(!r)return;qrBlob(r).then(function(b){var nm=(r.name||'rec').replace(/[^\w .-]+/g,'_').trim()+'.'+qrExt(b.type);
   try{var f=new File([b],nm,{type:b.type});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:r.name}).catch(function(){})}catch(_){}
   if(window.NotisNative&&NotisNative.shareAudio)return b.arrayBuffer().then(function(buf){var ok=false;try{ok=NotisNative.shareAudio(phAb2b64(buf),qrExt(b.type),r.name||'')}catch(_){}if(!ok)toast(TR('Nu am putut salva înregistrarea'))});
@@ -2570,9 +2583,10 @@ function qrShare(id){var r=qrFind(id);if(!r)return;qrBlob(r).then(function(b){va
 function qrWrapSP(){var o=window.spRender;if(o.__qr)return;window.spRender=function(){var v=$('spView'),t=findNT(noteTab);if(!v||!t||t.kind!=='rec')return o.apply(this,arguments);
  var on=!nTrash&&!nFold(nQ).trim()&&!tbHidden(noteTab)&&!nFolder;$('notesPg').classList.toggle('sptab',on);if(!on){v.innerHTML='';v.hidden=true;return}v.hidden=false;v.innerHTML=qrRender();
  var has=notes.some(function(n){return !n.del&&n.tab===noteTab&&(n.fd||'')===''&&(n.lock||String(n.text||'').trim())})||noteFolders.some(function(f){return f.tab===noteTab&&!f.del});$('notesPg').classList.toggle('spnone',!has)};window.spRender.__qr=1}
-document.addEventListener('click',function(e){var v=$('spView');if(!v||!v.contains(e.target))return;var q=e.target.closest('[data-qv]');if(q){qrVis(+q.dataset.qv);return}var a=e.target.closest('[data-qa]');if(!a)return;var it=a.closest('.qri'),id=it&&it.dataset.id,k=a.dataset.qa;
- if(k==='new')qrStart();else if(k==='play')qrPlay(id);else if(k==='ren')qrRen(id);else if(k==='del')qrDel(id);else if(k==='mn'&&window.rowShMenu)rowShMenu(a,it,function(){qrShare(id)})});
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#nrLM .nrrc');if(t){e.preventDefault();e.stopPropagation();nrLMClose();qrStart()}},true);
+document.addEventListener('click',function(e){var v=$('spView');if(!v||!v.contains(e.target))return;var q=e.target.closest('[data-qv]');if(q){qrVis(+q.dataset.qv);return}var a=e.target.closest('[data-qa]');if(!a||a.dataset.qa==='live')return;var it=a.closest('.qri'),id=it&&it.dataset.id,k=a.dataset.qa;
+ if(k==='go')qrStart();else if(k==='stop')qrStop(true);else if(k==='play')qrPlay(id);else if(k==='ren')qrRen(id);else if(k==='dl')qrDown(id);else if(k==='sh')qrShare(id);else if(k==='del')qrDel(id)});
+document.addEventListener('change',function(e){var t=e.target;if(!t||t.dataset.qa!=='live')return;var v=$('spView');if(!v||!v.contains(t)||t.disabled)return;qrLivePref(!!t.checked)});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#nrLM .nrrc');if(t){e.preventDefault();e.stopPropagation();nrLMClose();qrOpen()}},true);
 document.addEventListener('visibilitychange',function(){if(document.hidden&&QR)qrStop(true)});window.addEventListener('pagehide',function(){if(QR)qrStop(true)});
 /* one mic user at a time: dictation / read-aloud / note recorder stop a running quick recording (saved) */
 (function(){function wrapStop(){if(QR){qrStop(true);setTimeout(function(){toast(TR('Înregistrarea s-a oprit și s-a salvat'))},1600);return true}return false}
