@@ -941,7 +941,7 @@ html.notis #modal .field:has(#sName),html.notis #modal .field:has(#sRemindUrg),h
 .qrq{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:6px 0;line-height:1.3}.qrq>span:first-child{flex:1;min-width:150px}.qrqb{display:flex;gap:6px}.qrq .btn.pill{padding:5px 16px;font-size:14px}.qrq .btn.cur{border-color:var(--cyan);color:var(--cyan)}
 .qrv{margin:0 0 10px}.qremp{color:var(--mut);font-size:15px;padding:8px 2px}.qrbox{display:flex;gap:12px;align-items:flex-start;padding:4px 2px 12px}.qrbig{width:68px;height:68px;border-radius:50%;border:5px solid #f6d0d0;background:#e23b3b;flex:none;padding:0;box-shadow:0 0 0 0 rgba(226,59,59,0)}.qrbox.on .qrbig{box-shadow:0 0 0 7px rgba(226,59,59,.16)}.qrinfo{flex:1;min-width:0}.qrtm2{font:600 32px/1 system-ui,sans-serif;color:var(--txt)}.qrlv{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:15px;line-height:1.3}.qrlv input{width:18px;height:18px;margin:1px 0 0;flex:none}.qrlivet,.qrtx{margin-top:6px;font-size:14.5px;line-height:1.35;white-space:pre-wrap}.qracts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.qracts button{border:1px solid var(--line);background:none;color:var(--txt);border-radius:999px;padding:6px 10px;font-size:13px}
 .qri{border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin:0 0 8px;background:rgba(var(--s1,18,22,30),.35)}
-.qr1{display:flex;align-items:center;gap:8px;min-width:0}.qrn{flex:1;min-width:0;background:none;border:0;color:var(--txt);font:inherit;font-size:16px;text-align:left;padding:2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qr1{display:flex;align-items:center;gap:8px;min-width:0}.qrn{flex:1;min-width:0;background:none;border:0;color:var(--txt);font:inherit;font-size:16px;text-align:left;padding:2px 0;white-space:normal;line-height:1.25}
 .qrd{flex:none;font-family:'Oswald',sans-serif;font-weight:300;font-size:15px;color:var(--mut);white-space:nowrap;margin-left:auto}
 .qrpb{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--cyan);background:none;color:var(--cyan);position:relative}
 .qrpb::before{content:'';position:absolute;left:13px;top:10px;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent currentColor}
@@ -2861,7 +2861,12 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=324;
+window.NOTIS_SHELL=325;
+(function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
+ function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
+ function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
+ function go(){if(busy())return;try{if(sessionStorage.getItem('ns_jsrel')==='1')return;sessionStorage.setItem('ns_jsrel','1');localStorage.setItem('ns_upd','1');sessionStorage.setItem('ns_upd','1')}catch(_){}location.reload()}
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){var c=navigator.serviceWorker.controller;if(!c)return;verOf(c).then(function(v){if(!(v&&v<want))return;var once=0;navigator.serviceWorker.addEventListener('controllerchange',function(){if(once)return;once=1;go()});try{reg.update()}catch(_){};setTimeout(function(){if(once)return;var c2=navigator.serviceWorker.controller;if(!c2)return;verOf(c2).then(function(v2){if(v2&&v2>=want)go()})},5000)})}).catch(function(){})})();
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}

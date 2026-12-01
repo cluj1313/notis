@@ -2508,6 +2508,7 @@ function qrLoad(){return qrNorm(LS.get('ns_rec',null))||qrNorm(LS.get('ns_rec_ba
 var RECS=qrLoad();
 function qrSave(){try{var o=LS.get('ns_rec',null);if(o)LS.set('ns_rec_bak',o)}catch(_){}LS.set('ns_rec',RECS)}
 function qrD(ts){return fDate(new Date(ts),1)}
+function qrTitle(r){var n=String(r&&r.name||'').trim();if(!n||/^(înregistrare|inregistrare|recording)\b/i.test(n))return qrD(r.ts);return n}
 function qrFind(id){for(var i=0;i<RECS.list.length;i++)if(RECS.list[i].id===id)return RECS.list[i];return null}
 function qrTab(make){var t=noteTabs.filter(function(x){return x.kind==='rec'})[0];if(t||!make)return t||null;var id='rec';while(findNT(id))id='rec'+Math.random().toString(36).slice(2,5);
  t={id:id,name:'RECORDINGS 🔴',color:'#ffffff',kind:'rec'};if(RECS.vis===0)t.off=1;noteTabs.push(t);saveNotes();return t}
@@ -2542,7 +2543,7 @@ function qrStop(keep){var q=QR;if(!q)return;qrLiveEnd(q);QR=null;clearInterval(q
  q.keep=keep;q.tx=q.tx||'';try{q.mr.stop()}catch(_){}}
 function qrStore(blob,dur,tx){var ts=Date.now(),id='r'+ts.toString(36)+Math.random().toString(36).slice(2,6),aid='a'+id,mt=blob.type||'audio/webm';
  return blob.arrayBuffer().then(function(buf){return phPut({id:aid,note:'rec:'+id,ts:ts,buf:buf,k:'a',mt:mt,dur:Math.round(dur)})}).then(function(){
-  RECS.list.unshift({id:id,aid:aid,ts:ts,dur:Math.round(dur),mt:mt,name:TR('Înregistrare')+' '+qrD(ts),sz:blob.size,tx:String(tx||'').trim()});RECS.ask=id;qrSave();
+  RECS.list.unshift({id:id,aid:aid,ts:ts,dur:Math.round(dur),mt:mt,name:qrD(ts),sz:blob.size,tx:String(tx||'').trim()});RECS.ask=id;qrSave();
   var t=qrTab(true);if(RECS.vis===0)t.off=1;saveNotes();renderNotes();qrAsk(id)}).catch(function(e){console.warn(e);toast(TR('Nu am putut salva înregistrarea'))})}
 function qrQ(){return '<div class="qrq"><span>'+esc(TR('Vrei să fie tabul cu înregistrări vizibil?'))+'</span><span class="qrqb"><button type="button" class="btn pill'+(RECS.vis===1?' cur':'')+'" data-qv="1">'+esc(TR('Da'))+'</button><button type="button" class="btn pill'+(RECS.vis===0?' cur':'')+'" data-qv="0">'+esc(TR('Nu'))+'</button></span></div>'}
 function qrAsk(id){var r=qrFind(id),c=$('qrAsk');if(!r)return;if(!c){c=document.createElement('div');c.id='qrAsk';c.setAttribute('role','dialog');document.body.appendChild(c);
@@ -2555,7 +2556,7 @@ function qrRender(){var on=!!QR&&!QR.wait,live=on?!!QR.live:qrLivePref();
  var h='<div class="qrbox'+(on?' on':'')+'"><button type="button" class="qrbig" data-qa="'+(on?'stop':'go')+'" aria-label="'+(on?esc(TR('Oprește')):esc(TR('Înregistrează')))+'"></button><div class="qrinfo"><div class="qrtm2">'+(on&&QR.t0?recFmt((Date.now()-QR.t0)/1000):'0:00')+'</div><label class="qrlv"><input type="checkbox" data-qa="live"'+(live?' checked':'')+(on?' disabled':'')+'> <span>'+esc(TR('Transcriere live în timpul înregistrării'))+'</span></label>'+(on&&live?'<div class="qrlivet" id="qrLive">'+esc(QR.tx||TR('Ascult…'))+'</div>':'')+'</div></div>';
  if(!RECS.list.length)h+='<div class="qremp">'+esc(TR('Încă nu ai înregistrări. Apasă cercul roșu.'))+'</div>';
  RECS.list.slice().sort(function(a,b){return b.ts-a.ts}).forEach(function(r){if(RECS.ask===r.id)h+=qrQ();var pl=qrP&&qrP.id===r.id;
-  h+='<div class="qri'+(pl&&!qrP.a.paused?' play':'')+'" data-id="'+esc(r.id)+'"><div class="qr1"><button type="button" class="qrpb" data-qa="play" aria-label="▶"></button><button type="button" class="qrn ux" data-qa="ren">'+esc(r.name||TR('Înregistrare'))+'</button><span class="qrd">'+esc(qrD(r.ts))+'</span></div>'+
+  h+='<div class="qri'+(pl&&!qrP.a.paused?' play':'')+'" data-id="'+esc(r.id)+'"><div class="qr1"><button type="button" class="qrpb" data-qa="play" aria-label="▶"></button><button type="button" class="qrn ux" data-qa="ren">'+esc(qrTitle(r))+'</button>'+(qrTitle(r)===qrD(r.ts)?'':'<span class="qrd">'+esc(qrD(r.ts))+'</span>')+'</div>'+
   (r.tx?'<div class="qrtx">'+esc(r.tx)+'</div>':'')+
   '<div class="qr2"><span class="qrbar"><i></i></span><span class="qrt">'+(pl?recFmt(qrP.a.currentTime)+' / ':'')+recFmt(r.dur||0)+'</span></div>'+
   '<div class="qracts"><button type="button" data-qa="ren">'+esc(TR('Redenumește'))+'</button><button type="button" data-qa="dl">Download</button><button type="button" data-qa="sh">Share</button><button type="button" data-qa="del">'+esc(TR('Șterge'))+'</button></div></div>'});
@@ -2597,7 +2598,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden&&QR)q
  window.spApply=function(d){var r=a&&a.apply(this,arguments);try{var n=d&&qrNorm(JSON.parse(JSON.stringify(d.ns_rec||null)));if(n){var keep={};RECS.list.forEach(function(x){keep[x.id]=x});n.list.forEach(function(x){delete keep[x.id]});for(var k in keep)n.list.push(keep[k]);n.list.sort(function(x,y){return y.ts-x.ts});RECS=n;qrSave()}}catch(_){}return r};window.spCollect._qr=1})();
 window.qrDbg={st:function(){return {QR:!!QR,wait:!!(QR&&QR.wait),RECS:JSON.parse(JSON.stringify(RECS)),tab:qrTab(false)}},start:qrStart,stop:qrStop,can:qrCan,dump:function(){return phDump()},cap:function(v){QR_CAP=v}};
 /* no orphan audio: a rec: blob without metadata (e.g. restored from an older snapshot) gets its row back */
-function qrHeal(){return phAll().then(function(a){var have={},ch=0;RECS.list.forEach(function(x){have[x.aid]=1});(a||[]).forEach(function(r){if(String(r.note).indexOf('rec:')!==0||have[r.id])return;var id=r.note.slice(4);RECS.list.push({id:id,aid:r.id,ts:r.ts||Date.now(),dur:r.dur||0,mt:r.mt||'audio/webm',name:TR('Înregistrare')+' '+qrD(r.ts||Date.now())});ch=1});
+function qrHeal(){return phAll().then(function(a){var have={},ch=0;RECS.list.forEach(function(x){have[x.aid]=1});(a||[]).forEach(function(r){if(String(r.note).indexOf('rec:')!==0||have[r.id])return;var id=r.note.slice(4);RECS.list.push({id:id,aid:r.id,ts:r.ts||Date.now(),dur:r.dur||0,mt:r.mt||'audio/webm',name:qrD(r.ts||Date.now())});ch=1});
  if(ch){RECS.list.sort(function(x,y){return y.ts-x.ts});qrSave();qrTab(true);saveNotes();renderNotes()}}).catch(function(){})}
 setTimeout(qrHeal,1500);
 /* viewer */
