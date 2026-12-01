@@ -1186,7 +1186,7 @@ body.ndmode #ndDone{display:grid!important}
 #dictBar .dict-stop i{width:10px;height:10px;border-radius:50%;background:#e23b3b;box-shadow:0 0 0 3px rgba(226,59,59,.28);flex:none}
 #dictBar .punct-btn{background:transparent;border:1.5px solid #d4af37;color:#f7efd4;border-radius:999px;min-width:42px;height:36px;padding:0 8px;font:600 18px/1 system-ui,sans-serif}
 #dictBar .punct-btn.on{background:#d9b45f;color:#0b1a33}
-#nsUpOk{position:fixed;left:calc(88px + env(safe-area-inset-left));right:calc(58px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));height:38px;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;color:var(--txt,#1a3a5c);font:700 16px/1.2 system-ui,sans-serif;letter-spacing:.01em;white-space:nowrap;animation:nsUpBlink 2.5s ease-in-out 2}
+#nsUpOk{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:50;min-height:36px;padding:8px 14px;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;color:#fff;background:rgba(11,26,51,.94);border:1px solid rgba(255,255,255,.4);border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.35);font:700 15px/1.2 system-ui,sans-serif;animation:nsUpBlink 2.5s ease-in-out 2}
 @keyframes nsUpBlink{0%,100%{opacity:1}50%{opacity:.08}}</style>
 <div id="nsSpl" class="nsOv" aria-hidden="true"></div>
 <script>/* v104: shared coin (splash + idle screensaver). ns_ssaver = minutes without touch (0 = Oprit); ns_ssspd = slow|norm|fast (screensaver only; splash stays 1.5 s). */
@@ -2861,7 +2861,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=325;
+window.NOTIS_SHELL=326;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
