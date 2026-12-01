@@ -2814,9 +2814,29 @@ html.jv-notes #nHistBar{
   max-height:31px!important;
 }
 </style>
+<style id="v287late">
+#noteFull .nfhist > .btn.pill.hist:not(#nfMic) svg{
+  height:30px!important;
+  max-height:30px!important;
+}
+#noteFull .nfhist > #nfPhoto svg,
+#noteFull .nfhist > #nfChkIns svg,
+#noteFull .nfhist > #nfColor svg{
+  height:25px!important;
+  max-height:25px!important;
+}
+#noteFull #nfPin.nfpinb{
+  opacity:.4!important;
+  filter:grayscale(.65) brightness(1.35)!important;
+}
+#noteFull #nfPin.nfpinb.on{
+  opacity:1!important;
+  filter:saturate(2.6) contrast(1.2) hue-rotate(-14deg)!important;
+}
+</style>
 
 <script>
-window.NOTIS_SHELL=286;
+window.NOTIS_SHELL=287;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
