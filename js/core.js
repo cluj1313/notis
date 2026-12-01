@@ -112,10 +112,13 @@ function moveBar(seg,span,instant){var b=seg&&seg.bar;if(!b)return;if(!span){b.c
  var host=b.offsetParent||b.parentElement,r=null;
  if(span.getClientRects){var rs=span.getClientRects();for(var i=0;i<rs.length;i++)if(rs[i].width>1&&rs[i].height>1){r=rs[i];break}}
  if(!r&&span.getBoundingClientRect)r=span.getBoundingClientRect();
- if(r&&r.width&&host&&host.getBoundingClientRect){var hr=host.getBoundingClientRect();
-  var x=r.left-hr.left+host.scrollLeft-host.clientLeft,y=r.bottom-hr.top+host.scrollTop-host.clientTop-2;
+ if(r&&r.width&&host&&host.getBoundingClientRect){var el=span.parentElement||host,cs=getComputedStyle(el);
+  var fs=parseFloat(cs.fontSize)||16,lh=parseFloat(cs.lineHeight);if(!(lh>0))lh=fs*1.55;
+  var lead=Math.max(0,Math.min(r.height,lh)-fs),base=r.top+lead/2+fs*.9;
+  var hr=host.getBoundingClientRect(),x=r.left-hr.left+host.scrollLeft-host.clientLeft,y=base-hr.top+host.scrollTop-host.clientTop;
+  var lim=r.bottom-hr.top+host.scrollTop-host.clientTop-2;if(y>lim)y=lim;
   if(instant)b.style.transition='none';
-  b.style.width=Math.max(8,r.width)+'px';b.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';b.classList.add('show');
+  b.style.height='2px';b.style.width=Math.max(8,r.width)+'px';b.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';b.classList.add('show');
   if(instant){void b.offsetWidth;b.style.transition=''}return}
  if(instant)b.style.transition='none';
  b.style.width=span.offsetWidth+'px';b.style.transform='translate('+span.offsetLeft+'px,'+(span.offsetTop+span.offsetHeight)+'px)';b.classList.add('show');
@@ -626,8 +629,14 @@ function chunkTimes(ch,pcm,sr){var win=Math.max(1,Math.round(sr*.01)),n=Math.flo
  for(var i=0;i<n;i++){var s=0;for(var j=i*win,e=j+win;j<e;j++)s+=pcm[j]*pcm[j];en[i]=Math.sqrt(s/win);if(en[i]>peak)peak=en[i]}
  var thr=peak*.08,f=0,l=n-1;while(f<n&&en[f]<thr)f++;while(l>f&&en[l]<thr)l--;
  var t0=f*win/sr,t1=(l+1)*win/sr;if(t1-t0<.1){t0=0;t1=pcm.length/sr}
- var ws=[],tot=0;for(var k=ch.a;k<ch.b;k++){var w=ch.seg.words[k].w,x=spokenLen(w)+1.5+(k<ch.b-1?pauseW(w):0);ws.push(x);tot+=x}
- var times=[],c=0;ws.forEach(function(x){times.push(t0+(t1-t0)*c/tot);c+=x});return times}
+ var ws=[],tot=0,nw=ch.b-ch.a;for(var k=ch.a;k<ch.b;k++){var w=ch.seg.words[k].w,x=spokenLen(w)+1.5+(k<ch.b-1?pauseW(w):0);ws.push(x);tot+=x}
+ if(nw<=1)return [t0];
+ var times=[t0],acc=0;
+ for(var i=0;i<nw-1;i++){acc+=ws[i];var expect=t0+(t1-t0)*acc/tot,half=Math.max(.045,(t1-t0)*(ws[i]+(ws[i+1]||ws[i]))/tot*.4);
+  var a=Math.max(t0,expect-half),b=Math.min(t1,expect+half),ia=Math.max(0,Math.floor(a*sr/win)),ib=Math.min(n-1,Math.ceil(b*sr/win)),best=expect,be=1e9;
+  for(var p=ia;p<=ib;p++)if(en[p]<be){be=en[p];best=(p+.5)*win/sr}
+  if(best<times[times.length-1]+.04)best=times[times.length-1]+.04;times.push(best)}
+ return times}
 function waitUntil(t,gen){return new Promise(function(res){(function chk(){if(gen!==kGen||!actx||actx.currentTime>=t)res();else setTimeout(chk,40)})()})}
 function selVoice(){return (cfg.engine==='browser'||NL!=='ro')?null:(TTS.voice(cfg.engine)||TTS.voice('mihai'))}
 function speakNeural(segs,gen,v){
