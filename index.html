@@ -2700,9 +2700,35 @@ html.jv-notes #nHistBar{
 #notesPg .ntop .hb svg,#noteFull .ntop .hb svg,
 #noteFull .nfhist .btn.pill.hist svg{stroke:var(--ico)!important}
 </style>
+<style id="v282late">
+/* Bottom toolbar icons grow; the line stays 1px. Header icons match that size and that line. */
+#noteFull .nfhist .btn.pill.hist svg,
+#noteFull .nfhist .nfhistpill svg,
+#nHistBar .btn.pill.hist svg,
+#notesPg .ntop .hb svg,
+#noteFull .ntop .hb svg{
+  width:28px!important;
+  height:28px!important;
+}
+#noteFull .nfhist .btn.pill.hist svg,
+#noteFull .nfhist .btn.pill.hist svg *,
+#noteFull .nfhist .nfhistpill svg,
+#noteFull .nfhist .nfhistpill svg *,
+#nHistBar .btn.pill.hist svg,
+#nHistBar .btn.pill.hist svg *,
+#notesPg .ntop .hb svg,
+#notesPg .ntop .hb svg *,
+#noteFull .ntop .hb svg,
+#noteFull .ntop .hb svg *{
+  stroke-width:1px!important;
+  vector-effect:non-scaling-stroke;
+}
+#notesPg .ntools .hb{width:42px!important;height:42px!important}
+#noteFull .nfhist #nfMic{font-size:34px!important}
+</style>
 
 <script>
-window.NOTIS_SHELL=281;
+window.NOTIS_SHELL=282;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
