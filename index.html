@@ -2807,10 +2807,16 @@ html.jv-notes #nHistBar{
   max-width:88%!important;
   max-height:38px!important;
 }
+#noteFull .nfhist > #nfPhoto svg,
+#noteFull .nfhist > #nfChkIns svg,
+#noteFull .nfhist > #nfColor svg{
+  height:31px!important;
+  max-height:31px!important;
+}
 </style>
 
 <script>
-window.NOTIS_SHELL=285;
+window.NOTIS_SHELL=286;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
