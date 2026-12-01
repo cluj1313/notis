@@ -2198,7 +2198,7 @@ var REC=null;
 function recMime(){var c=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg;codecs=opus'];if(!window.MediaRecorder)return null;for(var i=0;i<c.length;i++)try{if(MediaRecorder.isTypeSupported(c[i]))return c[i]}catch(_){}return ''}
 function recFmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
 function recNat(){var N=window.NotisNative;try{return N&&N.recStart&&N.isNative()?N:null}catch(_){return null}}
-function recPaint(R){var t=((R.done||'')+' '+(R.part||'')).trim();R.tx=t;var box=$('recFloatTx');if(!box)return;box.textContent=t||TR('Ascult…');box.scrollTop=box.scrollHeight}
+function recPaint(R){var t=((R.done||'')+' '+(R.part||'')).trim();R.tx=t;var box=$('recFloatIn')||$('recFloatTx');if(box)box.textContent=t||TR('Ascult…')}
 function recLiveBegin(R){R.tx=R.tx||'';R.done=R.done||'';R.part='';R.live=1;recPaint(R);
  if(window.NotisNative&&NotisNative.sttStart){R._stt=window.__stt;window.__stt=function(k,t){if(REC!==R)return;t=String(t||'').trim();
   if(k==='part'){R.part=t;recPaint(R)}
