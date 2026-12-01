@@ -1463,13 +1463,18 @@ function dictWrite(txt,live){txt=String(txt||'');if(!live)txt=txt.trim();if(!txt
  if(dict.live&&dict.el===el&&dict.mark!=null){start=Math.min(dict.mark,v.length);end=Math.min(start+dict.live,v.length)}
  else{start=dict.el===el&&dict.s!=null?Math.min(dict.s,v.length):v.length;end=dict.el===el&&dict.e!=null?Math.min(dict.e,v.length):start}
  var pre=v.slice(0,start),ins=txt;
+ if(ins){if(dict.low||/,\s*$/.test(pre)){ins=ins.charAt(0).toLowerCase()+ins.slice(1);if(!live)dict.low=false}else if(dict.cap||/[.!?\n]\s*$/.test(pre)||!pre.trim()){ins=ins.charAt(0).toUpperCase()+ins.slice(1);if(!live)dict.cap=false}}
  if(!live){if(ins&&pre&&!/\s$/.test(pre)&&!/^\s/.test(ins))ins=' '+ins;if(ins&&!/\s$/.test(ins))ins=ins+' '}
  else if(ins&&pre&&!/\s$/.test(pre)&&!/^\s/.test(ins)&&!dict.live)ins=' '+ins;
  el.value=pre+ins+v.slice(end);var p=start+ins.length;dict.el=el;dict.mark=start;dict.live=live?ins.length:0;dict.s=dict.e=p;
  try{el.focus();el.setSelectionRange(p,p)}catch(_){}
  el.dispatchEvent(new Event('input',{bubbles:true}))}
 function dictIns(txt){dictWrite(txt,false)}
-function dictUi(on){dict.on=on;var b=$('nfMic');if(b){b.classList.toggle('rec',on);b.setAttribute('aria-pressed',on?'true':'false')}if(!on)dict.live=0}
+function dictBar(on){var b=document.getElementById('dictBar');if(!on){if(b)b.remove();return}if(b){dictBarPlace();return}b=document.createElement('div');b.id='dictBar';[['-','-'],['+','+'],[',',','],['.','.'],['Enter','↵']].forEach(function(x){var btn=document.createElement('button');btn.type='button';btn.dataset.p=x[0];btn.textContent=x[1];btn.addEventListener('pointerdown',function(e){e.preventDefault()});btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();dictPunct(x[0])});b.appendChild(btn)});document.body.appendChild(b);dictBarPlace()}
+function dictBarPlace(){var b=document.getElementById('dictBar');if(!b)return;var k=0;try{var nf=$('noteFull');if(nf&&nf.classList.contains('kb'))k=parseFloat(nf.style.getPropertyValue('--kbo'))||0}catch(_){}b.style.bottom='calc('+(72+k)+'px + env(safe-area-inset-bottom))'}
+if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(dict.on)dictBarPlace()});
+function dictPunct(p){var el=dictEl();if(!el||el.isContentEditable)return;if(dict.live){dict.live=0}var v=el.value||'',start=el.selectionStart!=null?el.selectionStart:(dict.s!=null?dict.s:v.length),end=el.selectionEnd!=null?el.selectionEnd:start;if((p===','||p==='.')&&start>0&&v.charAt(start-1)===' ')start--;var ins=p,cap=false,low=false;if(p==='Enter'){ins='\n';cap=true}else if(p==='.'){ins='. ';cap=true}else if(p===','){ins=', ';low=true}else if(p==='-'||p==='+'){ins=' '+p+' '}el.value=v.slice(0,start)+ins+v.slice(Math.max(start,end));var pos=start+ins.length;dict.el=el;dict.s=dict.e=dict.mark=pos;dict.live=0;dict.cap=cap;dict.low=low;try{el.focus();el.setSelectionRange(pos,pos)}catch(_){}el.dispatchEvent(new Event('input',{bubbles:true}))}
+function dictUi(on){dict.on=on;var b=$('nfMic');if(b){b.classList.toggle('rec',on);b.setAttribute('aria-pressed',on?'true':'false')}if(!on){dict.live=0;dict.cap=false;dict.low=false}dictBar(on)}
 function dictNative(){try{return !!(window.NotisNative&&NotisNative.sttStart)}catch(_){return false}}
 window.__sttLog=[];
 var DICT_ERR={nomatch:'Nu am auzit nimic',timeout:'Nu am auzit nimic',noservice:'Lipsește serviciul de recunoaștere vocală Google',network:'Fără internet pentru dictare',busy:'Recunoașterea vocală e ocupată, încearcă din nou',lang:'Limba nu e disponibilă pentru dictare',perm:'Fără acces la microfon'};
