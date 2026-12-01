@@ -2198,7 +2198,7 @@ var REC=null;
 function recMime(){var c=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg;codecs=opus'];if(!window.MediaRecorder)return null;for(var i=0;i<c.length;i++)try{if(MediaRecorder.isTypeSupported(c[i]))return c[i]}catch(_){}return ''}
 function recFmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
 function recNat(){var N=window.NotisNative;try{return N&&N.recStart&&N.isNative()?N:null}catch(_){return null}}
-function recPaint(R){var t=((R.done||'')+' '+(R.part||'')).trim();R.tx=t;var box=$('recFloatTx'),say=$('recSay');if(box)box.textContent=t||TR('Ascult…');if(say){say.hidden=!R.want;say.textContent=t||TR('Ascult…')}}
+function recPaint(R){var t=((R.done||'')+' '+(R.part||'')).trim();R.tx=t;var box=$('recFloatTx');if(!box)return;box.textContent=t||TR('Ascult…');box.scrollTop=box.scrollHeight}
 function recLiveBegin(R){R.tx=R.tx||'';R.done=R.done||'';R.part='';R.live=1;recPaint(R);
  if(window.NotisNative&&NotisNative.sttStart){R._stt=window.__stt;window.__stt=function(k,t){if(REC!==R)return;t=String(t||'').trim();
   if(k==='part'){R.part=t;recPaint(R)}
@@ -2208,7 +2208,7 @@ function recLiveBegin(R){R.tx=R.tx||'';R.done=R.done||'';R.part='';R.live=1;recP
  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){R.live=0;return}
  try{var rc=new SR();rc.lang=dictLang();rc.continuous=true;rc.interimResults=true;rc.onresult=function(ev){var fin='',part='';for(var i=0;i<ev.results.length;i++){if(ev.results[i].isFinal)fin=(fin?fin+' ':'')+ev.results[i][0].transcript;else part=(part?part+' ':'')+ev.results[i][0].transcript}if(fin)R.done=((R.done?R.done+' ':'')+fin.trim()).trim();R.part=part.trim();recPaint(R)};rc.onend=function(){if(REC===R&&R.live){try{rc.start()}catch(_){}}};rc.start();R.rec=rc}catch(_){R.live=0}}
 function recLiveEnd(R){if(!R)return;R.live=0;if(R.rec){try{R.rec.onend=null;R.rec.stop()}catch(_){}}if(R._stt){try{NotisNative.sttStop()}catch(_){}window.__stt=R._stt;R._stt=null}}
-function recFloat(on,live){var el=$('recFloat');if(!el)return;el.classList.toggle('show',!!on);if(on)el.removeAttribute('hidden');else el.setAttribute('hidden','');var tx=$('recFloatTx');if(tx)tx.hidden=on?!live:true;var say=$('recSay');if(say&&!on){say.hidden=true;say.textContent=''}}
+function recFloat(on,live){var el=$('recFloat');if(!el)return;el.classList.toggle('show',!!on);if(on)el.removeAttribute('hidden');else el.setAttribute('hidden','');var tx=$('recFloatTx');if(tx)tx.hidden=on?!live:true}
 function recArm(R){REC=R;$('recModal').classList.add('show','on');$('recMsg').textContent=TR('Se înregistrează…');$('recStop').classList.add('on');var cb=$('recLive');if(cb)cb.disabled=true;recFloat(true,!!R.want);if($('recFloatT'))$('recFloatT').textContent='0:00';if(R.want)recLiveBegin(R);R.iv=setInterval(function(){if(REC!==R)return;var s=(Date.now()-R.t0)/1000,t=recFmt(s);$('recT').textContent=t;if($('recFloatT'))$('recFloatT').textContent=t;if(s>=600)recStop(true)},250)}
 function recShow(){var cb=$('recLive');if(cb){cb.disabled=false;cb.checked=(typeof qrLivePref==='function')?qrLivePref():true}$('recT').textContent='0:00';$('recMsg').textContent=TR('Apasă pentru a înregistra');$('recStop').classList.remove('on');recFloat(false);$('recModal').classList.add('show');$('recModal').classList.remove('on')}
 function recNative(caret,why){var N=recNat();if(!N)return false;var r='';try{r=N.recStart()}catch(e){r='err:'+e.message}
