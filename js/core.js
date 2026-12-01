@@ -109,6 +109,14 @@ function prepSeg(el,text){var seg={el:el,text:text,words:[],bar:null,cur:-1};
   var sp=el.querySelectorAll('.w');seg.words.forEach(function(w,i){w.span=sp[i]});seg.bar=el.querySelector('.kbar')}
  return seg}
 function moveBar(seg,span,instant){var b=seg&&seg.bar;if(!b)return;if(!span){b.classList.remove('show');return}
+ var host=b.offsetParent||b.parentElement,r=null;
+ if(span.getClientRects){var rs=span.getClientRects();for(var i=0;i<rs.length;i++)if(rs[i].width>1&&rs[i].height>1){r=rs[i];break}}
+ if(!r&&span.getBoundingClientRect)r=span.getBoundingClientRect();
+ if(r&&r.width&&host&&host.getBoundingClientRect){var hr=host.getBoundingClientRect();
+  var x=r.left-hr.left+host.scrollLeft-host.clientLeft,y=r.bottom-hr.top+host.scrollTop-host.clientTop-2;
+  if(instant)b.style.transition='none';
+  b.style.width=Math.max(8,r.width)+'px';b.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';b.classList.add('show');
+  if(instant){void b.offsetWidth;b.style.transition=''}return}
  if(instant)b.style.transition='none';
  b.style.width=span.offsetWidth+'px';b.style.transform='translate('+span.offsetLeft+'px,'+(span.offsetTop+span.offsetHeight)+'px)';b.classList.add('show');
  if(instant){void b.offsetWidth;b.style.transition=''}}
