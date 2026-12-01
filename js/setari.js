@@ -113,7 +113,7 @@
  function checkShell(){return Promise.all([shellNow(),fetch('sw.js',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/notis-shell-v(\d+)/.exec(t);return m?+m[1]:0}).catch(function(){return 0})]).then(function(a){return a[1]>a[0]?a[1]:0})}
  function doUp(){var sw=navigator.serviceWorker,prep=sw&&sw.getRegistration?sw.getRegistration().then(function(r){if(r&&r.update)return r.update()}).catch(function(){}):Promise.resolve();
   if(apkN&&ver()){prep.then(function(){try{if(window.NotisNative&&NotisNative.updCheck){NotisNative.updCheck();return}}catch(_){}location.href='https://cluj1313.github.io/notis/apk/'});return}
-  if(webN)prep.then(function(){location.reload()})}
+  if(webN)prep.then(function(){try{sessionStorage.setItem('ns_upd','1')}catch(_){}location.reload()})}
  function maybeAuto(){if(!LS.get('ns_autoupd',0)||!(apkN||webN))return;var id=(apkN||'')+'|'+(webN||''),k='ns_autoupd_did';if(LS.get(k,'')===id)return;LS.set(k,id);doUp()}
  window.__updGt=gt;function check(){vv.textContent=curLabel()+' · '+TR('se verifică…');var v=ver(),jobs=[];if(v)jobs.push(checkApk(v));else jobs.push(Promise.resolve(null));jobs.push(checkShell());Promise.all(jobs).then(function(rs){apkN=rs[0];webN=rs[1]||0;paint();maybeAuto()}).catch(function(){paint()})}
  up.addEventListener('change',function(e){if(e.target.id==='sVerAuto'){LS.set('ns_autoupd',e.target.checked?1:0);if(!e.target.checked)LS.set('ns_autoupd_did','');if(e.target.checked)maybeAuto();return}if(e.target.id==='sVerNow'&&e.target.checked){e.target.checked=false;doUp()}});
