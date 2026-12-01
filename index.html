@@ -2786,9 +2786,31 @@ html.jv-notes #nHistBar{
 #notesList .note .fdots,#notesList .nfo .fdots{order:5;margin:0 0 0 auto!important;width:22px!important}
 #notesList .note .nts,#notesList .nfo .nts{order:6;margin:0!important;text-align:right}
 </style>
+<style id="v285late">
+/* The five tools share the gap between Undo/Redo and the mic, and grow to fill it. */
+#noteFull .nfhist > .btn.pill.hist:not(#nfMic){
+  flex:1 1 0!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:46px!important;
+  min-height:46px!important;
+  max-height:46px!important;
+  padding:0!important;
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+}
+#noteFull .nfhist > .btn.pill.hist:not(#nfMic) svg{
+  width:auto!important;
+  height:38px!important;
+  max-width:88%!important;
+  max-height:38px!important;
+}
+</style>
 
 <script>
-window.NOTIS_SHELL=284;
+window.NOTIS_SHELL=285;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
