@@ -1857,7 +1857,7 @@ document.addEventListener('click',function(e){if(Date.now()-ndragT<400&&e.target
 /* read-aloud word bar over editor fields: mirror overlays, inputs untouched (read-only while reading) */
 var nrMir=[],nrBusy=false;window.__nr={read:function(){noteRead()},stop:function(){stopSpeaking()},seg:function(){return activeSeg}};
 function nrClear(){nrMir.forEach(function(m){if(m.d&&m.own&&m.d.parentNode)m.d.parentNode.removeChild(m.d);if(m.bar&&m.own&&m.bar.parentNode)m.bar.parentNode.removeChild(m.bar);if(m.host)m.host.classList.remove('nrHost');m.ta.readOnly=m.ro});nrMir=[];
- window.nrPainted=false;if(window.nrViewOn)window.nrViewOn=false;try{window.nvInvalidate&&nvInvalidate();window.nvSync&&nvSync()}catch(_){}}
+ window.nrPainted=false;if(window.nrViewOn)window.nrViewOn=false;var sb=$('nfStopRead');if(sb)sb.classList.remove('on');try{window.nvInvalidate&&nvInvalidate();window.nvSync&&nvSync()}catch(_){}}
 /* v140: read-aloud highlight WITHOUT duplicated text: only an empty bar under the current word.
    Main note text: measured on the rendered view (#nfView) with Range rects. Other fields: measured once with a throw-away clone (removed synchronously). */
 function nrFake(host,bar,rectFn){var o={classList:{toggle:function(){},remove:function(){},add:function(){}},_r:null};
@@ -1892,12 +1892,23 @@ function nrSeg(ta,ls,le,extra){var v=ta?ta.value:'',line=v.slice(ls,le),tr=line.
  if(mo){var lw=mo.ws.filter(function(w){return w.s>=ls&&w.e<=le});seg.el=mo.d;seg.bar=mo.bar;seg.words.forEach(function(w,k){if(lw[k])w.span=lw[k].span})}return seg}
 function nrField(ta,text,out,extra){if(!ta||ta.value!==text){text.split('\n').forEach(function(l){if(l.trim())out.push(prepSeg(null,l.trim()+(extra||'')))});return}
  var a=0;text.split('\n').forEach(function(l){var sg=nrSeg(ta,a,a+l.length,extra);if(sg)out.push(sg);a+=l.length+1})}
+function nrBoxes(host,spans){if(!host)return;[].forEach.call(host.querySelectorAll('.nrbox'),function(n){n.remove()});if(!spans||!spans.length)return;
+ var lines=[],hr=host.getBoundingClientRect();
+ spans.forEach(function(sp){if(!sp||!sp.getClientRects)return;var rs=sp.getClientRects();
+  for(var i=0;i<rs.length;i++){var r=rs[i];if(r.width<1||r.height<1)continue;var line=null;
+   for(var j=0;j<lines.length;j++)if(Math.abs(lines[j].t-r.top)<Math.max(4,r.height*.45)){line=lines[j];break}
+   if(!line)lines.push({t:r.top,l:r.left,r:r.right,b:r.bottom});
+   else{line.l=Math.min(line.l,r.left);line.r=Math.max(line.r,r.right);line.t=Math.min(line.t,r.top);line.b=Math.max(line.b,r.bottom)}}});
+ var pad=3;lines.forEach(function(L){var d=document.createElement('span');d.className='nrbox';d.setAttribute('aria-hidden','true');
+  d.style.left=(L.l-hr.left+host.scrollLeft-pad)+'px';d.style.top=(L.t-hr.top+host.scrollTop-pad)+'px';d.style.width=(L.r-L.l+pad*2)+'px';d.style.height=(L.b-L.t+pad*2)+'px';host.appendChild(d)})}
 function nrRange(ta,a,b){var v=ta?ta.value:'';a=Math.max(0,a||0);b=Math.min(v.length,b==null?v.length:b);if(b<=a)return null;
  var piece=v.slice(a,b).replace(/[ \t]{2,}/g,' ').replace(/\s+/g,' ').trim();if(!piece)return null;
  var seg=prepSeg(null,piece),mo=nrMirror(ta);
- if(mo){var lw=mo.ws.filter(function(w){return w.e>a&&w.s<b});seg.el=mo.d;seg.bar=mo.bar;seg.words.forEach(function(w,k){if(lw[k])w.span=lw[k].span})}
+ if(mo){var lw=mo.ws.filter(function(w){return w.e>a&&w.s<b});seg.el=mo.d;seg.bar=mo.bar;seg.words.forEach(function(w,k){if(lw[k])w.span=lw[k].span});
+  if(a>0||b<v.length){var spans=lw.map(function(w){return w.span}).filter(Boolean),host=mo.d;requestAnimationFrame(function(){nrBoxes(host,spans)})}}
  return seg}
 var nrSel=null;
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='nfStopRead'){e.preventDefault();stopSpeaking()}},true);
 document.addEventListener('pointerdown',function(){var ae=document.activeElement,nf=$('noteFull');
  if(!ae||!nf||!nf.contains(ae)||(ae.tagName!=='TEXTAREA'&&ae.tagName!=='INPUT')||typeof ae.selectionStart!=='number')return;
  nrSel={el:ae,a:ae.selectionStart,b:ae.selectionEnd,t:Date.now()}},true);
@@ -1914,7 +1925,7 @@ function noteRead(){if(speaking&&speakKey==='note'){stopSpeaking();return}var se
  var fv=nrLang&&TTS.voice(nrLang);if(fv&&(!vAvail(fv)||!vOn(fv.id))){nrLang=null;fv=null}
  if(fv){sg.forEach(function(x){x.lang=fv.lang});vForce=fv.id}
  try{if(!vHinted&&cfg.engine!=='browser'&&ttsGroupsL(sg).some(function(g){return !g.v})){vHinted=true;setTimeout(function(){toast(TR('Descarcă vocea din Setări → Voce pentru o voce mai bună'))},400)}}catch(_){}
- nrBusy=true;try{return speak(sg,'note')}finally{nrBusy=false;vForce=null}}
+ nrBusy=true;var sb=$('nfStopRead');if(sb)sb.classList.add('on');try{return speak(sg,'note')}finally{nrBusy=false;vForce=null}}
 window.__nr2={get lang(){return nrLang},set lang(x){nrLang=x},menu:function(){nrLMOpen()}};
 function nrCode(){var v=nrLang&&TTS.voice(nrLang);return v?String(v.lang).toUpperCase():''}
 function nrLMClose(){var m=$('nrLM');if(m)m.remove();document.removeEventListener('pointerdown',nrLMOut,true)}
