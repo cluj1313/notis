@@ -1490,8 +1490,9 @@ function dictNative(){try{return !!(window.NotisNative&&NotisNative.sttStart)}ca
 window.__sttLog=[];
 var DICT_ERR={nomatch:'Nu am auzit nimic',timeout:'Nu am auzit nimic',noservice:'Lipsește serviciul de recunoaștere vocală Google',network:'Fără internet pentru dictare',busy:'Recunoașterea vocală e ocupată, încearcă din nou',lang:'Limba nu e disponibilă pentru dictare',perm:'Fără acces la microfon'};
 function dictSave(){try{fullFlush()}catch(_){}try{nFlush()}catch(_){}}
-var DICT_IDLE=30000;
-function dictHeard(){dict.until=Date.now()+DICT_IDLE}
+var DICT_IDLE=30000,dictT=null;
+function dictArm(){clearTimeout(dictT);dictT=setTimeout(function(){dictT=null;if(dict.hold||dict.on)dictStop()},DICT_IDLE)}
+function dictHeard(){dict.until=Date.now()+DICT_IDLE;dictArm()}
 function dictKeep(){return !!(dict.hold&&dict.until&&Date.now()<dict.until)}
 function dictAgain(){if(!dictKeep()||dict.again)return;dict.again=1;dict.live=0;setTimeout(function(){dict.again=0;if(!dictKeep()){dict.hold=false;dictUi(false);return}if(dictNative()){var r='';try{r=NotisNative.sttStart(dictLang())}catch(e){r='err'}if(r!=='ok'&&r!=='perm'){dict.hold=false;dictUi(false)}}else dictStart(1)},400)}
 window.__stt=function(k,t){try{__sttLog.push(new Date().toISOString().slice(11,19)+' '+k+':'+t);if(__sttLog.length>40)__sttLog.shift();localStorage.setItem('ns_sttlog',JSON.stringify(__sttLog))}catch(_){}
@@ -1508,7 +1509,7 @@ function dictStart(quiet){if(!quiet){dict.hold=true;dictHeard()}dict.got=0;dict.
  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast(TR('Dictarea nu e disponibilă în acest browser'));return}
  try{var rc=new SR();rc.lang=dictLang();rc.continuous=true;rc.interimResults=true;rc.onresult=function(ev){dictHeard();var live='',fin='';for(var i=ev.resultIndex;i<ev.results.length;i++){var t=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin+=(fin?' ':'')+t;else live+=(live?' ':'')+t}if(fin){dictWrite(fin,false);dict.got=1;dictSave()}else if(live)dictWrite(live,true)};
   rc.onerror=function(ev){window.__stt('err',ev.error==='not-allowed'?'':(ev.error==='no-speech'?'nomatch':ev.error));if(ev.error==='not-allowed')toast(TR('Fără acces la microfon'))};rc.onend=function(){if(dict.rec===rc)dict.rec=null;if(dict.live&&!dict.got)dict.live=0;if(dict.got)dictSave();if(dictKeep())dictAgain();else dictUi(false)};rc.start();dict.rec=rc;dictUi(true);if(!quiet)toast(TR('Vorbește acum…'))}catch(e){dict.hold=false;dictUi(false);if(!quiet)toast(TR('Dictarea nu a mers'))}}
-function dictStop(){dict.hold=false;dict.until=0;if(dictNative()){try{NotisNative.sttStop()}catch(_){}}else if(dict.rec){try{dict.rec.stop()}catch(_){}}dictUi(false)}
+function dictStop(){clearTimeout(dictT);dictT=null;dict.hold=false;dict.until=0;if(dictNative()){try{NotisNative.sttStop()}catch(_){}}else if(dict.rec){try{dict.rec.stop()}catch(_){}}dictUi(false)}
 document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('#nfMic'))e.preventDefault()},true);
 document.addEventListener('pointerdown',function(e){if(!(e.target.closest&&e.target.closest('#nfMic')))return;var a=document.activeElement;if(a&&a.closest&&a.closest('#noteFull')&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'||a.isContentEditable)){dict.el=a;try{dict.s=a.selectionStart;dict.e=a.selectionEnd}catch(_){}}},true);
 
