@@ -136,7 +136,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 .w.past{color:#b9cfdd}
 .lbl .w.cur{color:#fff}
 .done .w.past,.done .w.cur{color:inherit}
-.kbar{position:absolute;left:0;top:0;height:3px;width:0;border-radius:3px;background:var(--cyan);box-shadow:0 0 8px var(--cyan),0 0 16px rgba(var(--acR),.6);opacity:0;pointer-events:none;
+.kbar{position:absolute;left:0;top:0;height:2px;width:0;border-radius:2px;background:var(--cyan);box-shadow:0 0 3px var(--cyan);opacity:0;pointer-events:none;
  transition:transform .16s cubic-bezier(.4,.1,.2,1),width .16s cubic-bezier(.4,.1,.2,1),opacity .25s;will-change:transform,width}
 .kbar.show{opacity:1}
 .nrMir{position:absolute;margin:0;border-style:solid;border-color:transparent;color:transparent;background:transparent;overflow:visible;pointer-events:none;z-index:2;scroll-margin:90px 0 120px}
@@ -2837,7 +2837,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=298;
+window.NOTIS_SHELL=299;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
