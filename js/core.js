@@ -824,9 +824,9 @@ function vlRender(){var box=$('fVoices');if(!box)return;var all=TTS.ALL,inc=all.
  box.innerHTML='<label>'+esc(TR('Voci de citire'))+'</label><input type="search" id="vlQ" placeholder="'+esc(TR('Caută'))+'" value="'+esc($('vlQ')?$('vlQ').value:'')+'"><div class="vll">'+inc.map(vlRow).join('')+
   '<button type="button" class="vlr vlmore" id="vlMore" aria-expanded="'+vlOpen+'"><span class="vln">'+esc(TR('Alte limbi'))+'</span><span class="vlm">'+oth.filter(function(v){return TTS.has(v.engine)}).length+'/'+oth.length+' <i class="sparr sp19'+(vlOpen?' on':'')+'"></i></span></button>'+
   (vlOpen?'<div class="vlo">'+oth.map(vlRow).join('')+'</div>':'')+'</div>'+
-  '<label for="sMainV" class="vlml">'+esc(TR('Vocea principală'))+'</label><select id="sMainV">'+opts+'</select>'+
+  '<div class="vmain"><span id="sMainTx"></span><select id="sMainV">'+opts+'</select></div>'+
   '<div class="hint">'+esc(TR('Ține apăsat pe 🔊 ca să alegi limba'))+'</div><div class="hint">'+esc(TR('Descarcă doar vocile de care ai nevoie (recomandat pe Wi-Fi); apoi merg offline. Fără voce descărcată se citește cu vocea telefonului.'))+'</div>';
- if(mv!=='auto'&&!$('sMainV').value)$('sMainV').value='auto';if($('nrLM')&&nrLMMore)try{nrLMPaint()}catch(_){}}
+ if(mv!=='auto'&&!$('sMainV').value)$('sMainV').value='auto';var tx=$('sMainTx'),so=$('sMainV');if(tx&&so)tx.textContent=(so.options[so.selectedIndex]||{}).textContent||'';if($('nrLM')&&nrLMMore)try{nrLMPaint()}catch(_){}}
 function vlSetMain(id){cfg.mainVoice=id;try{if(draft)draft.mainVoice=id}catch(_){}saveCfg()}
 var vlT=0;function vlTick(){var t=Date.now();if(t-vlT<250)return;vlT=t;vlRender()}
 function vlDl(e){var v=TTS.voice(e);if(!v)return;
@@ -839,7 +839,7 @@ document.addEventListener('click',function(ev){var t=ev.target;if(!t.closest)ret
  if(a==='dl')vlDl(e);else if(a==='x'){TTS.cancel(e);setTimeout(vlRender,30)}
  else if(a==='del')lbAsk(TR('Ștergi vocea ')+vlName(v)+TR(' descărcată? (se poate descărca din nou)'),TR('Da'),function(){TTS.remove(e).then(function(){if(cfg.mainVoice===v.id)vlSetMain('auto');vlRender();toast(TR('Vocea a fost ștearsă'))})})});
 document.addEventListener('input',function(ev){if(ev.target&&ev.target.id==='vlQ'){var v=ev.target.value,p=ev.target.selectionStart;vlRender();var n=$('vlQ');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(_){}}}if(ev.target&&ev.target.id==='nrVlQ'){nrVlQv=ev.target.value;nrLMPaint()}});
-document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.id==='sMainV')vlSetMain(t.value);
+document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.id==='sMainV'){vlSetMain(t.value);var tx=$('sMainTx');if(tx)tx.textContent=(t.options[t.selectedIndex]||{}).textContent||''}
  if(t&&t.classList&&t.classList.contains('vlc')){var v=TTS.voice(t.closest('.vlr').getAttribute('data-e'));if(!v)return;cfg.vOn=Object.assign({},cfg.vOn||{});cfg.vOn[v.id]=t.checked;try{if(draft)draft.vOn=cfg.vOn}catch(_){}saveCfg();if(!t.checked&&nrLang===v.id)nrLang=null}});
 
 /* ---------- task input: just open the keyboard (dictate with the keyboard's own mic) ---------- */

@@ -201,17 +201,22 @@
    '#dsgn .dsub[data-k="ts"],#dsgn .dsub[data-k="bg"],#dsgn .dsub[data-k="ico"],#dsgn .dsub[data-k="fine"],'+
    '#thRow .thc[data-th="vip"],#thRow .thc[data-th="jad"],#thRow .thc[data-th="navy"],#thRow .thc[data-th="pap"],#thRow .thc[data-th="cleo"],#thRow .thc[data-th="neon"]{display:none!important}'+
    '#ulkPatSet{display:flex;flex-direction:column;gap:8px;margin-top:8px}#ulkPatSet input{width:100%;box-sizing:border-box;min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(var(--s1R),.35);color:inherit;font:inherit;font-size:18px;padding:8px 12px}'+
-   '#modal .sect.open+.secb:has(#fVoices){display:flex!important;flex-wrap:wrap;align-items:center;gap:8px}'+
+   '#modal .sect.open+.secb:has(#fVoices){display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px;align-items:center}'+
    '#modal .secb:has(#fVoices) .field{margin:0;min-width:0;padding-top:0;padding-bottom:0}'+
-   '#modal .secb:has(#fVoices) #fVoices{flex:1 1 100%;display:flex;align-items:center;width:100%}'+
-   '#modal .secb:has(#fVoices) #fVoices>*:not(#sMainV){display:none!important}'+
-   '#modal .secb:has(#fVoices) #sMainV{display:block!important;width:100%;min-width:0;height:42px;font-size:16px}'+
+   '#modal .secb:has(#fVoices) #fVoices{display:block!important;width:100%;grid-column:1 / -1}'+
+   '#modal .secb:has(#fVoices) #fVoices>*:not(.vmain){display:none!important}'+
+   '#modal .secb:has(#fVoices) .vmain{position:relative;display:flex!important;align-items:center;width:100%;min-height:58px;box-sizing:border-box;padding:12px 42px 12px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(var(--s1R),.4)}'+
+   '#modal .secb:has(#fVoices) #sMainTx{display:block;font-family:Roboto,system-ui,sans-serif!important;font-size:16px!important;font-weight:500!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important;white-space:normal!important}'+
+   '#modal .secb:has(#fVoices) #sMainV{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}'+
+   '#modal .secb:has(#fVoices) .vmain::after{content:"";position:absolute;right:14px;top:50%;width:10px;height:10px;margin-top:-6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.55;pointer-events:none}'+
    '#modal .secb:has(#fVoices) #fPiper,#modal .secb:has(#fVoices) #fTone,#modal .secb:has(#fVoices) #fVoice,#modal .secb:has(#fVoices) #fPitch,#modal .secb:has(#fVoices) .field:has(#sEngine){display:none!important}'+
-   '#modal .secb:has(#fVoices) .field:has(#sRate){display:flex;align-items:center;gap:6px;flex:1 1 auto}'+
-   '#modal .secb:has(#fVoices) .field:has(#sRate) label{font-size:14px;white-space:nowrap}'+
+   '#modal .secb:has(#fVoices) .field:has(#sRate){display:flex;align-items:center;gap:8px;grid-column:1}'+
+   '#modal .secb:has(#fVoices) .field:has(#sRate) label{font-size:15px;white-space:nowrap;display:flex;gap:6px;align-items:center}'+
+   '#modal .secb:has(#fVoices) #vRate{margin-left:4px}'+
    '#modal .secb:has(#fVoices) .field:has(#sRate) .hint{display:none!important}'+
-   '#modal .secb:has(#fVoices) #sRate{flex:1;width:auto;min-width:90px}'+
-   '#modal .secb:has(#fVoices) .field:has(#sTest) .btn{padding:6px 10px;min-height:40px;font-size:14px}';
+   '#modal .secb:has(#fVoices) #sRate{flex:1;width:auto;min-width:70px}'+
+   '#modal .secb:has(#fVoices) .field:has(#sTest){grid-column:2;width:auto}'+
+   '#modal .secb:has(#fVoices) .field:has(#sTest) .btn{padding:8px 14px;min-height:40px;font-size:15px}';
   document.head.appendChild(css);
   var fl=$('fFont')&&$('fFont').querySelector('label');if(fl)fl.textContent=TR('Font meniuri');
   var hint=$('tbHint');if(hint)hint.textContent=TR('Trage de ≡ ca să schimbi ordinea.');
