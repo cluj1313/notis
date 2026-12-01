@@ -2636,9 +2636,43 @@ html.jv-notes #nHistBar{
   box-shadow:0 6px 16px rgba(16,24,36,.28)!important;
 }
 </style>
+<style id="v280late">
+/* Undo/Redo: no black oval. One thin black ring around both marks. */
+#nHistBar,
+#noteFull .nfhist .nfhistpill{
+  background:transparent!important;
+  background-image:none!important;
+  border:1px solid #111!important;
+  box-shadow:none!important;
+}
+#nHistBar #nUndo.btn,
+#nHistBar #nRedo.btn,
+#noteFull .nfhist .nfhistpill #nfUndo.btn,
+#noteFull .nfhist .nfhistpill #nfRedo.btn{
+  color:#111!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#nHistBar #nUndo.btn svg,
+#nHistBar #nRedo.btn svg,
+#noteFull .nfhist .nfhistpill #nfUndo.btn svg,
+#noteFull .nfhist .nfhistpill #nfRedo.btn svg{
+  stroke:#111!important;
+  opacity:1!important;
+}
+#nHistBar .btn.pill.hist:disabled,
+#noteFull .nfhist .nfhistpill #nfUndo:disabled,
+#noteFull .nfhist .nfhistpill #nfRedo:disabled{opacity:.4!important}
+:root[data-bglum=light] #nHistBar,:root[data-theme=light] #nHistBar{
+  background:transparent!important;
+  border:1px solid #111!important;
+  box-shadow:none!important;
+}
+</style>
 
 <script>
-window.NOTIS_SHELL=279;
+window.NOTIS_SHELL=280;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
