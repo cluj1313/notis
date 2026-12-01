@@ -108,15 +108,9 @@ function prepSeg(el,text){var seg={el:el,text:text,words:[],bar:null,cur:-1};
  if(el){el.innerHTML=html+esc(text.slice(last))+'<span class="kbar"></span>';el.classList.add('kw');
   var sp=el.querySelectorAll('.w');seg.words.forEach(function(w,i){w.span=sp[i]});seg.bar=el.querySelector('.kbar')}
  return seg}
-function moveBar(seg,span,instant){var b=seg&&seg.bar;if(!b)return;if(!span||!span.getBoundingClientRect){b.classList.remove('show');return}
- var host=b.parentElement;if(!host)return;var cs=getComputedStyle(host);if(cs.position==='static')host.style.position='relative';
- var hr=host.getBoundingClientRect(),r=span.getBoundingClientRect();if(!r.width||!r.height){b.classList.remove('show');return}
- var fs=parseFloat(cs.fontSize)||16,lh=parseFloat(cs.lineHeight);if(!(lh>0))lh=fs*1.55;
- var box=Math.min(r.height,lh),lead=Math.max(0,box-fs);
- var emBottom=r.top+(r.height-box)/2+lead/2+fs,yLine=emBottom+1;if(yLine+2>r.bottom)yLine=Math.max(r.top+fs*.82,r.bottom-2);
- var x=r.left-hr.left-host.clientLeft+host.scrollLeft,y=yLine-hr.top-host.clientTop+host.scrollTop;
+function moveBar(seg,span,instant){var b=seg&&seg.bar;if(!b)return;if(!span){b.classList.remove('show');return}
  if(instant)b.style.transition='none';
- b.style.height='2px';b.style.width=Math.max(6,r.width)+'px';b.style.transform='translate('+x+'px,'+y+'px)';b.classList.add('show');
+ b.style.width=span.offsetWidth+'px';b.style.transform='translate('+span.offsetLeft+'px,'+(span.offsetTop+span.offsetHeight)+'px)';b.classList.add('show');
  if(instant){void b.offsetWidth;b.style.transition=''}}
 var activeSeg=null;
 function hl(seg,i){if(!seg)return;
@@ -1851,8 +1845,8 @@ document.addEventListener('click',function(e){if(Date.now()-ndragT<400&&e.target
 })();
 /* read-aloud word bar over editor fields: mirror overlays, inputs untouched (read-only while reading) */
 var nrMir=[],nrBusy=false;window.__nr={read:function(){noteRead()},stop:function(){stopSpeaking()},seg:function(){return activeSeg}};
-function nrClear(){nrMir.forEach(function(m){if(m.d&&m.own&&m.d.parentNode)m.d.parentNode.removeChild(m.d);if(m.bar&&m.bar.parentNode)m.bar.parentNode.removeChild(m.bar);if(m.host)m.host.classList.remove('nrHost');m.ta.readOnly=m.ro});nrMir=[];
- if(window.nrViewOn){window.nrViewOn=false;try{window.nvSync&&nvSync()}catch(_){}}}
+function nrClear(){nrMir.forEach(function(m){if(m.d&&m.own&&m.d.parentNode)m.d.parentNode.removeChild(m.d);if(m.bar&&m.own&&m.bar.parentNode)m.bar.parentNode.removeChild(m.bar);if(m.host)m.host.classList.remove('nrHost');m.ta.readOnly=m.ro});nrMir=[];
+ window.nrPainted=false;if(window.nrViewOn)window.nrViewOn=false;try{window.nvInvalidate&&nvInvalidate();window.nvSync&&nvSync()}catch(_){}}
 /* v140: read-aloud highlight WITHOUT duplicated text: only an empty bar under the current word.
    Main note text: measured on the rendered view (#nfView) with Range rects. Other fields: measured once with a throw-away clone (removed synchronously). */
 function nrFake(host,bar,rectFn){var o={classList:{toggle:function(){},remove:function(){},add:function(){}},_r:null};
@@ -1864,17 +1858,12 @@ function nrFake(host,bar,rectFn){var o={classList:{toggle:function(){},remove:fu
 function nrMirror(ta){if(!ta||!ta.offsetParent&&ta.id!=='nfText')return null;for(var q=0;q<nrMir.length;q++)if(nrMir[q].ta===ta)return nrMir[q];
  var v=ta.value,re=/\S+/g,m,ws=[];while((m=re.exec(v)))ws.push({s:m.index,e:m.index+m[0].length});
  var bar=document.createElement('span');bar.className='kbar';bar.setAttribute('aria-hidden','true');var o;
- if(ta.id==='nfText'&&window.nvSync){window.nrViewOn=true;try{nvSync()}catch(_){}var vw=$('nfView'),tcs=getComputedStyle(ta);
-  ['fontFamily','fontSize','fontWeight','fontStyle','letterSpacing','lineHeight','paddingTop','paddingRight','paddingBottom','paddingLeft'].forEach(function(p){vw.style.setProperty(p,tcs[p],'important')});
-  vw.style.setProperty('white-space','pre-wrap','important');vw.style.setProperty('overflow-wrap','anywhere','important');
-  if(vw.textContent!==v)vw.textContent=v;$('noteFull').classList.add('nview');
-  if(vw.textContent===v){vw.classList.add('nrHost');vw.appendChild(bar);
-   function pos(off){var tw=document.createTreeWalker(vw,NodeFilter.SHOW_TEXT),n,a=0;while((n=tw.nextNode())){var L=n.nodeValue.length;if(off<=a+L)return [n,off-a];a+=L}return null}
-   ws.forEach(function(w){var cache=null,key='';w.span=nrFake(vw,bar,function(){var hr=vw.getBoundingClientRect(),cs=getComputedStyle(vw),k=hr.left+','+hr.top+','+vw.clientWidth+','+cs.fontSize+','+cs.lineHeight+','+cs.fontFamily;if(cache&&key===k)return cache;
-     var A=pos(w.s),B=pos(Math.max(w.s+1,w.e)),rg=document.createRange();try{rg.setStart(A[0],A[1]);rg.setEnd(B[0],B[1])}catch(_){return {l:0,t:0,w:0,h:0}}
-     var rs=[].filter.call(rg.getClientRects(),function(x){return x.width>0&&x.height>0}),r=rs[0]||rg.getBoundingClientRect();key=k;cache={l:r.left-hr.left,t:r.top-hr.top,w:r.width,h:r.height};return cache})});
-   o={ta:ta,d:vw,host:vw,ws:ws,bar:bar,ro:ta.readOnly,own:false};ta.readOnly=true;nrMir.push(o);return o}
-  window.nrViewOn=false;try{nvSync()}catch(_){}if(!ta.offsetParent)return null}
+ if(ta.id==='nfText'&&$('nfView')){var vw=$('nfView'),tcs=getComputedStyle(ta);
+  ['fontFamily','fontSize','fontWeight','fontStyle','letterSpacing','lineHeight','paddingTop','paddingRight','paddingBottom','paddingLeft','color'].forEach(function(p){vw.style.setProperty(p,tcs[p],'important')});
+  vw.style.setProperty('white-space','pre-wrap','important');vw.style.setProperty('overflow-wrap','anywhere','important');vw.style.position='relative';
+  window.nrViewOn=true;window.nrPainted=true;$('noteFull').classList.add('nview');
+  var painted=prepSeg(vw,v);vw.classList.add('nrHost','kw');
+  o={ta:ta,d:vw,host:vw,ws:painted.words,bar:painted.bar,ro:ta.readOnly,own:false};ta.readOnly=true;nrMir.push(o);return o}
  var cs=getComputedStyle(ta),d=document.createElement('div'),op=ta.offsetParent;d.className='nrMir';d.setAttribute('data-fz','1');d.setAttribute('aria-hidden','true');
  var r=ta.getBoundingClientRect(),pr=op.getBoundingClientRect();
  d.style.left=(r.left-pr.left-op.clientLeft+op.scrollLeft)+'px';d.style.top=(r.top-pr.top-op.clientTop+op.scrollTop)+'px';d.style.width=r.width+'px';d.style.height=r.height+'px';d.style.overflow='hidden';d.style.borderWidth='0';
@@ -3119,11 +3108,11 @@ function lnkAsk(k,v){var cf=$('cfModal').querySelector('.cftxt'),ok=$('cfOk'),no
   if(window.nrViewOn&&ta.value&&ta.value.length<=60000)return true;
   if(document.activeElement===ta)return false;try{if(speaking)return false}catch(_){}var n=fullId&&findN(fullId);if(n&&n.lock&&!ta.value)return false;
   var v=ta.value;if(!v||v.length>60000)return false;return lnkFind(v).length>0}
- function sync(){var w=want();if(!w){if(nf.classList.contains('nview')){nf.classList.remove('nview');last=null}return}
+ function sync(){if(window.nrPainted){$('noteFull').classList.add('nview');return}var w=want();if(!w){if(nf.classList.contains('nview')){nf.classList.remove('nview');last=null}return}
   if(last!==ta.value){var cs=getComputedStyle(ta);['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','paddingTop','paddingRight','paddingBottom','paddingLeft','color','textAlign','direction'].forEach(function(p){vw.style[p]=cs[p]});
    var c=cs.color.match(/[\d.]+/g)||[255,255,255];vw.classList.toggle('lt',!(c.length>3&&+c[3]<.5)&&(+c[0]*.3+ +c[1]*.59+ +c[2]*.11)<110);vw.innerHTML=lnkHtml(ta.value);last=ta.value}
   nf.classList.add('nview')}
- window.nvSync=sync;
+ window.nvSync=sync;window.nvInvalidate=function(){last=null};
  function offAt(x,y){var r=document.caretRangeFromPoint?document.caretRangeFromPoint(x,y):null;if(!r&&document.caretPositionFromPoint){var q=document.caretPositionFromPoint(x,y);if(q){r={startContainer:q.offsetNode,startOffset:q.offset}}}
   if(!r||!vw.contains(r.startContainer))return ta.value.length;var tw=document.createTreeWalker(vw,NodeFilter.SHOW_TEXT),o=0,n;while((n=tw.nextNode())){if(n===r.startContainer)return o+r.startOffset;o+=n.nodeValue.length}return ta.value.length}
  vw.addEventListener('click',function(e){var sel=window.getSelection&&getSelection();if(sel&&String(sel).length)return;
