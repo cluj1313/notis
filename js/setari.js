@@ -149,15 +149,22 @@
   uBox.innerHTML='<div class="field"><div class="ulkpick" id="ulkPick" role="radiogroup" aria-label="'+esc(TR('Deblocare'))+'"><button type="button" data-m="pin" role="radio"><span class="em">📌</span><span>'+esc(TR('PIN'))+'</span></button><button type="button" data-m="bio" role="radio"><span class="em">🫆</span><span>'+esc(TR('Amprentă'))+'</span></button><button type="button" data-m="pat" role="radio"><span class="em"><i class="p9" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></span><span>'+esc(TR('9 puncte'))+'</span></button></div><div class="hint" id="ulkHint"></div><div id="ulkPatSet" hidden></div></div>';
   var hint=uBox.querySelector('#ulkHint'),patSet=uBox.querySelector('#ulkPatSet'),pick=uBox.querySelector('#ulkPick');
   function bioOk(){try{return !!(window.NotisNative&&NotisNative.bioAvail&&NotisNative.bioAvail())}catch(_){return false}}
-  function drawNew(){patSet.hidden=false;patSet.innerHTML='';var msg=document.createElement('div');msg.className='hint';msg.textContent=TR('Desenează între 4 și 6 puncte.');var host=document.createElement('div');patSet.appendChild(msg);patSet.appendChild(host);var one='',board=patBoard(host,{onBad:function(m){msg.textContent=m},onDone:function(seq){if(!one){one=seq;msg.textContent=TR('Desenează din nou, la fel.');board.clear();return}if(seq!==one){one='';msg.textContent=TR('Nu se potrivește. Începe din nou.');board.clear();return}msg.textContent='…';patSave(seq).then(function(){ulkSet('pat');paintU()}).catch(function(){msg.textContent=TR('Nu s-a putut salva modelul')})}})}
-  function patStatus(){patSet.hidden=false;patSet.innerHTML='<div class="hint">'+esc(TR('Model salvat. La deschidere apar doar cele 9 puncte.'))+'</div><div class="prow"><button type="button" class="btn" id="patCh">'+esc(TR('Schimbă'))+'</button><button type="button" class="btn" id="patDl">'+esc(TR('Șterge'))+'</button></div>';
-   patSet.querySelector('#patCh').onclick=function(){drawNew()};patSet.querySelector('#patDl').onclick=function(){patClear();ulkSet('pin');paintU()}}
+  function drawNew(){patSet.hidden=false;patSet.innerHTML='';hint.textContent=TR('Desenează modelul, câte puncte vrei. Apoi încă o dată, la fel.');var host=document.createElement('div');patSet.appendChild(host);var one='',board=patBoard(host,{onBad:function(m){hint.textContent=m},onDone:function(seq){if(!one){one=seq;hint.textContent=TR('Desenează din nou, la fel.');board.clear();return}if(seq!==one){one='';hint.textContent=TR('Nu se potrivește. Începe din nou.');board.clear();return}hint.textContent='…';patSave(seq).then(function(){ulkSet('pat');paintU()}).catch(function(){hint.textContent=TR('Nu s-a putut salva modelul')})}})}
+  function pinNew(){patSet.hidden=false;patSet.innerHTML='<input id="ulkP1" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="'+esc(TR('PIN'))+'"><input id="ulkP2" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="'+esc(TR('Confirmă PIN-ul'))+'"><button type="button" class="btn" id="ulkPok">'+esc(TR('Salvează'))+'</button>';hint.textContent=TR('Alege PIN-ul. Se folosește la blocare și deblocare.');
+   patSet.querySelector('#ulkPok').onclick=function(){var a=patSet.querySelector('#ulkP1').value.replace(/\D/g,''),b=patSet.querySelector('#ulkP2').value.replace(/\D/g,'');if(a.length<4){hint.textContent=TR('Minim 4 cifre');return}if(a!==b){hint.textContent=TR('PIN-urile nu se potrivesc');return}var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));lkDerive(a,salt).then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode('notis-app'))}).then(function(ct){LS.set('ns_apppin',{n:a.length,salt:b64e(salt),iv:b64e(iv),ct:b64e(ct)});ulkSet('pin');paintU()}).catch(function(){hint.textContent=TR('Nu s-a putut salva PIN-ul')})}}
+  function appPinHas(){var p=LS.get('ns_apppin',null);return !!(p&&p.ct)}
+  function verifyPat(then){patSet.hidden=false;patSet.innerHTML='';hint.textContent=TR('O singură dată: desenează modelul actual.');var host=document.createElement('div');patSet.appendChild(host);patBoard(host,{onDone:function(seq){patCheck(seq).then(function(ok){if(!ok){hint.textContent=TR('Model greșit');return}then()})}})}
+  function verifyPin(then){patSet.hidden=false;patSet.innerHTML='<input id="ulkPv" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="'+esc(TR('PIN-ul actual'))+'"><button type="button" class="btn" id="ulkPvOk">'+esc(TR('Confirmă'))+'</button>';hint.textContent=TR('O singură dată: introdu PIN-ul actual.');
+   patSet.querySelector('#ulkPvOk').onclick=function(){var v=patSet.querySelector('#ulkPv').value.replace(/\D/g,''),L=LS.get('ns_apppin',null);if(!L){then();return}lkDerive(v,b64d(L.salt)).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(L.iv)},k,b64d(L.ct))}).then(function(buf){if(new TextDecoder().decode(buf)!=='notis-app'){hint.textContent=TR('PIN greșit');return}then()}).catch(function(){hint.textContent=TR('PIN greșit')})}}
+  function patStatus(){patSet.hidden=false;patSet.innerHTML='<div class="hint">'+esc(TR('Model salvat. Se folosește peste tot.'))+'</div>'}
   function paintU(){var m=ulkMode();[].forEach.call(pick.querySelectorAll('button'),function(b){var on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')});
-   if(m==='pin'){hint.textContent=TR('La deschidere apare doar PIN-ul.');patSet.hidden=true;patSet.innerHTML=''}
+   if(m==='pin'){hint.textContent=appPinHas()?TR('PIN salvat. Se folosește la blocare și deblocare.'):TR('Alege PIN-ul. Se folosește la blocare și deblocare.');if(!appPinHas())pinNew();else{patSet.hidden=false;patSet.innerHTML='<div class="hint">'+esc(TR('PIN salvat.'))+'</div>'}}
    else if(m==='bio'){hint.textContent=TR('La deschidere apare doar semnul de amprentă.');patSet.hidden=true;patSet.innerHTML=''}
-   else if(patHas()){hint.textContent=TR('La deschidere apar doar cele 9 puncte. Traseul are între 4 și 6 puncte.');patStatus()}
-   else{hint.textContent=TR('Desenează un model din 4, 5 sau 6 puncte. Îl confirmi desenându-l încă o dată.');drawNew()}}
-  pick.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var m=b.dataset.m;if(m==='bio'&&!bioOk()){hint.textContent=TR('Amprenta merge în aplicația Notis pentru Android.');return}if(m==='pat'&&!patHas()){[].forEach.call(pick.querySelectorAll('button'),function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false')});hint.textContent=TR('Desenează un model din 4, 5 sau 6 puncte. Îl confirmi desenându-l încă o dată.');drawNew();return}ulkSet(m);paintU()});
+   else if(patHas()){hint.textContent=TR('Model salvat. Se folosește peste tot.');patStatus()}
+   else{drawNew()}}
+  pick.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var m=b.dataset.m;if(m==='bio'&&!bioOk()){hint.textContent=TR('Amprenta merge în aplicația Notis pentru Android.');return}
+   function go(){[].forEach.call(pick.querySelectorAll('button'),function(x){var on=x.dataset.m===m;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false')});if(m==='pat'){drawNew();return}if(m==='pin'){pinNew();return}ulkSet('bio');paintU()}
+   var cur=ulkMode();if(cur==='pat'&&patHas()&&m!=='pat'){verifyPat(go);return}if(cur==='pin'&&appPinHas()&&m!=='pin'){verifyPin(go);return}if(m==='pat'&&patHas()){verifyPat(function(){go()});return}if(m==='pin'&&appPinHas()){verifyPin(function(){pinNew()});return}go()});
   function secBefore(el){var n=el;while(n&&n!==card){var p=n.previousElementSibling;while(p){if(p.classList&&p.classList.contains('sec')&&!p.classList.contains('secact'))return p;p=p.previousElementSibling}n=n.parentNode}return null}
   function take(sec){if(!sec)return[];var nodes=[sec],n=sec.nextSibling;while(n){if(n.nodeType===1&&(n.classList.contains('sec')||n.classList.contains('mrow')||(n.querySelector&&n.querySelector('.sec'))))break;nodes.push(n);n=n.nextSibling}return nodes}
   function put(nodes){nodes.forEach(function(n){anchor.parentNode.insertBefore(n,anchor)})}
@@ -171,12 +178,13 @@
   var ab=document.createElement('div');ab.className='sec';ab.id='secAbout';ab.textContent=TR('Despre');var abB=document.createElement('div');abB.id='aboutBox';
   function into(nodes){nodes.forEach(function(n){abB.appendChild(n)})}
   if(cum){cum.classList.remove('sec');cum.classList.add('abh');into(bCum)}
-  ['shRowN','shBoxN','shRowJ','shBoxJ'].forEach(function(id){var n=$(id);if(n){n.classList.remove('sec');abB.appendChild(n)}});
+  var sh=document.createElement('div');sh.className='sec';sh.id='secShare';sh.textContent=TR('Share');var shB=document.createElement('div');shB.id='shareBox';
+  ['shRowN','shBoxN','shRowJ','shBoxJ'].forEach(function(id){var n=$(id);if(n){n.classList.remove('sec');shB.appendChild(n)}});
   if($('fInstall'))abB.appendChild($('fInstall'));if($('secMsg'))abB.appendChild($('secMsg'));if($('ccBox'))abB.appendChild($('ccBox'));
   if(priv){priv.classList.remove('sec');priv.classList.add('abh');into(bPriv)}
   if($('sVer'))abB.appendChild($('sVer'));if($('sVerUp'))abB.appendChild($('sVerUp'));
   [].forEach.call(abB.querySelectorAll('.sec'),function(s){s.classList.remove('sec')});
-  put([app,appB]);put(bAspect);put(bTabs);put(bLimba);put(bVoce);put(bAlarm);put([uSec,uBox]);put(bBackup);put(bWidget);put([sc,scB]);put([ab,abB]);
+  put([app,appB]);put(bAspect);put(bTabs);put(bLimba);put(bVoce);put(bAlarm);put([uSec,uBox]);put(bBackup);put(bWidget);put([sc,scB]);put([sh,shB]);put([ab,abB]);
   var ns=card.querySelector('.nsx');if(ns)anchor.parentNode.insertBefore(ns,anchor);
   try{localStorage.removeItem('nt_secopen')}catch(_){}
   paintU();
@@ -185,24 +193,25 @@
   bak();if(!window.spCollect||!window.spCollect._v275)window.addEventListener('load',bak)}
  nsRegroup();
  (function(){
-  var css=document.createElement('style');css.id='v290set';css.textContent=
-   '#modal .card>.lbl{font-size:22px!important;font-weight:700!important;letter-spacing:.04em!important}'+
-   '#modal .card>.lbl #sX{font-size:32px!important;font-weight:700!important;line-height:1!important;width:44px;height:44px}'+
+  var css=document.createElement('style');css.id='v291set';css.textContent=
+   '#modal .card>.lbl,#modal .card>.lbl *{font-size:32px!important;font-weight:700!important;letter-spacing:.02em!important}'+
+   '#modal .card>.lbl #sX{font-size:36px!important;font-weight:700!important;line-height:1!important;width:48px;height:48px}'+
    '#fFont>label:first-child{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}'+
-   '#fTxc,#fSmg,#fNorg,#fIco,#fFico,#fCdo,#fTst,#tbLock,#tbPinPick,#vipRow,'+
-   '#dsgn .dsub[data-k="ts"],#dsgn .dsub[data-k="bg"],#dsgn .dsub[data-k="ico"],'+
+   '#fTxc,#fSmg,#fNorg,#fIco,#fFico,#fCdo,#fCbd,#fTst,#tbLock,#tbPinPick,#vipRow,'+
+   '#dsgn .dsub[data-k="ts"],#dsgn .dsub[data-k="bg"],#dsgn .dsub[data-k="ico"],#dsgn .dsub[data-k="fine"],'+
    '#thRow .thc[data-th="vip"],#thRow .thc[data-th="jad"],#thRow .thc[data-th="navy"],#thRow .thc[data-th="pap"],#thRow .thc[data-th="cleo"],#thRow .thc[data-th="neon"]{display:none!important}'+
-   '#modal .sect.open+.secb:has(#fVoices){display:flex!important;align-items:center;gap:6px;flex-wrap:nowrap}'+
+   '#ulkPatSet{display:flex;flex-direction:column;gap:8px;margin-top:8px}#ulkPatSet input{width:100%;box-sizing:border-box;min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(var(--s1R),.35);color:inherit;font:inherit;font-size:18px;padding:8px 12px}'+
+   '#modal .sect.open+.secb:has(#fVoices){display:flex!important;flex-wrap:wrap;align-items:center;gap:8px}'+
    '#modal .secb:has(#fVoices) .field{margin:0;min-width:0;padding-top:0;padding-bottom:0}'+
-   '#modal .secb:has(#fVoices) #fVoices{flex:1 1 auto;display:flex;align-items:center;min-width:0}'+
+   '#modal .secb:has(#fVoices) #fVoices{flex:1 1 100%;display:flex;align-items:center;width:100%}'+
    '#modal .secb:has(#fVoices) #fVoices>*:not(#sMainV){display:none!important}'+
-   '#modal .secb:has(#fVoices) #sMainV{display:block!important;width:100%;min-width:0;height:36px}'+
+   '#modal .secb:has(#fVoices) #sMainV{display:block!important;width:100%;min-width:0;height:42px;font-size:16px}'+
    '#modal .secb:has(#fVoices) #fPiper,#modal .secb:has(#fVoices) #fTone,#modal .secb:has(#fVoices) #fVoice,#modal .secb:has(#fVoices) #fPitch,#modal .secb:has(#fVoices) .field:has(#sEngine){display:none!important}'+
-   '#modal .secb:has(#fVoices) .field:has(#sRate){display:flex;align-items:center;gap:4px;flex:0 0 auto}'+
-   '#modal .secb:has(#fVoices) .field:has(#sRate) label{font-size:12px;white-space:nowrap}'+
+   '#modal .secb:has(#fVoices) .field:has(#sRate){display:flex;align-items:center;gap:6px;flex:1 1 auto}'+
+   '#modal .secb:has(#fVoices) .field:has(#sRate) label{font-size:14px;white-space:nowrap}'+
    '#modal .secb:has(#fVoices) .field:has(#sRate) .hint{display:none!important}'+
-   '#modal .secb:has(#fVoices) #sRate{width:70px}'+
-   '#modal .secb:has(#fVoices) .field:has(#sTest) .btn{padding:4px 8px;min-height:36px;font-size:13px}';
+   '#modal .secb:has(#fVoices) #sRate{flex:1;width:auto;min-width:90px}'+
+   '#modal .secb:has(#fVoices) .field:has(#sTest) .btn{padding:6px 10px;min-height:40px;font-size:14px}';
   document.head.appendChild(css);
   var fl=$('fFont')&&$('fFont').querySelector('label');if(fl)fl.textContent=TR('Font meniuri');
   var hint=$('tbHint');if(hint)hint.textContent=TR('Trage de ≡ ca să schimbi ordinea.');
@@ -215,7 +224,7 @@
   try{LS.set('ns_bg','none');if(typeof bgApply==='function')bgApply('none')}catch(_){}
   var drop={vip:1,jad:1,navy:1,pap:1,cleo:1,neon:1,lac:1},th=LS.get('ns_theme','color');
   if(drop[th]){try{LS.set('ns_theme','color');if(typeof thApply==='function')thApply('color')}catch(_){}}
-  try{if(window.NotisNative&&NotisNative.iconSet)NotisNative.iconSet('new')}catch(_){}
+  var lb=$('modal').querySelector('.card>.lbl');if(lb){var sp=lb.querySelector('span'),x=lb.querySelector('#sX');[sp,x].forEach(function(el){if(!el)return;el.style.setProperty('font-weight','700','important');el.style.setProperty('font-size',el===x?'36px':'32px','important')})}
  })();
  paint();if(LS.get('ns_autoupd',0))setTimeout(check,1200);else showIdle();
  function showIdle(){vv.textContent=curLabel();abPut()}
@@ -225,7 +234,7 @@
   document.body.appendChild(d);
   function bioOk(){try{return !!(window.NotisNative&&NotisNative.bioAvail&&NotisNative.bioAvail())}catch(_){return false}}
   function done(){var n=$('ulkAsk');if(n)n.remove()}
-  function draw(){var host=$('ulkAskP');host.hidden=false;host.innerHTML='';var msg=$('ulkAskH');msg.textContent=TR('Desenează între 4 și 6 puncte, apoi încă o dată la fel.');var box=document.createElement('div');host.appendChild(box);var one='',board=patBoard(box,{onBad:function(m){msg.textContent=m},onDone:function(seq){if(!one){one=seq;msg.textContent=TR('Desenează din nou, la fel.');board.clear();return}if(seq!==one){one='';msg.textContent=TR('Nu se potrivește. Începe din nou.');board.clear();return}msg.textContent='…';patSave(seq).then(function(){ulkSet('pat');done()}).catch(function(){msg.textContent=TR('Nu s-a putut salva modelul')})}})}
+  function draw(){var host=$('ulkAskP');host.hidden=false;host.innerHTML='';var msg=$('ulkAskH');msg.textContent=TR('Desenează modelul, câte puncte vrei. Apoi încă o dată, la fel.');var box=document.createElement('div');host.appendChild(box);var one='',board=patBoard(box,{onBad:function(m){msg.textContent=m},onDone:function(seq){if(!one){one=seq;msg.textContent=TR('Desenează din nou, la fel.');board.clear();return}if(seq!==one){one='';msg.textContent=TR('Nu se potrivește. Începe din nou.');board.clear();return}msg.textContent='…';patSave(seq).then(function(){ulkSet('pat');done()}).catch(function(){msg.textContent=TR('Nu s-a putut salva modelul')})}})}
   $('ulkAskB').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var m=b.dataset.m;if(m==='bio'&&!bioOk()){$('ulkAskH').textContent=TR('Amprenta merge în aplicația Notis pentru Android.');return}if(m==='pat'){draw();return}ulkSet(m);done()})}
  setTimeout(ulkAsk,700);
 })();

@@ -1579,7 +1579,7 @@ function patSave(seq){var salt=crypto.getRandomValues(new Uint8Array(16));return
 function patCheck(seq){var p=LS.get('ns_pat',null);if(!p)return Promise.resolve(false);return lkDerive(seq,b64d(p.salt)).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(p.iv)},k,b64d(p.ct)).then(function(buf){if(new TextDecoder().decode(buf)!=='notis-pat')return false;window._patKey=k;return true}).catch(function(){return false})})}
 function patWrap(id,pin){if(!id||!window._patKey||ulkMode()!=='pat')return;var iv=crypto.getRandomValues(new Uint8Array(12));crypto.subtle.encrypt({name:'AES-GCM',iv:iv},window._patKey,new TextEncoder().encode(pin)).then(function(ct){var m=LS.get('ns_patw',{})||{};m[id]={iv:b64e(iv),ct:b64e(ct)};LS.set('ns_patw',m)}).catch(function(){})}
 window.patHas=patHas;window.patClear=patClear;window.patSave=patSave;window.patCheck=patCheck;window.patWrap=patWrap;window.patBoard=patBoard;
-function patBoard(host,opt){opt=opt||{};host.innerHTML='';host.classList.add('patb');
+function patBoard(host,opt){opt=opt||{};try{ulkCss()}catch(_){}host.innerHTML='';host.classList.add('patb');
  var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 100 100');
  var ln=document.createElementNS('http://www.w3.org/2000/svg','path');ln.setAttribute('fill','none');ln.setAttribute('stroke','currentColor');ln.setAttribute('stroke-width','1.7');ln.setAttribute('stroke-linecap','round');ln.setAttribute('stroke-linejoin','round');svg.appendChild(ln);host.appendChild(svg);
  var dots=[],i;for(i=0;i<9;i++){var d=document.createElement('i'),x=i%3,y=(i/3)|0,px=x?x===1?50:84:16,py=y?y===1?50:84:16;d.style.left=px+'%';d.style.top=py+'%';host.appendChild(d);dots.push({i:i,x:px,y:py,el:d})}
@@ -1587,11 +1587,11 @@ function patBoard(host,opt){opt=opt||{};host.innerHTML='';host.classList.add('pa
  function xy(e){var r=host.getBoundingClientRect();return[(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100]}
  function draw(extra){var p='',k;for(k=0;k<seq.length;k++){var d=dots[seq[k]];p+=(k?'L':'M')+d.x+' '+d.y}if(extra)p+=(seq.length?'L':'M')+extra[0].toFixed(1)+' '+extra[1].toFixed(1);ln.setAttribute('d',p);dots.forEach(function(d){d.el.classList.toggle('on',seq.indexOf(d.i)>=0)})}
  function near(p){var b=-1,bd=16,k;for(k=0;k<9;k++){var dx=dots[k].x-p[0],dy=dots[k].y-p[1],q=Math.sqrt(dx*dx+dy*dy);if(q<bd){bd=q;b=k}}return b}
- function add(i){if(i<0||seq.indexOf(i)>=0)return;var extra=[];if(seq.length){var a=seq[seq.length-1],ax=a%3,ay=(a/3)|0,bx=i%3,by=(i/3)|0;if(((ax+bx)%2)===0&&((ay+by)%2)===0){var m=((ay+by)/2)*3+(ax+bx)/2;if(m!==a&&m!==i&&seq.indexOf(m)<0)extra.push(m)}}if(seq.length+extra.length+1>6){over=1;return}extra.forEach(function(m){seq.push(m)});seq.push(i);draw()}
+ function add(i){if(i<0||seq.indexOf(i)>=0)return;var extra=[];if(seq.length){var a=seq[seq.length-1],ax=a%3,ay=(a/3)|0,bx=i%3,by=(i/3)|0;if(((ax+bx)%2)===0&&((ay+by)%2)===0){var m=((ay+by)/2)*3+(ax+bx)/2;if(m!==a&&m!==i&&seq.indexOf(m)<0)extra.push(m)}}extra.forEach(function(m){seq.push(m)});seq.push(i);draw()}
  function clear(){seq=[];over=0;down=0;draw()}
  host.addEventListener('pointerdown',function(e){if(e.button)return;e.preventDefault();try{host.setPointerCapture(e.pointerId)}catch(_){}down=1;seq=[];over=0;add(near(xy(e)))});
  host.addEventListener('pointermove',function(e){if(!down)return;e.preventDefault();var p=xy(e);add(near(p));draw(p)});
- function up(){if(!down)return;down=0;draw();if(!seq.length)return;if(over||seq.length>6){if(opt.onBad)opt.onBad(TR('Maxim 6 puncte'));clear();return}if(seq.length<4){if(opt.onBad)opt.onBad(TR('Minim 4 puncte'));clear();return}if(opt.onDone)opt.onDone(seq.join('-'))}
+ function up(){if(!down)return;down=0;draw();if(!seq.length)return;if(opt.onDone)opt.onDone(seq.join('-'))}
  host.addEventListener('pointerup',up);host.addEventListener('pointercancel',function(){if(down){down=0;clear()}});host.addEventListener('contextmenu',function(e){e.preventDefault()});
  return{clear:clear}}
 function ulkCss(){if(document.getElementById('v275ulk'))return;var s=document.createElement('style');s.id='v275ulk';s.textContent='#pinModal{z-index:90}#ulkBio{font-size:78px;line-height:1;background:none;border:0;display:block;margin:18px auto 6px;padding:8px;cursor:pointer}#pinBox:not(.ulk-bio) #ulkBio{display:none}#pinBox:not(.ulk-pat) #ulkPat{display:none}#pinBox.ulk-bio .pindots,#pinBox.ulk-pat .pindots{display:none}.patb{position:relative;width:min(268px,74vw);aspect-ratio:1;margin:10px auto 4px;touch-action:none;color:var(--cyan);-webkit-user-select:none;user-select:none}.patb svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.patb i{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid var(--cyan);box-sizing:border-box;background:transparent}.patb i.on{background:var(--cyan);box-shadow:0 0 10px rgba(var(--acR),.7)}';document.head.appendChild(s)}
@@ -2806,7 +2806,7 @@ bgkApply(LS.get('ns_bgk',0));$('sBgk').addEventListener('input',function(){bgkAp
  window.spApply=function(d){var r=a&&a.apply(this,arguments);try{if(d&&d.ns_tabst){LS.set('ns_tabst',d.ns_tabst);ap(d.ns_tabst)}}catch(_){}return r}}
  wrap();if(!window.spCollect||!window.spCollect._v90)window.addEventListener('load',wrap)})();
 /* v100: Setări → Design → Font (bundled OFL woff2 in fonts/, offline; scripts a font lacks fall back to the phone font). Key ns_font: mirrored to native prefs, included in backups. */
-(function(){var R=document.documentElement,FN=[['sys','Fontul telefonului',''],['oswald','Oswald','"Oswald"'],['barlow','Barlow Condensed','"Barlow Condensed"']];
+(function(){var R=document.documentElement,FN=[['oswald','Oswald','"Oswald"'],['oslight','Oswald Light','"Oswald"'],['barlow','Barlow Condensed','"Barlow Condensed"']];
  var PV='Notis — Aa Bb 123 · ăâîșț ĂÂÎȘȚ · Жж Щщ · Ωω';
  function f(v){for(var i=0;i<FN.length;i++)if(FN[i][0]===v)return FN[i];return FN[0]}
  function ap(v){var x=f(v);if(x[0]==='sys'){R.removeAttribute('data-font');R.style.removeProperty('--uifont')}else{R.setAttribute('data-font',x[0]);R.style.setProperty('--uifont',x[2])}
@@ -2814,7 +2814,7 @@ bgkApply(LS.get('ns_bgk',0));$('sBgk').addEventListener('input',function(){bgkAp
  var row=document.getElementById('fontRow');if(row){row.innerHTML=FN.map(function(x){var st=' style="font-family:'+(x[2]?x[2].replace(/"/g,"'")+',':'')+'Roboto,system-ui,sans-serif'+(x[0]==='oslight'?';font-weight:300':'')+'"';return '<button type="button" class="fnc" data-f="'+x[0]+'"'+st+'><span class="ux">'+(x[0]==='sys'?TR(x[1]):x[1])+'</span><small class="ux">Aa ăâîșț Жж</small></button>'}).join('');
   document.getElementById('fontPv').textContent=PV;
   row.addEventListener('click',function(e){var b=e.target.closest('.fnc');if(!b)return;LS.set('ns_font',b.dataset.f);ap(b.dataset.f)})}
- window.fontApply=ap;var fv=LS.get('ns_font',null);if(fv==='inter'||fv==='nunito'||fv==='lora'||fv==='oslight'||fv==null||fv==='')fv='oswald';try{LS.set('ns_font',fv)}catch(_){}ap(fv);
+ window.fontApply=ap;var fv=LS.get('ns_font',null);if(fv==='inter'||fv==='nunito'||fv==='lora'||fv==='sys'||fv==null||fv==='')fv='oslight';try{LS.set('ns_font',fv)}catch(_){}ap(fv);
  function wrap(){var c=window.spCollect,a=window.spApply;if(!c||c._v100)return;window.spCollect=function(){var o=c.apply(this,arguments)||{};o.ns_font=LS.get('ns_font','sys');return o};window.spCollect._v100=1;
   window.spApply=function(d){var r=a&&a.apply(this,arguments);try{if(d&&d.ns_font){LS.set('ns_font',d.ns_font);ap(d.ns_font)}}catch(_){}return r}}
  wrap();if(!window.spCollect||!window.spCollect._v100)window.addEventListener('load',wrap)})();
