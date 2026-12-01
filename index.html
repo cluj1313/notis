@@ -2713,10 +2713,10 @@ html.jv-notes #nHistBar{
 </style>
 <style id="v281late">
 /* Icons follow the theme or the page colour: dark ink on a light ground, light ink on a dark ground. */
-:root{--ico:#f4f7fb}
-:root[data-theme=light],:root[data-theme=tus],:root[data-theme=pap],:root[data-theme=cleo],:root[data-theme=salon]{--ico:#14181c}
-:root[data-bglum=dark]{--ico:#f4f7fb}
-:root[data-bglum=light]{--ico:#14181c}
+:root{--ico:#f4f7fb;--icoFill:#2a3544}
+:root[data-theme=light],:root[data-theme=tus],:root[data-theme=pap],:root[data-theme=cleo],:root[data-theme=salon]{--ico:#14181c;--icoFill:#e4ebf3}
+:root[data-bglum=dark]{--ico:#f4f7fb;--icoFill:#2a3544}
+:root[data-bglum=light]{--ico:#14181c;--icoFill:#e4ebf3}
 #noteFab,:root #noteFab,:root[data-theme] #noteFab,:root:not([data-theme]) #noteFab,html.norg #noteFab,
 :root[data-theme=light] #noteFab,:root[data-bglum=light] #noteFab,:root[data-bglum=dark] #noteFab{
   background:transparent!important;background-image:none!important;
@@ -2875,9 +2875,21 @@ html.jv-notes #nHistBar{
   filter:saturate(2.6) contrast(1.2) hue-rotate(-14deg)!important;
 }
 </style>
+<style id="v349ico">
+/* Icon centres are a different colour from the page, so a line icon still reads as its own button. */
+#noteFull .nfhist > .btn.pill.hist,
+#noteFull .nfhist .nfhistpill,
+#nHistBar,
+#notesPg .ntop .hb,
+#noteFull .ntop .hb,
+#noteFab{
+  background:var(--icoFill)!important;
+  background-image:none!important;
+}
+</style>
 
 <script>
-window.NOTIS_SHELL=348;
+window.NOTIS_SHELL=349;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
