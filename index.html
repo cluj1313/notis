@@ -2726,9 +2726,35 @@ html.jv-notes #nHistBar{
 #notesPg .ntools .hb{width:42px!important;height:42px!important}
 #noteFull .nfhist #nfMic{font-size:34px!important}
 </style>
+<style id="v283late">
+/* Bottom icons a step larger. The 1px line stays. Header icons keep that same thin line. */
+#noteFull .nfhist .btn.pill.hist svg,
+#noteFull .nfhist .nfhistpill svg,
+#nHistBar .btn.pill.hist svg{
+  width:36px!important;
+  height:36px!important;
+}
+#noteFull .nfhist .btn.pill.hist{
+  width:48px!important;height:50px!important;
+  min-width:44px!important;max-width:none!important;
+  min-height:50px!important;max-height:none!important;
+  flex:0 0 48px!important;
+}
+#noteFull .nfhist .nfhistpill{height:52px!important}
+#noteFull .nfhist .nfhistpill #nfUndo.btn,
+#noteFull .nfhist .nfhistpill #nfRedo.btn,
+#nHistBar #nUndo.btn,#nHistBar #nRedo.btn,#nHistBar .btn.pill.hist{
+  width:44px!important;height:44px!important;
+  min-width:44px!important;max-width:44px!important;
+  min-height:44px!important;max-height:44px!important;
+  flex:0 0 44px!important;
+}
+#nHistBar{height:50px!important;min-height:50px!important;max-height:50px!important}
+#noteFull .nfhist #nfMic{font-size:40px!important}
+</style>
 
 <script>
-window.NOTIS_SHELL=282;
+window.NOTIS_SHELL=283;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
