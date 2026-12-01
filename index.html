@@ -2752,9 +2752,43 @@ html.jv-notes #nHistBar{
 #nHistBar{height:50px!important;min-height:50px!important;max-height:50px!important}
 #noteFull .nfhist #nfMic{font-size:40px!important}
 </style>
+<style id="v284late">
+/* Bottom row was wider than the screen. Icons stay thin and the mic stays inside. */
+#noteFull .nfhist{
+  left:calc(6px + env(safe-area-inset-left))!important;
+  right:calc(6px + env(safe-area-inset-right))!important;
+  gap:1px!important;
+}
+#noteFull .nfhist .btn.pill.hist svg,
+#noteFull .nfhist .nfhistpill svg,
+#nHistBar .btn.pill.hist svg{
+  width:22px!important;height:22px!important;
+}
+#noteFull .nfhist .btn.pill.hist{
+  width:34px!important;height:40px!important;
+  min-width:28px!important;max-width:36px!important;
+  min-height:40px!important;max-height:40px!important;
+  flex:1 1 30px!important;
+}
+#noteFull .nfhist .nfhistpill{height:40px!important;flex:0 0 auto!important}
+#noteFull .nfhist .nfhistpill #nfUndo.btn,
+#noteFull .nfhist .nfhistpill #nfRedo.btn,
+#nHistBar #nUndo.btn,#nHistBar #nRedo.btn,#nHistBar .btn.pill.hist{
+  width:32px!important;height:34px!important;
+  min-width:32px!important;max-width:32px!important;
+  min-height:34px!important;max-height:34px!important;
+  flex:0 0 32px!important;
+}
+#nHistBar{height:40px!important;min-height:40px!important;max-height:40px!important}
+#noteFull .nfhist #nfMic{font-size:26px!important;flex:none!important}
+/* Date, folder count and pin sit on the right edge. The ⋮ no longer pushes them in. */
+#notesList .note,#notesList .nfo{padding-right:2px!important}
+#notesList .note .fdots,#notesList .nfo .fdots{order:5;margin:0 0 0 auto!important;width:22px!important}
+#notesList .note .nts,#notesList .nfo .nts{order:6;margin:0!important;text-align:right}
+</style>
 
 <script>
-window.NOTIS_SHELL=283;
+window.NOTIS_SHELL=284;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
