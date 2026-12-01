@@ -2622,9 +2622,23 @@ html.jv-notes #nHistBar{
 #modal .shBox,#modal .shTx,#modal .fCode,#modal .fCode .btn,#modal .fCode input,#modal .shGo{color:var(--txt)!important}
 #spModal.show{z-index:80!important}
 </style>
+<style id="v279late">
+/* Light page: the black Undo/Redo pill and + stay, but the marks are white and fully opaque. */
+#nHistBar .btn.pill.hist{color:#fff!important}
+#nHistBar .btn.pill.hist svg{stroke:#fff!important;opacity:1!important}
+#nHistBar .btn.pill.hist:disabled{opacity:.88!important}
+#noteFab{color:#fff!important}
+#noteFab::before,#noteFab::after{background:#fff!important;opacity:1!important}
+#noteFab::before{width:18px!important;height:2.6px!important}
+#noteFab::after{width:2.6px!important;height:18px!important}
+:root[data-bglum=light] #nHistBar,:root[data-theme=light] #nHistBar,
+:root[data-bglum=light] #noteFab,:root[data-theme=light] #noteFab{
+  box-shadow:0 6px 16px rgba(16,24,36,.28)!important;
+}
+</style>
 
 <script>
-window.NOTIS_SHELL=278;
+window.NOTIS_SHELL=279;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
