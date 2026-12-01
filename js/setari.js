@@ -34,7 +34,7 @@
  var EX=[['util','ut','Plăți','#5fd38d'],['med','med','Medicamente','#ff8a65'],['crm','crm','CRM','#f5d76e'],['task','tk','Sarcini','#8fd3ff']];
  var lib=$('tbLib'),uU=$('tbUser'),uE=$('tbEx'),unl=false;
  function pinGet(){var p=LS.get('ns_libpin',null);return p&&p.ct?p:null}
- function locked(){return !!pinGet()&&!unl}
+ function locked(){return false}
  function row(t,ex){var on=t?!t.off:false,id=t?t.id:'x:'+ex[0];return '<li class="tbr'+(on?'':' off')+'" data-id="'+esc(id)+'"'+((t&&t.color)||ex?' style="--tc:'+esc((t&&t.color)||ex[3])+'"':'')+'><span class="tbh" aria-label="'+esc(TR('Mută'))+'">≡</span><span class="tbd"></span><span class="tbn ux">'+esc(t?t.name:TR(ex[2]))+'</span>'+((t&&t.kind)||ex?'<button type="button" class="lk tbpc">('+esc(TR('precreate'))+'*)</button>':'')+(t&&isUrgTab(t)?'<button type="button" class="tbui" data-ui="1" aria-label="'+esc(TR('Iconiță urgență'))+'">'+esc(LS.get('ns_urgico','🚨'))+'</button>':'')+'<input type="checkbox"'+(on?' checked':'')+' aria-label="'+esc(TR('Arată pe pagina principală'))+'"></li>'}
  function render(){lib.classList.toggle('lkd',locked());var p=pinGet();$('tbLockS').textContent=p?(unl?TR('deblocată'):TR('protejată cu PIN')):TR('fără PIN');
   if(locked()){uU.innerHTML='';uE.innerHTML='';return}
@@ -142,7 +142,7 @@
   var frag=document.createDocumentFragment();[font,ssv,nrp,smg].forEach(function(el){if(el)frag.appendChild(el)});['font','ssv'].forEach(function(k){var s=dsub(k);if(s)s.remove()});
   var bio=$('bioOn'),hold=document.createElement('div');hold.id='bioHold';hold.hidden=true;if(bio)hold.appendChild(bio);card.appendChild(hold);var fb=$('fBio');if(fb)fb.remove();
   var app=document.createElement('div');app.className='sec';app.id='secApp';app.textContent=TR('Aplicație');
-  var appB=document.createElement('div');appB.id='appBox';[font,fTx,nrp,smg,$('fAddPos'),$('fNorg'),$('fIco'),$('fFico')].forEach(function(el){if(el)appB.appendChild(el)});
+  var appB=document.createElement('div');appB.id='appBox';[font,$('fAddPos'),nrp].forEach(function(el){if(el)appB.appendChild(el)});
   var aspect=$('dsgn')&&$('dsgn').previousElementSibling;if(aspect&&aspect.classList.contains('sec')){aspect.id='secAspect';aspect.textContent=TR('Aspect')}
   var uSec=document.createElement('div');uSec.className='sec';uSec.id='secUnlock';uSec.textContent=TR('Deblocare');
   var uBox=document.createElement('div');uBox.id='unlockBox';
@@ -184,6 +184,39 @@
    window.spApply=function(d){var r=a&&a.apply(this,arguments);try{if(d){if(d.ns_unlock)ulkSet(d.ns_unlock);if(d.ns_pat)LS.set('ns_pat',d.ns_pat);if(d.ns_patw)LS.set('ns_patw',d.ns_patw);if('ns_txc' in d){LS.set('ns_txc',d.ns_txc||'');txcApply(d.ns_txc||'')}}}catch(_){}return r}}
   bak();if(!window.spCollect||!window.spCollect._v275)window.addEventListener('load',bak)}
  nsRegroup();
+ (function(){
+  var css=document.createElement('style');css.id='v290set';css.textContent=
+   '#modal .card>.lbl{font-size:22px!important;font-weight:700!important;letter-spacing:.04em!important}'+
+   '#modal .card>.lbl #sX{font-size:32px!important;font-weight:700!important;line-height:1!important;width:44px;height:44px}'+
+   '#fFont>label:first-child{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}'+
+   '#fTxc,#fSmg,#fNorg,#fIco,#fFico,#fCdo,#fTst,#tbLock,#tbPinPick,#vipRow,'+
+   '#dsgn .dsub[data-k="ts"],#dsgn .dsub[data-k="bg"],#dsgn .dsub[data-k="ico"],'+
+   '#thRow .thc[data-th="vip"],#thRow .thc[data-th="jad"],#thRow .thc[data-th="navy"],#thRow .thc[data-th="pap"],#thRow .thc[data-th="cleo"],#thRow .thc[data-th="neon"]{display:none!important}'+
+   '#modal .sect.open+.secb:has(#fVoices){display:flex!important;align-items:center;gap:6px;flex-wrap:nowrap}'+
+   '#modal .secb:has(#fVoices) .field{margin:0;min-width:0;padding-top:0;padding-bottom:0}'+
+   '#modal .secb:has(#fVoices) #fVoices{flex:1 1 auto;display:flex;align-items:center;min-width:0}'+
+   '#modal .secb:has(#fVoices) #fVoices>*:not(#sMainV){display:none!important}'+
+   '#modal .secb:has(#fVoices) #sMainV{display:block!important;width:100%;min-width:0;height:36px}'+
+   '#modal .secb:has(#fVoices) #fPiper,#modal .secb:has(#fVoices) #fTone,#modal .secb:has(#fVoices) #fVoice,#modal .secb:has(#fVoices) #fPitch,#modal .secb:has(#fVoices) .field:has(#sEngine){display:none!important}'+
+   '#modal .secb:has(#fVoices) .field:has(#sRate){display:flex;align-items:center;gap:4px;flex:0 0 auto}'+
+   '#modal .secb:has(#fVoices) .field:has(#sRate) label{font-size:12px;white-space:nowrap}'+
+   '#modal .secb:has(#fVoices) .field:has(#sRate) .hint{display:none!important}'+
+   '#modal .secb:has(#fVoices) #sRate{width:70px}'+
+   '#modal .secb:has(#fVoices) .field:has(#sTest) .btn{padding:4px 8px;min-height:36px;font-size:13px}';
+  document.head.appendChild(css);
+  var fl=$('fFont')&&$('fFont').querySelector('label');if(fl)fl.textContent=TR('Font meniuri');
+  var hint=$('tbHint');if(hint)hint.textContent=TR('Trage de ≡ ca să schimbi ordinea.');
+  try{LS.set('ns_txc','');document.documentElement.removeAttribute('data-txc');document.documentElement.style.removeProperty('--txc')}catch(_){}
+  try{LS.set('ns_sidemg',0);if(typeof smgApply==='function')smgApply()}catch(_){}
+  try{LS.set('ns_norg',1);LS.set('ns_icos',160);if(typeof icoApply==='function')icoApply()}catch(_){}
+  try{LS.set('ns_fico',140);if(typeof ficoApply==='function')ficoApply()}catch(_){}
+  try{LS.set('ns_tabst','pill');if(typeof tstApply==='function')tstApply('pill')}catch(_){}
+  try{LS.set('ns_cardop',100);if(typeof cdoApply==='function')cdoApply()}catch(_){}
+  try{LS.set('ns_bg','none');if(typeof bgApply==='function')bgApply('none')}catch(_){}
+  var drop={vip:1,jad:1,navy:1,pap:1,cleo:1,neon:1,lac:1},th=LS.get('ns_theme','color');
+  if(drop[th]){try{LS.set('ns_theme','color');if(typeof thApply==='function')thApply('color')}catch(_){}}
+  try{if(window.NotisNative&&NotisNative.iconSet)NotisNative.iconSet('new')}catch(_){}
+ })();
  paint();if(LS.get('ns_autoupd',0))setTimeout(check,1200);else showIdle();
  function showIdle(){vv.textContent=curLabel();abPut()}
  function ulkAsk(){if(LS.get('ns_unlock',''))return;if($('ulkAsk')||typeof ulkSet!=='function')return;
