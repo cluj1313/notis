@@ -1235,9 +1235,12 @@ body.ndmode #ndDone{display:grid!important}
   g.addEventListener('pointerdown',function(e){e.stopPropagation()});g.addEventListener('click',function(e){e.stopPropagation();if(pk){close();return}pk=document.createElement('div');pk.className='nsPk';pk.innerHTML='<h4>'+T('Protecție ecran')+'</h4><div></div>';picker(pk.lastChild);pk.addEventListener('pointerdown',function(e){e.stopPropagation()});pk.addEventListener('click',function(e){e.stopPropagation()});d.appendChild(pk)});
   d.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('.nsGear,.nsPk,.nsCtl'))return;if(pk){close();e.preventDefault();return}onTap(e)});d.isPk=function(){return !!pk};return d}
  window.NSS={tipsOn:tipsOn,wr:wr,get:get,set:set,spdSec:spdSec,picker:picker,overlay:overlay};
- var t0=Date.now(),d=document.getElementById('nsSpl'),gone=0,want=0;function hide(){if(gone)return;if(d.isPk&&d.isPk()){want=1;return}gone=1;var did=0;try{did=sessionStorage.getItem('ns_upd')==='1';sessionStorage.removeItem('ns_upd')}catch(_){}d.classList.add('out');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},400);if(did)nsUpDone()}
- function nsUpDone(){var sh=+(window.NOTIS_SHELL||0),apk='2.26.11';try{if(window.NotisNative&&NotisNative.version){var m=/\d+\.\d+\.\d+/.exec(String(NotisNative.version()||''));if(m)apk=m[0]}}catch(e){}var b=document.createElement('div');b.id='nsUpOk';b.textContent='UPDATED V '+apk+' - '+sh;document.body.appendChild(b);setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},5000)}
- overlay(d,function(e){e.preventDefault();hide()});d._pkClosed=function(){if(want)hide()};window.nsSplDone=function(){setTimeout(hide,Math.max(0,1500-(Date.now()-t0)))};setTimeout(hide,6000)})();</script>
+ var t0=Date.now(),d=document.getElementById('nsSpl'),gone=0,want=0;function hide(){if(gone)return;if(d.isPk&&d.isPk()){want=1;return}gone=1;var did=0;try{did=localStorage.getItem('ns_upd')==='1'||sessionStorage.getItem('ns_upd')==='1';localStorage.removeItem('ns_upd');sessionStorage.removeItem('ns_upd')}catch(_){}d.classList.add('out');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},400);if(did)nsUpDone()}
+ function nsUpDone(){function upLine(en,ro){try{if(typeof NL==='undefined'||!NL||NL==='en')return en;if(NL==='ro')return ro;var t=T(ro);return t&&t!==ro?t:en}catch(e){return en}}
+  function paint(){if(document.getElementById('nsUpOk'))return;var b=document.createElement('div');b.id='nsUpOk';b.textContent=upLine('UPDATE COMPLETED','UPDATE EFECTUAT');document.body.appendChild(b);setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},5000)}
+  function ok(){var sw=navigator.serviceWorker;if(!sw||!sw.getRegistration){paint();return}sw.getRegistration().then(function(r){if(r&&(r.installing||r.waiting)){setTimeout(ok,500);return}paint()}).catch(paint)}
+  setTimeout(ok,800)}
+ overlay(d,function(e){e.preventDefault();hide()});d._pkClosed=function(){if(want)hide()};window.__nsUsed=0;addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('#nsSpl'))return;window.__nsUsed=1},{capture:true});addEventListener('keydown',function(){window.__nsUsed=1},{capture:true});window.nsSplDone=function(){setTimeout(hide,Math.max(0,1500-(Date.now()-t0)))};setTimeout(hide,6000)})();</script>
 <div class="wrap">
  <header>
   <div class="brand"><div class="orb" id="orb"><img class="orb-img" width="210" height="312" alt="Notis" decoding="async"><svg class="orb-race" viewBox="0 0 1152 1712" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="orbHat" maskUnits="userSpaceOnUse" x="0" y="0" width="1152" height="1712"><rect width="1152" height="1712" fill="#fff"/><polygon points="371,280 734,280 737,450 378,450" fill="#000"/></mask></defs><g mask="url(#orbHat)"><path class="rt" d="M1074.5 877A498 527 0 1 1 78.5 877A498 527 0 1 1 1074.5 877Z"/><path class="rm" d="M1074.5 877A498 527 0 1 1 78.5 877A498 527 0 1 1 1074.5 877Z"/><path class="rh" d="M1074.5 877A498 527 0 1 1 78.5 877A498 527 0 1 1 1074.5 877Z"/></g></svg><span class="orb-spark" aria-hidden="true"></span></div><div><h1>NOTIS</h1><small>COMMAND CENTER</small></div></div>
@@ -2858,7 +2861,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=321;
+window.NOTIS_SHELL=322;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
