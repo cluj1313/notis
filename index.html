@@ -2670,9 +2670,39 @@ html.jv-notes #nHistBar{
   box-shadow:none!important;
 }
 </style>
+<style id="v281late">
+/* Icons follow the theme or the page colour: dark ink on a light ground, light ink on a dark ground. */
+:root{--ico:#f4f7fb}
+:root[data-theme=light],:root[data-theme=tus],:root[data-theme=pap],:root[data-theme=cleo],:root[data-theme=salon]{--ico:#14181c}
+:root[data-bglum=dark]{--ico:#f4f7fb}
+:root[data-bglum=light]{--ico:#14181c}
+#noteFab,:root #noteFab,:root[data-theme] #noteFab,:root:not([data-theme]) #noteFab,html.norg #noteFab,
+:root[data-theme=light] #noteFab,:root[data-bglum=light] #noteFab,:root[data-bglum=dark] #noteFab{
+  background:transparent!important;background-image:none!important;
+  border:1px solid var(--ico)!important;box-shadow:none!important;filter:none!important;
+  color:var(--ico)!important;
+}
+#noteFab::before,#noteFab::after{background:var(--ico)!important;opacity:1!important}
+#nHistBar,#noteFull .nfhist .nfhistpill,
+:root[data-bglum=light] #nHistBar,:root[data-theme=light] #nHistBar{
+  background:transparent!important;border:1px solid var(--ico)!important;box-shadow:none!important;
+}
+#nHistBar #nUndo.btn,#nHistBar #nRedo.btn,
+#noteFull .nfhist .nfhistpill #nfUndo.btn,#noteFull .nfhist .nfhistpill #nfRedo.btn{
+  color:var(--ico)!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#nHistBar #nUndo.btn svg,#nHistBar #nRedo.btn svg,
+#noteFull .nfhist .nfhistpill #nfUndo.btn svg,#noteFull .nfhist .nfhistpill #nfRedo.btn svg{
+  stroke:var(--ico)!important;opacity:1!important;
+}
+#notesPg .ntop .hb,#noteFull .ntop .hb,
+#noteFull .nfhist .btn.pill.hist{color:var(--ico)!important}
+#notesPg .ntop .hb svg,#noteFull .ntop .hb svg,
+#noteFull .nfhist .btn.pill.hist svg{stroke:var(--ico)!important}
+</style>
 
 <script>
-window.NOTIS_SHELL=280;
+window.NOTIS_SHELL=281;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
