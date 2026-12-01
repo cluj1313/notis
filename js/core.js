@@ -2245,13 +2245,18 @@ document.addEventListener('visibilitychange',function(){if(document.hidden&&Obje
  function dn(c){try{return DN?DN.of(c==='no'?'nb':c):''}catch(_){return ''}}
  function fold(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
  function fill(q){q=fold(q).trim();sel.innerHTML='';
-  var o=document.createElement('option');o.value='auto';o.setAttribute('data-u','1');o.textContent=TR('Automat (limba telefonului)')+' · '+nm[NL];if(!q)sel.appendChild(o);
-  NOTIS_LANGS.forEach(function(x){if(q&&!(fold(x[1]+' '+x[2]+' '+x[3]+' '+x[0]).indexOf(q)>=0||(NL!=='en'&&NL!=='ro'&&fold(dn(x[0])).indexOf(q)>=0)))return;var e=document.createElement('option');e.value=x[0];e.setAttribute('data-u','1');var ln=dn(x[0]);e.setAttribute('data-u','');e.textContent=x[1]+(ln&&fold(ln)!==fold(x[1])?' — '+ln:'');sel.appendChild(e)});
-  if(q&&!sel.options.length){var z=document.createElement('option');z.disabled=true;z.textContent=TR('Nicio limbă găsită');sel.appendChild(z)}
-  sel.size=q?Math.min(8,Math.max(2,sel.options.length)):0;sel.value=nm[cur]?cur:'auto';if(q&&sel.selectedIndex<0)sel.selectedIndex=-1}
+  var box=$('sLangList');if(!box){box=document.createElement('div');box.id='sLangList';sel.parentNode.appendChild(box)}
+  box.innerHTML='';
+  function row(val,label){var e=document.createElement('option');e.value=val;e.setAttribute('data-u','1');e.textContent=label;sel.appendChild(e);
+   var b=document.createElement('button');b.type='button';b.className='langb'+((val==='auto'&&(cur==='auto'||!nm[cur]))||val===cur?' on':'');b.dataset.l=val;b.textContent=label;box.appendChild(b)}
+  if(!q)row('auto',TR('Automat (limba telefonului)')+' · '+nm[NL]);
+  var order=NOTIS_LANGS.slice().sort(function(a,b){var p={en:0,ro:1};return (p[a[0]]==null?2:p[a[0]])-(p[b[0]]==null?2:p[b[0]])});
+  order.forEach(function(x){if(q&&!(fold(x[1]+' '+x[2]+' '+x[3]+' '+x[0]).indexOf(q)>=0||(NL!=='en'&&NL!=='ro'&&fold(dn(x[0])).indexOf(q)>=0)))return;var ln=dn(x[0]);row(x[0],x[1]+(ln&&fold(ln)!==fold(x[1])?' — '+ln:''))});
+  if(!box.children.length){var z=document.createElement('div');z.className='hint';z.textContent=TR('Nicio limbă găsită');box.appendChild(z)}
+  sel.value=nm[cur]?cur:'auto'}
  fill('');var qi=$('sLangQ');if(qi)qi.addEventListener('input',function(){fill(qi.value)});
- sel.value=nm[cur]?cur:'auto';
- sel.onchange=function(){try{if(sel.value==='auto')localStorage.removeItem('notis_lang');else localStorage.setItem('notis_lang',sel.value)}catch(_){}location.reload()}})();
+ sel.parentNode.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.langb');if(!b)return;try{if(b.dataset.l==='auto')localStorage.removeItem('notis_lang');else localStorage.setItem('notis_lang',b.dataset.l)}catch(_){}location.reload()});
+})();
 try{if(window.NotisNative&&NotisNative.setLang)NotisNative.setLang(NL)}catch(_){}
 if(/[?&]nt_test=1/.test(location.search)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__T=function(c){return eval(c)};
 function notesOpen(){var pg=$('notesPg');if(pg.classList.contains('show'))return;renderNotes();pg.classList.add('show');document.documentElement.classList.add('jv-notes');}
