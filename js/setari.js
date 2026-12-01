@@ -206,9 +206,10 @@
    '#modal .secb:has(#fVoices) #fVoices{display:block!important;width:100%;grid-column:1 / -1}'+
    '#modal .secb:has(#fVoices) #fVoices>*:not(.vmain):not(.vll){display:none!important}'+
    '#modal .secb:has(#fVoices) .vll{display:flex!important;flex-direction:column;gap:6px;margin-top:8px}'+
-   '#modal .secb:has(#fVoices) .vlr{display:flex!important;align-items:center;gap:8px;min-height:40px;font-family:Roboto,system-ui,sans-serif!important;font-size:16px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}'+
+   '#modal .secb:has(#fVoices) .vlr{display:flex!important;align-items:center;gap:8px;min-height:36px;font-family:Roboto,system-ui,sans-serif!important;font-size:13px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}'+
+   '#noteTabs .ntab{font-size:16px!important}';
    '#modal .secb:has(#fVoices) .vmain{position:relative;display:flex!important;align-items:center;width:100%;min-height:58px;box-sizing:border-box;padding:12px 42px 12px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(var(--s1R),.4)}'+
-   '#modal .secb:has(#fVoices) #sMainTx{display:block;font-family:Roboto,system-ui,sans-serif!important;font-size:16px!important;font-weight:500!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important;white-space:normal!important}'+
+   '#modal .secb:has(#fVoices) #sMainTx{display:block;font-family:Roboto,system-ui,sans-serif!important;font-size:13px!important;font-weight:500!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important;white-space:normal!important}'+
    '#modal .secb:has(#fVoices) #sMainV{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}'+
    '#modal .secb:has(#fVoices) .vmain::after{content:"";position:absolute;right:14px;top:50%;width:10px;height:10px;margin-top:-6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.55;pointer-events:none}'+
    '#modal .secb:has(#fVoices) #fPiper,#modal .secb:has(#fVoices) #fTone,#modal .secb:has(#fVoices) #fVoice,#modal .secb:has(#fVoices) #fPitch,#modal .secb:has(#fVoices) .field:has(#sEngine){display:none!important}'+
