@@ -2348,7 +2348,7 @@ window.addEventListener('popstate',function(){if(selOn()&&!nIgnorePop){selExit(t
 $('notesBack').addEventListener('click',function(){notesClose()});
 var sw=null;
 document.addEventListener('touchstart',function(e){sw=null;if(e.touches.length!==1)return;var t=e.target;
- if(t.closest&&t.closest('input,textarea,select,.modal.show,#lpMenu,.news-search,#noteTabs'))return;if(window.pwSwOn&&pwSwOn(t))return;if(nHScr(t))return;if(document.querySelector('.modal.show')||$('lpMenu').classList.contains('show'))return;
+ if(t.closest&&t.closest('input,textarea,select,.modal.show,#lpMenu,.news-search,#noteTabs,.abar'))return;if(window.pwSwOn&&pwSwOn(t))return;if(nHScr(t))return;if(document.querySelector('.modal.show')||$('lpMenu').classList.contains('show'))return;
  sw={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}},{passive:true});
 document.addEventListener('touchend',function(e){var d=sw;sw=null;if(Date.now()-(window.__nswpT||0)<500)return;if(!d||lpJust||lpCur||ndrag||Date.now()-ndragT<600)return;if(selOn()&&!$('noteFull').classList.contains('show'))return; /* v223 */var c=e.changedTouches[0],dx=c.clientX-d.x,dy=c.clientY-d.y;
  if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6)return;var open=$('notesPg').classList.contains('show');
