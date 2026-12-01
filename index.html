@@ -2054,7 +2054,7 @@ textarea,input[type=text],input[type=search],input:not([type]){caret-color:var(-
 /* 📌 fixed bottom-left, level with the old ✓ (just above the bottom buttons); never scrolls with the text */
 #noteFull #nfPin.nfpinb{position:fixed!important;left:calc(14px + env(safe-area-inset-left))!important;right:auto!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;z-index:11}
 #noteFull.kb #nfPin.nfpinb{bottom:calc(var(--kbo,0px) + 76px)!important}
-#nfStopRead{display:none;position:fixed;left:calc(62px + env(safe-area-inset-left));bottom:calc(76px + env(safe-area-inset-bottom));z-index:12;height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(176,182,190,.55);background:transparent;color:var(--tx,#e8eef4);font:700 11px/40px inherit;letter-spacing:.04em;box-shadow:none;white-space:nowrap}
+#nfStopRead{display:none;position:fixed;left:calc(42px + env(safe-area-inset-left));bottom:calc(76px + env(safe-area-inset-bottom));z-index:12;height:40px;max-width:calc(50vw - 96px);box-sizing:border-box;padding:0 10px;border-radius:999px;border:1px solid rgba(176,182,190,.55);background:transparent;color:var(--tx,#e8eef4);font:700 11px/40px inherit;letter-spacing:.02em;box-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #nfStopRead.on{display:inline-block}
 #noteFull.kb #nfStopRead{bottom:calc(var(--kbo,0px) + 76px)}
 .nrbox{position:absolute;border:1.5px solid var(--cyan);border-radius:7px;pointer-events:none;box-sizing:border-box;z-index:2}
@@ -2845,7 +2845,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=308;
+window.NOTIS_SHELL=309;
 /* v237: ring ON/OFF works from this page even if js/core.js is still the previous cache */
 (function(){
  function num(k,d){try{var v=window.LS?LS.get(k,d):d;if(v===''||v==null||v===undefined)return d;v=+v;return isFinite(v)?v:d}catch(e){return d}}
