@@ -1893,14 +1893,13 @@ function nrSeg(ta,ls,le,extra){var v=ta?ta.value:'',line=v.slice(ls,le),tr=line.
 function nrField(ta,text,out,extra){if(!ta||ta.value!==text){text.split('\n').forEach(function(l){if(l.trim())out.push(prepSeg(null,l.trim()+(extra||'')))});return}
  var a=0;text.split('\n').forEach(function(l){var sg=nrSeg(ta,a,a+l.length,extra);if(sg)out.push(sg);a+=l.length+1})}
 function nrBoxes(host,spans){if(!host)return;[].forEach.call(host.querySelectorAll('.nrbox'),function(n){n.remove()});if(!spans||!spans.length)return;
- var lines=[],hr=host.getBoundingClientRect();
+ var hr=host.getBoundingClientRect(),box=null;
  spans.forEach(function(sp){if(!sp||!sp.getClientRects)return;var rs=sp.getClientRects();
-  for(var i=0;i<rs.length;i++){var r=rs[i];if(r.width<1||r.height<1)continue;var line=null;
-   for(var j=0;j<lines.length;j++)if(Math.abs(lines[j].t-r.top)<Math.max(4,r.height*.45)){line=lines[j];break}
-   if(!line)lines.push({t:r.top,l:r.left,r:r.right,b:r.bottom});
-   else{line.l=Math.min(line.l,r.left);line.r=Math.max(line.r,r.right);line.t=Math.min(line.t,r.top);line.b=Math.max(line.b,r.bottom)}}});
- var pad=3;lines.forEach(function(L){var d=document.createElement('span');d.className='nrbox';d.setAttribute('aria-hidden','true');
-  d.style.left=(L.l-hr.left+host.scrollLeft-pad)+'px';d.style.top=(L.t-hr.top+host.scrollTop-pad)+'px';d.style.width=(L.r-L.l+pad*2)+'px';d.style.height=(L.b-L.t+pad*2)+'px';host.appendChild(d)})}
+  for(var i=0;i<rs.length;i++){var r=rs[i];if(r.width<1||r.height<1)continue;
+   if(!box)box={t:r.top,l:r.left,r:r.right,b:r.bottom};
+   else{box.l=Math.min(box.l,r.left);box.r=Math.max(box.r,r.right);box.t=Math.min(box.t,r.top);box.b=Math.max(box.b,r.bottom)}}});
+ if(!box)return;var pad=4,d=document.createElement('span');d.className='nrbox';d.setAttribute('aria-hidden','true');
+ d.style.left=(box.l-hr.left+host.scrollLeft-pad)+'px';d.style.top=(box.t-hr.top+host.scrollTop-pad)+'px';d.style.width=(box.r-box.l+pad*2)+'px';d.style.height=(box.b-box.t+pad*2)+'px';host.appendChild(d)}
 function nrRange(ta,a,b){var v=ta?ta.value:'';a=Math.max(0,a||0);b=Math.min(v.length,b==null?v.length:b);if(b<=a)return null;
  var piece=v.slice(a,b).replace(/[ \t]{2,}/g,' ').replace(/\s+/g,' ').trim();if(!piece)return null;
  var seg=prepSeg(null,piece),mo=nrMirror(ta);
