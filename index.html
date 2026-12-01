@@ -2016,6 +2016,13 @@ html.vcset #cfModal{z-index:95!important}
 #noteFull .nfhist #nfMic{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 #dictLive{display:none!important}
 .nba .aban{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.nba{padding:12px 12px 10px;border-radius:18px;border:1px solid rgba(var(--acR),.32);background:linear-gradient(180deg,rgba(var(--acR),.16),rgba(var(--acR),.04));box-shadow:0 8px 18px rgba(0,0,0,.08)}
+.nba .abk{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--cyan)}
+.nba .abn{font-size:15px;font-weight:650}
+.nba .atm{font-size:13px;font-weight:700;color:var(--txt);background:rgba(var(--acR),.14);border-radius:999px;padding:4px 8px}
+.nba .abt{width:46px;height:46px}
+.nba .abt i{left:18px;top:15px}
+.nba.play .abt i{left:16px;top:16px}
 .nba .abn{all:unset;display:block;max-width:100%;font:inherit;font-weight:300;font-size:13px;color:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 .nba .absh{flex:none;width:34px;height:34px;padding:0;border:0;background:none;color:inherit;display:inline-grid;place-items:center;cursor:pointer;opacity:.85}
 .nba .absh svg{width:16px;height:16px}
@@ -2864,7 +2871,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=341;
+window.NOTIS_SHELL=342;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
