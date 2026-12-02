@@ -205,7 +205,7 @@
    '#modal .secb:has(#fVoices) #fVoices>*:not(.vmain):not(.vll){display:none!important}'+
    '#modal .secb:has(#fVoices) .vll{display:flex!important;flex-direction:column;gap:6px;margin-top:8px}'+
    '#modal .secb:has(#fVoices) .vlr{display:flex!important;align-items:center;gap:8px;min-height:36px;font-family:Roboto,system-ui,sans-serif!important;font-size:13px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}'+
-   '#noteTabs .ntab{font-size:16px!important}';
+   '#noteTabs .ntab{font-size:16px!important}'+
    '#modal .secb:has(#fVoices) .vmain{position:relative;display:flex!important;align-items:center;width:100%;min-height:58px;box-sizing:border-box;padding:12px 42px 12px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(var(--s1R),.4)}'+
    '#modal .secb:has(#fVoices) #sMainTx{display:block;font-family:Roboto,system-ui,sans-serif!important;font-size:13px!important;font-weight:500!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important;white-space:normal!important}'+
    '#modal .secb:has(#fVoices) #sMainV{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}'+
@@ -218,7 +218,7 @@
    '#modal .secb:has(#fVoices) #sRate{flex:1;width:auto;min-width:70px}'+
    '#modal .secb:has(#fVoices) .field:has(#sTest){grid-column:2;width:auto}'+
    '#modal .secb:has(#fVoices) .field:has(#sTest) .btn{padding:8px 14px;min-height:40px;font-size:15px}'+
-   '#abReset{display:flex!important;flex:1 0 100%;align-items:center;justify-content:center;box-sizing:border-box;margin:8px 0 2px;padding:8px 18px;border:0;border-radius:999px;background:#d32f2f;color:#fff;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.14em;cursor:pointer}#secAbout{flex-wrap:wrap!important}'+
+   '#abReset{display:flex!important;flex:1 0 100%;align-items:center;justify-content:center;box-sizing:border-box;margin:8px 0 2px;padding:10px 18px;border:0!important;border-radius:999px;background:#d32f2f!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-family:inherit;font-size:14px!important;font-weight:800!important;letter-spacing:.12em;cursor:pointer}#secAbout{flex-wrap:wrap!important}'+
    '#langPhone{display:inline-flex;margin:8px 0 2px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}'+
    '#biBox,#buyPill{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.45)}'+
    '#biBox .bic,#buyPill .bic{width:min(420px,100%);background:#fff;color:#1b2733;border-radius:18px;padding:16px 16px 14px;font-family:Roboto,system-ui,sans-serif}'+
@@ -264,8 +264,7 @@
  document.addEventListener('click',function(e){if(paid())return;var b=e.target.closest&&e.target.closest('.pwadd,[data-m="complete"],[data-c="add"]');if(!b)return;e.preventDefault();e.stopPropagation();offer()},true);
  var field=$('sLang')&&$('sLang').parentNode;
  if(field&&!$('langPhone')){var lb=document.createElement('button');lb.type='button';lb.id='langPhone';lb.textContent='Limba telefonului';field.appendChild(lb);
-  lb.onclick=function(){var d=box('biBox','<p>Se schimbă doar limba, la limba telefonului. Restul rămâne.</p><p class="en">Only the language changes, back to the phone language. Everything else stays.</p><div class="bir"><button type="button" class="go" id="lgGo">OK</button><button type="button" class="no" id="lgNo">Anulează / Cancel</button></div>');
-   d.querySelector('#lgNo').onclick=function(){d.remove()};d.querySelector('#lgGo').onclick=function(){try{localStorage.removeItem('notis_lang')}catch(_){}location.reload()}}}
+  lb.onclick=function(){if(window.notisLangAsk)notisLangAsk('auto')}}
  window.notisResetAsk=function(){var m=$('cfModal');if(!m)return;var tx=m.querySelector('.cftxt'),ok=$('cfOk'),no=$('cfNo');var t0=tx.textContent,o0=ok.textContent,n0=no.textContent,d0=no.style.display;m.style.zIndex='80';
  function restore(){tx.textContent=t0;ok.textContent=o0;no.textContent=n0;no.style.display=d0;m.style.zIndex='';jvClose('cfModal')}
  tx.textContent='Fac un backup. Limba, tema și fontul revin ca la început. Datele rămân și le poți pune înapoi din Backup.';ok.textContent='RESET';no.textContent='Anulează';no.style.display='';
