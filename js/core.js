@@ -19,8 +19,6 @@ if(DEMO){PFX='demo:';try{if(localStorage.getItem('demo:ns_demov')!==DEMOV){Objec
 function demoSet(on){try{if(on)localStorage.setItem('notis_demo','1');else localStorage.removeItem('notis_demo');localStorage.setItem('notis_demo_offered','1')}catch(_){}location.reload()}
 function demoReset(){try{Object.keys(localStorage).filter(function(k){return k.indexOf('demo:')===0}).forEach(function(k){localStorage.removeItem(k)})}catch(_){}try{indexedDB.deleteDatabase('notis-photos-demo')}catch(_){}}
 document.documentElement.classList.add('notis');
-/* Notis: one-time copy of Jarvis notes (same origin), Jarvis data untouched */
-var NS_IMPORTED=false;
 var LS={get:function(k,d){try{var v=localStorage.getItem(PFX+k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v));if(!PFX&&NSP_KEYS.indexOf(k)>=0)nspPush(k)}catch(e){}}};
 /* v21: drop AI/search keys */
 (function(){['ns_gkey','ns_skey','ns_chat','ns_gmodel','ns_gauto','ns_gnosearch'].forEach(function(k){try{localStorage.removeItem(PFX+k)}catch(e){}})})();
@@ -1023,7 +1021,7 @@ $('bBkImport').onclick=function(){$('bBkFile').value='';$('bBkFile').click()};
 $('bBkFile').onchange=function(){var f=this.files&&this.files[0];if(!f)return;
  bkImportFile(f).then(function(entry){var a=bkList();a.unshift(entry);if(a.length>BK_MAX)a=a.slice(0,BK_MAX);bkSaveList(a);renderBkList();toast(TR('Backup importat · ')+entry.label);
   if(confirm(TR('Backup importat (')+entry.label+TR('). Restaurezi acum?'))){try{bkApply(entry.data);toast(TR('Restaurat · ')+entry.label)}catch(err){console.warn(err);toast(TR('Nu am putut restaura backup-ul'))}}
- }).catch(function(err){console.warn(err);toast(TR('Fișier invalid — nu e un backup Notis sau Jarvis'))})};
+ }).catch(function(err){console.warn(err);toast(TR('Fișier invalid — nu e un backup Notis'))})};
 
 /* ---------- share ---------- */
 function summary(){var d=new Date(),tk=dkey(),o=tasks.filter(function(t){return live(t)&&!t.done});
@@ -2384,28 +2382,8 @@ document.addEventListener('touchend',function(e){var d=sw;sw=null;if(Date.now()-
  if(dx<0&&!open)notesOpen();else if(dx>0&&open)notesClose()},{passive:true});
 renderNotes();
 nH.cur=nSnap();nHistBtns();
-/* ---------- Notis v2: import notes from Jarvis (same-origin localStorage, Jarvis backups in jv_backups, Jarvis backup .json files) ---------- */
+/* ---------- notes present? (demo offer) ---------- */
 function nsReal(){return notes.filter(function(n){return n.lock||n.ph||(n.text||'').trim()||(n.title||'').trim()||(n.items||[]).some(function(x){return (x.text||'').trim()})}).length}
-function nsJSON(v){if(v==null)return null;if(typeof v!=='string')return v;try{return JSON.parse(v)}catch(_){return null}}
-function nsMerge(src){var ns=Array.isArray(src&&src.notes)?src.notes:[],ts=Array.isArray(src&&src.tabs)?src.tabs:[];if(!ns.length)return 0;
- if(draftId)try{draftFinish()}catch(_){}
- ts.forEach(function(t){if(t&&t.id&&!noteTabs.some(function(x){return x.id===t.id}))noteTabs.push(JSON.parse(JSON.stringify(t)))});
- var add=0;ns.forEach(function(n){if(!n||!n.id||findN(n.id))return;notes.push(JSON.parse(JSON.stringify(n)));add++});
- if(add){ntMigrate();saveNotes();renderNotes()}return add}
-function nsFromData(d){d=d&&typeof d==='object'?(d.data&&typeof d.data==='object'?d.data:d):null;if(!d)return null;
- var p=['jv_','jvb_'].filter(function(x){return Array.isArray(nsJSON(d[x+'notes']))})[0];if(!p)return null;
- return{notes:nsJSON(d[p+'notes']),tabs:nsJSON(d[p+'notetabs'])||[]}}
-function nsFromLS(){var out={notes:[],tabs:[]};['jv_','jvb_'].forEach(function(p){var n=nsJSON(localStorage.getItem(p+'notes')),t=nsJSON(localStorage.getItem(p+'notetabs'));
- if(Array.isArray(n))out.notes=out.notes.concat(n);if(Array.isArray(t))out.tabs=out.tabs.concat(t)});return out}
-function nsJvBackups(){var a=[];['jv_','jvb_'].forEach(function(p){var l=nsJSON(localStorage.getItem(p+'backups'));if(Array.isArray(l))l.forEach(function(e){var s=e&&nsFromData(e.data);if(s&&s.notes.length)a.push({e:e,s:s})})});return a}
-function nsMsg(add,found){toast(add?TR('Am importat ')+add+(add===1?TR(' notiță'):TR(' notițe'))+TR(' din Jarvis'):found?TR('Notițele din Jarvis sunt deja aici'):TR('Nu am găsit notițe Jarvis'))}
-function nsImportJarvis(){var s=nsFromLS(),add=nsMerge(s),found=s.notes.length;
- if(!found){var b=nsJvBackups()[0];if(b){add=nsMerge(b.s);found=b.s.notes.length}}
- if(found){try{localStorage.setItem('ns_impban','off')}catch(_){}}nsBanner();nsMsg(add,found);return found}
-function nsRenderJv(){var box=$('jvBkList');if(!box)return;var a=nsJvBackups();box.innerHTML='';
- a.forEach(function(x){var row=document.createElement('div');row.className='bkrow';var l=document.createElement('div');l.className='bklbl';l.textContent=TR('Backup Jarvis din ')+(x.e.label||x.e.ts||'')+' · '+x.s.notes.length+TR(' notițe');row.appendChild(l);
-  var ac=document.createElement('div');ac.className='bkacts';var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=TR('Importă');b.onclick=function(){var n=nsMerge(x.s);try{localStorage.setItem('ns_impban','off')}catch(_){}nsBanner();nsMsg(n,1)};ac.appendChild(b);row.appendChild(ac);box.appendChild(row)})}
-function nsBanner(){var el=$('nsImp');if(!el)return;var off=false;try{off=localStorage.getItem('ns_impban')==='off'}catch(_){}el.hidden=off||nsReal()>0}
 /* v88: Setări → Distribuie aplicația (same order as note Share: native/WhatsApp → share sheet → wa.me → clipboard) */
 $('sShareApp').onclick=function(){ /* v214: pick share validity via window.dOpen (plati dialog) */
  var opts=[[1,TR('1 lună')],[2,TR('2 luni')],[3,TR('3 luni')],[6,TR('6 luni')],[12,TR('1 an')]];
@@ -2874,22 +2852,11 @@ function cropEdit1(file,idx,tot){try{var ae=document.activeElement;if(ae&&ae.blu
  st.addEventListener('pointerdown',down);st.addEventListener('pointermove',move);st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);var onRs=function(){if(!used)reset()};window.addEventListener('resize',onRs);
  var sk=$('cropSkip');if(sk){sk.hidden=!(tot>1);sk.setAttribute('aria-label',TR('Șterge din selecție'));sk.onclick=function(){close(null)}}
  $('cropRot').onclick=function(){rot=(rot+90)%360;used=false;reset()};$('cropNo').onclick=function(){close(null)};var busy=false;$('cropOk').onclick=function(){if(busy)return;busy=true;ov.classList.add('ld');/* v211: paint the busy state before the heavy draw/encode */new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,16)})}).then(out).then(function(b){busy=false;if(!b||b.size<200){ov.classList.remove('ld');toast(TR('Nu am putut decupa poza'));return}close(b)},function(){busy=false;ov.classList.remove('ld');toast(TR('Nu am putut decupa poza'))})}})}
-var jvBtn=$('bJvImport');if(jvBtn)jvBtn.onclick=function(){nsImportJarvis();nsRenderJv()};
-var nsGo=$('nsImpGo'),nsX=$('nsImpX');if(nsGo)nsGo.onclick=function(){if(!nsImportJarvis()){toast(TR('Alege fișierul de backup Jarvis (.json)'));$('bBkFile').value='';$('bBkFile').click()}};
-if(nsX)nsX.onclick=function(){try{localStorage.setItem('ns_impban','off')}catch(_){}nsBanner()};
-(function(){var orig=$('bBkFile').onchange;$('bBkFile').onchange=function(){var self=this,f=this.files&&this.files[0];if(!f)return;var r=new FileReader();
- r.onload=function(){var s=null;try{s=nsFromData(JSON.parse(r.result))}catch(_){}
-  if(s){var n=nsMerge(s);try{localStorage.setItem('ns_impban','off')}catch(_){}nsBanner();nsMsg(n,s.notes.length||0);return}orig.call(self)};r.readAsText(f)}})();
-(function(){var ob=$('bSettings').onclick;$('bSettings').onclick=function(){ob.apply(this,arguments);nsRenderJv()}})();
-(function(){var _rn=renderNotes;renderNotes=function(){_rn.apply(this,arguments);nsBanner()}})();
-/* auto-import: whenever Notis has no real notes yet and Jarvis notes exist on this origin */
-if(!DEMO&&!nsReal()){var s0=nsFromLS();if(s0.notes.length&&nsMerge(s0)){NS_IMPORTED=true;try{localStorage.setItem('ns_impban','off')}catch(_){}}}
-nsBanner();
 /* v51: demo banner, demo photos, first-launch offer */
 if(DEMO){var db0=document.createElement('div');db0.id='demoBan';db0.innerHTML='<b>DEMO</b><span>exemple · datele tale sunt neatinse</span><button type="button" id="demoOut">Ieși</button>';document.body.appendChild(db0);$('demoOut').onclick=function(){demoSet(false)};
  if(LS.get('ns_demoph',0)<2){var DM={dp1:'art/bg-mist.webp',dp2:'art/bg-lake.webp',dp3:'art/bg-forest.webp',dp4:'art/bg-sea.webp',dp5:'art/demo-draw.webp',da1:'art/demo-rec.m4a'},jobs=[];notes.forEach(function(n){(n.blocks||[]).forEach(function(b){var ids=b.t==='img'?(b.ph||[]):b.t==='aud'?[b.a]:[];ids.forEach(function(id,k){if(DM[id])jobs.push(fetch(DM[id]).then(function(r){if(!r.ok)throw new Error('demo');return r.arrayBuffer()}).then(function(buf){var r={id:id,note:n.id,ts:Date.now()+k,buf:buf};if(b.t==='aud'){r.k='a';r.mt='audio/mp4';r.dur=b.dur||0}return phPut(r)}))})})});Promise.all(jobs).then(function(){LS.set('ns_demoph',2);try{renderNotes()}catch(_){}}).catch(function(){})}}
-else if(!nsReal()&&!NS_IMPORTED){var off0=null;try{off0=localStorage.getItem('notis_demo_offered')}catch(_){}if(!off0)setTimeout(function(){try{localStorage.setItem('notis_demo_offered','1')}catch(_){}var cf=$('cfModal').querySelector('.cftxt'),t0=cf.textContent,ok=$('cfOk'),o0=ok.textContent;cf.textContent=TR('Bun venit! Vrei să vezi exemple care arată ce poate face Notis? (Sunt separate; ieși oricând.)');ok.textContent=TR('Arată exemple');var back=function(){cf.textContent=t0;ok.textContent=o0};jvConfirm(function(){back();demoSet(true)});var no=$('cfNo').onclick;$('cfNo').onclick=function(){back();no&&no()}},900)}
-notesOpen();setTimeout(function(){try{ntChipShow()}catch(_){}},0);if(NS_IMPORTED)setTimeout(function(){toast(TR('Am importat notițele din Jarvis'))},400);
+else if(!nsReal()){var off0=null;try{off0=localStorage.getItem('notis_demo_offered')}catch(_){}if(!off0)setTimeout(function(){try{localStorage.setItem('notis_demo_offered','1')}catch(_){}var cf=$('cfModal').querySelector('.cftxt'),t0=cf.textContent,ok=$('cfOk'),o0=ok.textContent;cf.textContent=TR('Bun venit! Vrei să vezi exemple care arată ce poate face Notis? (Sunt separate; ieși oricând.)');ok.textContent=TR('Arată exemple');var back=function(){cf.textContent=t0;ok.textContent=o0};jvConfirm(function(){back();demoSet(true)});var no=$('cfNo').onclick;$('cfNo').onclick=function(){back();no&&no()}},900)}
+notesOpen();setTimeout(function(){try{ntChipShow()}catch(_){}},0);
 /* reopen the note that was on screen when the app was closed, at the same scroll */
 function nOpenSave(){try{var nf=$('noteFull');if(!nf||!nf.classList.contains('show')||!fullId)return;var ta=$('nfText');localStorage.setItem('ns_open',JSON.stringify({id:fullId,top:nf.scrollTop|0,ct:ta?ta.scrollTop|0:0,c:ta?ta.selectionStart|0:0}))}catch(_){}}
 function nOpenBack(){var o;try{o=JSON.parse(localStorage.getItem('ns_open')||'null')}catch(_){return}if(!o||!o.id||$('noteFull').classList.contains('show'))return;var n=findN(o.id);if(!n||n.del){try{localStorage.removeItem('ns_open')}catch(_){}return}if(n.tab&&findNT(n.tab))noteTab=n.tab;try{nFolder=n.fd||''}catch(_){}try{renderNotes()}catch(_){}fullOpen(n.id);function place(){var nf=$('noteFull'),ta=$('nfText');if(nf&&o.top)nf.scrollTop=o.top;if(ta&&o.ct)ta.scrollTop=o.ct;if(ta&&o.c>0){try{ta.setSelectionRange(o.c,o.c)}catch(_){}}}setTimeout(place,60);setTimeout(place,400)}

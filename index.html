@@ -536,7 +536,7 @@ html.notis #notesPg{transition:none}
 #notesPg .ntop h2{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:opacity .12s,transform .12s}#notesPg .ntop h2:active{opacity:.6;transform:scale(.97)}
 html.notis #notesPg .ntop h2{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html.notis #modal .field:has(#sName),html.notis #modal .field:has(#sRemindUrg),html.notis #modal .field:has(#sCity),html.notis #modal .nsx{display:none}
-#nsImp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:12px}#nsImp[hidden]{display:none}#nsImp span{flex:1 1 100%;font-size:14px;opacity:.85}#nsImp .btn{flex:1}#nsImp .hb{width:34px;height:34px}
+
 #modal .prow{flex-wrap:wrap}
 #prIn{resize:none;overflow:hidden;white-space:pre;display:block;box-sizing:border-box;line-height:normal}#nfTitle,#nfItems .cit{resize:none;overflow:hidden;white-space:pre;display:block;box-sizing:border-box;height:18px;line-height:18px;padding-top:0!important;padding-bottom:0!important}#nfTitle{height:22px;line-height:22px;margin-top:-2px;margin-bottom:4px;-webkit-appearance:none;appearance:none}
 #nfPh{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:10px}#nfPh:empty{display:none}
@@ -2893,7 +2893,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=381;
+window.NOTIS_SHELL=382;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
