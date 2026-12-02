@@ -562,7 +562,7 @@ function xCodeSVG(x){var t=String(x.code||'').trim();if(!t)return '';var qr=x.fm
  return '<svg class="pwbar" viewBox="0 0 '+W+' 60" preserveAspectRatio="none" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="'+r+'" fill="#000"/></svg>'}
 function xShow(x){if(!x)return;if(x.ph){var rid=x.ph;xGet(rid).then(function(r){if(!r){xShowCode(x);return}return xOpen(r).then(function(){if(XU[rid])xZoom(rid,1);else xShowCode(x)})}).catch(function(){xShowCode(x)});return}xShowCode(x)}
 function xShowCode(x){if(!x||!x.code)return;var qr=xIsQr(x),z=document.createElement('div');z.id='pwBig';z.className='pwbig2';z.innerHTML='<b>'+esc(x.name||'')+'</b>'+xCodeSVG({code:String(x.code).replace(/\s/g,''),fmt:qr?'qr_code':(x.fmt&&x.fmt!=='qr_code'&&x.fmt!=='auto'?x.fmt:'code_128')})+(qr?'':'<div class="pwnum">'+esc(x.code)+'</div>')+'<button type="button" class="btn pwbig" data-z="x">'+esc(TR('Închide'))+'</button>';
- document.body.appendChild(z);try{var n=NN();n&&n.bright&&n.bright(1)}catch(_){}z.addEventListener('click',function(e){if(e.target.closest('[data-z]'))xBigC()})}
+ document.body.appendChild(z);try{var n=NN();n&&n.bright&&n.bright(1)}catch(_){}z.addEventListener('click',function(){xBigC()})}
 function xBigC(){var z=$('pwBig');if(!z)return;z.remove();try{var n=NN();n&&n.bright&&n.bright(-1)}catch(_){}}
 /* ---- scan with the camera / from a gallery image: BarcodeDetector (no image is stored) ---- */
 function xScan(cap){var msg=function(t){var e=$('pwXm');if(e)e.textContent=t};if(!('BarcodeDetector' in window)){msg(TR('Scanarea nu e disponibilă pe acest telefon. Scrie numărul manual.'));var e0=$('pwX1');if(e0)e0.focus();return}
