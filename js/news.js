@@ -14,6 +14,7 @@ var NEWS_URL='https://cluj1313.github.io/notis-news/creator.json';
   c.querySelector('.nwx').onclick=function(){c.remove();card(list.slice(1))};document.body.appendChild(c)}
  function poll(){if(!get(K,false))return;fetch(NEWS_URL+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var a=(j&&j.messages)||[],S=get(KS,[]),B=get(KB,[]),first=!get('ns_newsPrimed',false),fresh=[];
   a.forEach(function(m){if(!m||!m.id||S.indexOf(m.id)>=0)return;S.push(m.id);if(dropAsk(m))return;B.push(m);if(!first)fresh.push(m);if(nat&&N.newsSeen)try{N.newsSeen(String(m.id))}catch(_){}});
+  if(j&&j.wa)try{localStorage.setItem('ns_news_wa',String(j.wa).replace(/[^\d]/g,''))}catch(_){}
   B=B.slice(-50);put(KS,S);put(KB,B);put('ns_newsPrimed',true);render();card(fresh);
   if(!nat&&fresh.length&&window.Notification&&Notification.permission==='granted')fresh.forEach(function(m){var x=loc(m);try{new Notification(x.t,{body:ntClean(ntLead(String(x.t||''))[1],x.b),icon:'icon-192.png'})}catch(_){}})}).catch(function(){})}
  var cb=$('nwOn');cb.checked=!!get(K,false);

@@ -86,15 +86,11 @@
  function ver(){var v='';try{if(window.NotisNative&&NotisNative.version)v=String(NotisNative.version()||'')}catch(_){}return v}
  (function(){var I=$('cmInfo');I.textContent='';I.classList.add('cmList');[TR('Dacă vrei ceva schimbat, modificat sau adăugat, trimite aici un mesaj.'),TR('Asistentul virtual se ocupă de prima interacțiune și verifică dacă aceeași cerere a mai fost făcută de alți utilizatori.'),TR('Fiecare utilizator primește un răspuns.'),TR('Oricine își poate spune părerea; cererile utilizatorilor Pro și Unlimited au prioritate.')].forEach(function(t){var d=document.createElement('div');d.className='cmLi';d.textContent=t;I.appendChild(d)})})();
  $('cmTx').placeholder=TR('Mesajul tău…');
+ $('cmSend').textContent=TR('Trimite pe WhatsApp');
  $('cmSend').addEventListener('click',function(){var tx=$('cmTx').value.trim();if(!tx){toast(TR('Scrie mai întâi mesajul'));return}
-  var v=ver(),meta='Notis '+(v?v+' · ':'')+'web '+NOTIS_WEB_REL+' · '+NOTIS_TIER+' · '+NL,body=tx+'\n\n—\n'+meta,subj='Notis – '+TR('mesaj pentru creator');
-  var mt='mailto:'+CREATOR_CONTACT+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body),gone=false,nb=$('cmNo');nb.style.display='none';
-  var mark=function(){gone=true};window.addEventListener('blur',mark,{once:true});document.addEventListener('visibilitychange',mark,{once:true});
-  var noMail=function(){nb.innerHTML=esc(TR('Nu s-a deschis nicio aplicație de email. Scrie-ne la:'))+' <b class="ux" style="user-select:all">'+esc(CREATOR_CONTACT)+'</b>'+(CREATOR_CONTACT?' <button type="button" class="btn" id="cmCp">'+esc(TR('Copiază'))+'</button>':'');nb.style.display='block';
-   var cp=$('cmCp');if(cp)cp.onclick=function(){try{navigator.clipboard.writeText(CREATOR_CONTACT).then(function(){toast(TR('Copiat'))})}catch(_){}}};
-  if(!CREATOR_CONTACT){noMail();return}
-  try{location.href=mt}catch(_){noMail();return}
-  setTimeout(function(){if(!gone&&!document.hidden)noMail()},1500)});
+  var n=window.notisWaNum?notisWaNum():'';if(!n){toast(TR('Numărul de WhatsApp nu e setat încă. Se pune în meniul creator.'));return}
+  var v=ver(),meta='Notis '+(v?v+' · ':'')+'web '+NOTIS_WEB_REL+' · '+NOTIS_TIER+' · '+NL,body=tx+'\n\n—\n'+meta;
+  if(window.notisWaOpen)notisWaOpen(body,n)});
  /* ---- Versiune: badge + „fă update acum” + update automat. Shell-ul se compară cu versiunea instalată, nu cu NOTIS_WEB_REL. ---- */
  var vb=$('sVer'),vv=$('sVerV'),apkN=null,webN=0;$('sVerL').textContent=TR('Versiune');
  var up=document.createElement('div');up.id='sVerUp';
