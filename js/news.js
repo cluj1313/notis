@@ -11,11 +11,13 @@ var NEWS_URL='https://cluj1313.github.io/notis-news/creator.json';
    var go=function(){ack(id);var A=get(KB,[]).filter(function(m){return String(m.id||m.date||'')!==id});put(KB,A);render()};
    if(typeof ask==='function')ask(TR('Ștergi mesajul?'),go);else if(confirm(TR('Ștergi mesajul?')))go()})}}
  function ackOf(){return get(KO,[]);}
- function ack(id){id=String(id||'');if(!id)return;var A=ackOf();if(A.indexOf(id)<0){A.push(id);put(KO,A.slice(-80));}}
+ function tellSeen(id){if(!nat||!N.newsSeen||!id)return;try{N.newsSeen(String(id))}catch(_){}}
+ function ack(id){id=String(id||'');if(!id)return;var A=ackOf();if(A.indexOf(id)<0){A.push(id);put(KO,A.slice(-80));}tellSeen(id)}
+ function clearRead(){if(!nat||!N.newsSeen)return;var A=ackOf();get(KB,[]).forEach(function(m){if(m&&m.id&&A.indexOf(m.id)>=0)tellSeen(m.id)});get(KS,[]).forEach(function(id){if(A.indexOf(id)>=0)tellSeen(id)})}
  function unread(){var A=ackOf();return get(KB,[]).filter(function(m){return m&&m.id&&!dropAsk(m)&&A.indexOf(m.id)<0});}
  function primeAck(){if(localStorage.getItem(KO)!=null)return;var B=get(KB,[]).filter(function(m){return m&&m.id&&!dropAsk(m)});if(!B.length)return;var keep=B.slice(-3).map(function(m){return m.id});put(KO,B.map(function(m){return m.id}).filter(function(id){return keep.indexOf(id)<0}));}
  function card(list){if(!list||!list.length||document.getElementById('nwOb'))return;var old=document.getElementById('nwCard');if(old)old.remove();var m=list[0],x=loc(m),n=list.length,c=document.createElement('div');c.id='nwCard';c.innerHTML='<div class="nwh">'+esc(TR('Mesaj nou de la creator'))+(n>1?' · 1/'+n:'')+'</div><div class="ux" style="font-weight:400">'+esc(x.t)+'</div><div class="ux" style="font-size:13px;opacity:.85;white-space:pre-wrap">'+esc(x.b)+'</div><button type="button" class="nwx" aria-label="x">×</button>';
-  c.querySelector('.nwx').onclick=function(){ack(m.id);c.remove();if(list.length>1)card(list.slice(1))};document.body.appendChild(c)}
+  c.querySelector('.nwx').onclick=function(){ack(m.id);c.remove();if(list.length>1)card(list.slice(1));else clearRead()};document.body.appendChild(c)}
  function showUnread(){if(document.getElementById('nwCard')||document.getElementById('nwOb'))return;primeAck();var u=unread();if(u.length)card(u.slice().reverse())}
  function poll(){if(!get(K,false))return;fetch(NEWS_URL+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var a=(j&&j.messages)||[],S=get(KS,[]),B=get(KB,[]),first=!get('ns_newsPrimed',false),fresh=[];
   a.forEach(function(m){if(!m||!m.id||S.indexOf(m.id)>=0)return;S.push(m.id);if(dropAsk(m))return;B.push(m);if(!first)fresh.push(m);if(nat&&N.newsSeen)try{N.newsSeen(String(m.id))}catch(_){}});
@@ -35,6 +37,6 @@ var NEWS_URL='https://cluj1313.github.io/notis-news/creator.json';
   var t0=Date.now();(function wait(){var cf=$('cfModal');if(Date.now()-t0<1800||(cf&&cf.classList.contains('show'))||document.querySelector('#nwOb')){if(!document.querySelector('#nwOb'))setTimeout(wait,500);return}
    var o=document.createElement('div');o.id='nwOb';o.innerHTML='<div class="obc"><div class="obh">📣 '+esc(TR('Mesaje de la creator'))+'</div><div class="obt">'+esc(TR('Din când în când creatorul aplicației trimite anunțuri scurte: noutăți, sfaturi și actualizări. Le poți opri aici sau oricând din Setări.'))+'</div><label class="obk"><input type="checkbox" id="obOn"'+(get(K,true)?' checked':'')+'> <span>'+esc(TR('Doresc să primesc mesaje de la creator'))+'</span></label><button type="button" id="obGo">'+esc(TR('Continuă'))+'</button></div>';
    document.body.appendChild(o);$('obGo').onclick=function(){var v=$('obOn').checked;put(K,v);cb.checked=v;if(nat)try{N.newsSet(v,NL)}catch(_){}put('ns_newsOb',true);try{localStorage.removeItem('ns_newsObPend')}catch(_){}o.remove();if(v)poll()}})()})();
- render();showUnread();setTimeout(poll,2500);document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
+ render();showUnread();clearRead();setTimeout(poll,2500);document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
 })();
 
