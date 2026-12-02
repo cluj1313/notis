@@ -218,7 +218,7 @@
    '#modal .secb:has(#fVoices) #sRate{flex:1;width:auto;min-width:70px}'+
    '#modal .secb:has(#fVoices) .field:has(#sTest){grid-column:2;width:auto}'+
    '#modal .secb:has(#fVoices) .field:has(#sTest) .btn{padding:8px 14px;min-height:40px;font-size:15px}'+
-   '#abReset{display:inline-flex!important;align-self:flex-start;width:auto;box-sizing:border-box;margin:2px 0 8px;padding:1px 8px;border:0!important;border-radius:6px;background:#d32f2f!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-family:"Oswald",Roboto,"Segoe UI",system-ui,sans-serif!important;font-size:14.5px!important;font-weight:500!important;letter-spacing:.08em!important;line-height:1.25!important;text-transform:uppercase!important;cursor:pointer}#secAbout{flex-wrap:wrap!important}'+
+   '#abReset{display:inline-flex!important;align-self:flex-start;width:auto;box-sizing:border-box;margin:2px 0 8px;padding:1px 8px;border:0!important;border-radius:6px;background:#d32f2f!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-family:Roboto,"Segoe UI",system-ui,sans-serif!important;font-size:17px!important;font-weight:400!important;letter-spacing:0!important;line-height:1.35!important;text-transform:none!important;cursor:pointer}#secAbout{flex-wrap:wrap!important}'+
    '#modal .sect.open+.secb,#modal #secAbout.open+#abReset+.secb{border:1.5px solid var(--cyan);border-radius:16px;padding:4px;margin:4px 0 10px}'+
    '.setbox,#ulkMethBox,#bkGrp .ssec.open+.ssecb{border:1.5px solid var(--cyan);border-radius:14px;padding:8px;margin:3px 0 0}'+
    '#ulkWhenBox{margin:0!important;padding:8px!important}#sVerUp input{pointer-events:auto;position:relative;z-index:2}'+
@@ -268,13 +268,14 @@
  var field=$('sLang')&&$('sLang').parentNode;
  if(field&&!$('langPhone')){var lb=document.createElement('button');lb.type='button';lb.id='langPhone';lb.textContent='Limba telefonului';field.appendChild(lb);
   lb.onclick=function(){if(window.notisLangAsk)notisLangAsk('auto')}}
- window.notisResetAsk=function(){var m=$('cfModal');if(!m)return;var tx=m.querySelector('.cftxt'),ok=$('cfOk'),no=$('cfNo');var t0=tx.textContent,o0=ok.textContent,n0=no.textContent,d0=no.style.display;m.style.zIndex='80';
+ window.notisResetAsk=function(){var m=$('cfModal');if(!m)return;var tx=m.querySelector('.cftxt'),ok=$('cfOk'),no=$('cfNo');var t0=tx.textContent,o0=ok.textContent,n0=no.textContent,d0=no.style.display,step=0,arm=0;m.style.zIndex='80';
  function restore(){tx.textContent=t0;ok.textContent=o0;no.textContent=n0;no.style.display=d0;m.style.zIndex='';jvClose('cfModal')}
- tx.textContent='Fac un backup. Limba, tema și fontul revin ca la început. Datele rămân și le poți pune înapoi din Backup.';ok.textContent='RESET';no.textContent='Anulează';no.style.display='';
- ok.onclick=function(){tx.textContent='Sigur ai vrut să dai RESET?';ok.textContent='Da';no.textContent='Nu';no.style.display='';
-  ok.onclick=function(){try{if(typeof bkCreate==='function')bkCreate()}catch(_){}try{localStorage.removeItem('notis_lang')}catch(_){}try{LS.set('ns_theme','color');LS.set('ns_font','oslight');LS.set('ns_txc','');LS.set('ns_thshade',0);LS.set('ns_bg','none');LS.set('ns_relock','session')}catch(_){}tx.textContent='Gata. Backup salvat. Setările sunt ca la început. Datele tale sunt aici.';ok.textContent='OK';no.style.display='none';ok.onclick=function(){location.reload()}};
-  no.onclick=restore};
- no.onclick=restore;m.classList.add('show')};
+ function finish(){try{localStorage.removeItem('notis_lang')}catch(_){}try{LS.set('ns_theme','color');LS.set('ns_font','oslight');LS.set('ns_txc','');LS.set('ns_thshade',0);LS.set('ns_bg','none');LS.set('ns_relock','session')}catch(_){}tx.textContent=TR('Gata. Backup salvat. Setările sunt ca la început. Datele tale sunt aici.');ok.textContent='OK';no.style.display='none';ok.onclick=function(){location.reload()}}
+ tx.textContent=TR('Fac un backup. Limba, tema și fontul revin ca la început. Datele rămân și le poți pune înapoi din Backup.');ok.textContent='RESET';no.textContent=TR('Anulează');no.style.display='';
+ ok.onclick=function(e){if(e){e.preventDefault();e.stopPropagation()}if(Date.now()<arm)return;if(step===0){step=1;arm=Date.now()+700;tx.textContent=TR('Sigur ai vrut să dai RESET?');ok.textContent=TR('Da');no.textContent=TR('Nu');return}
+  arm=Date.now()+999999;ok.disabled=true;var after=function(id){try{if(id)localStorage.setItem('ns_reset_bk',id);localStorage.setItem('ns_reset_offer','1')}catch(_){}finish()};
+  if(typeof abNow==='function')abNow('reset').then(function(rec){after(rec&&rec.id)}).catch(function(){after('')});else after('')};
+ no.onclick=function(e){if(e){e.preventDefault();e.stopPropagation()}restore()};m.classList.add('show')};
  window.notisTopOk=function(kind){if(kind!=='crm'&&kind!=='util')return true;try{if(localStorage.getItem('ns_crsec')||localStorage.getItem('ns_top')==='1')return true}catch(_){}var t=0;try{t=+localStorage.getItem('ns_top_at')||0}catch(_){}if(!t){try{localStorage.setItem('ns_top_at',String(Date.now()))}catch(_){}return true}return Date.now()-t<90*86400000};
  window.notisTopAsk=function(){var m=$('cfModal');if(!m)return;var tx=m.querySelector('.cftxt'),ok=$('cfOk'),no=$('cfNo');var t0=tx.textContent,o0=ok.textContent,n0=no.textContent;m.style.zIndex='80';
  function restore(){tx.textContent=t0;ok.textContent=o0;no.textContent=n0;m.style.zIndex='';jvClose('cfModal')}

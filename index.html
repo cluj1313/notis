@@ -1341,7 +1341,7 @@ body.ndmode #ndDone{display:grid!important}
  <div class="field"><label for="sNewsSize">Mărime text știri <span class="val" id="vNewsSize"></span></label><input type="range" id="sNewsSize" min="80" max="160" step="5"><div class="hint" id="newsSizePrev" style="font-size:calc(14px*var(--ns,1));color:#9eb8cc;--ns:1">Exemplu titlu de știre AI</div></div>
 </div>
  <div class="sec">Backup</div>
- <div id="bkGrp"><div class="ssec" id="bkSubM" role="button" tabindex="0" aria-expanded="false"><span>Backup manual</span><i class="sparr"></i></div><div class="ssecb">
+ <div id="bkGrp"><div class="ssec off" id="bkSubR" role="button" tabindex="0" aria-expanded="false"><span>Refă backup după RESET</span><i class="sparr"></i></div><div class="ssecb"><div class="field"><div class="hint">Copia făcută chiar înainte de RESET. Dacă nu o folosești acum, rămâne la Backup automat.</div><button type="button" class="btn" id="bkResetGo">Refă acum</button></div></div><div class="ssec" id="bkSubM" role="button" tabindex="0" aria-expanded="false"><span>Backup manual</span><i class="sparr"></i></div><div class="ssecb">
  <div class="field">
   <div class="prow" style="margin-bottom:8px"><button type="button" class="btn" id="bBkSave">Salvează backup</button><button type="button" class="btn" id="bBkImport">Importă fișier</button><button type="button" class="btn" id="bJvImport">Importă din Jarvis</button><input type="file" id="bBkFile" accept="application/json,.json" hidden></div>
   <div class="hint">Salvează pe telefon notițele, taburile de notițe și setările vocii. Poți restaura un backup vechi sau îl poți trimite ca fișier .json.</div>
@@ -2894,7 +2894,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=377;
+window.NOTIS_SHELL=378;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
