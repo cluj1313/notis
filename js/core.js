@@ -1617,7 +1617,7 @@ var pinSt=null;
 /* v275: one unlock method, chosen in Setări. The screen shows only that method. */
 function ulkMode(){var m=LS.get('ns_unlock','');if(m==='pin'||m==='bio'||m==='pat')return m;return 'pin'}
 function ulkSet(m){if(m!=='pin'&&m!=='bio'&&m!=='pat')m='pin';LS.set('ns_unlock',m);try{localStorage.setItem('ns_bio',m==='bio'?'1':'0')}catch(_){}var c=$('bioOn');if(c)c.checked=m==='bio';return m}
-function ulkSession(){return LS.get('ns_relock','')==='session'}
+function ulkSession(){return LS.get('ns_relock','session')!=='exit'}
 window.ulkMode=ulkMode;window.ulkSet=ulkSet;window.ulkSession=ulkSession;
 function patHas(){return !!LS.get('ns_pat',null)}
 function patClear(){try{localStorage.removeItem((typeof PFX==='string'?PFX:'')+'ns_pat');localStorage.removeItem((typeof PFX==='string'?PFX:'')+'ns_patw')}catch(_){}window._patKey=null}
