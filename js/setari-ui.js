@@ -17,6 +17,8 @@
   var set=function(o){h.classList.toggle('open',o);h.setAttribute('aria-expanded',o?'true':'false')};set(!!st[i]);
   var tg=function(){var o=!h.classList.contains('open');set(o);st[i]=o?1:0;try{localStorage.setItem('nt_secopen',JSON.stringify(st))}catch(e){}};
   h.addEventListener('click',tg);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}})});
+ var ab=document.getElementById('secAbout');
+ if(ab&&!document.getElementById('abReset')){var rb=document.createElement('button');rb.type='button';rb.id='abReset';rb.textContent='RESET';rb.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(window.notisResetAsk)notisResetAsk()});ab.appendChild(rb)}
  var sh=document.getElementById('secShare');if(sh){sh.classList.add('open');sh.setAttribute('aria-expanded','true')}
  var css=document.createElement('style');css.textContent='#modal .sect{cursor:pointer;display:flex;align-items:center;justify-content:space-between;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;padding-bottom:4px}'+
   '#modal .sect::after{content:none;display:none}'+

@@ -2032,6 +2032,7 @@ function nHlApply(q){nHlClear();var qs=nFold(q).trim().split(/\s+/).filter(Boole
 window.addEventListener('resize',function(){if(nHlM.length)nHlClear()});
 $('noteTabs').addEventListener('click',function(e){if(Date.now()-(window.__tRDT||0)<500){e.preventDefault();e.stopPropagation();return}var b=e.target.closest('.ntab');if(!b)return;if(draftId)draftFinish();
  if(b.classList.contains('nadd1')){jvPrompt(TR('Tab nou'),'',function(nm){var t={id:ntUid(),name:nm};noteTabs.push(t);noteTab=t.id;saveNotes();renderNotes()});return}
+ var ntPick=findNT(b.dataset.id);if(ntPick&&window.notisTopOk&&!notisTopOk(ntPick.kind)){if(window.notisTopAsk)notisTopAsk();return}
  if(nFolder||fdHist)fdGo('');noteTab=b.dataset.id;saveNotes();renderNotes()});
 /* v22: horizontal swipe on the list switches tabs */
 function ntChipShow(){var c=document.querySelector('#noteTabs .ntab.on');if(c)try{/* v162: horizontal only — scrollIntoView also scrolled the page up, undoing the Medicamente centre-on-today */var sc=c.parentElement;while(sc&&sc.scrollWidth<=sc.clientWidth+1)sc=sc.parentElement;if(sc&&sc!==document.body&&sc!==document.documentElement){var q=c.getBoundingClientRect(),w=sc.getBoundingClientRect();if(q.left<w.left)sc.scrollLeft-=w.left-q.left;else if(q.right>w.right)sc.scrollLeft+=q.right-w.right}}catch(_){}}

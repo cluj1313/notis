@@ -218,7 +218,7 @@
    '#modal .secb:has(#fVoices) #sRate{flex:1;width:auto;min-width:70px}'+
    '#modal .secb:has(#fVoices) .field:has(#sTest){grid-column:2;width:auto}'+
    '#modal .secb:has(#fVoices) .field:has(#sTest) .btn{padding:8px 14px;min-height:40px;font-size:15px}'+
-   '#abReset{display:inline-flex!important;align-items:center;justify-content:center;margin:6px 0 12px;padding:7px 18px;border:0;border-radius:999px;background:#d32f2f;color:#fff;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.14em;cursor:pointer}#modal #secAbout.open+#abReset+.secb{display:block!important}'+
+   '#abReset{display:flex!important;flex:1 0 100%;align-items:center;justify-content:center;box-sizing:border-box;margin:8px 0 2px;padding:8px 18px;border:0;border-radius:999px;background:#d32f2f;color:#fff;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.14em;cursor:pointer}#secAbout{flex-wrap:wrap!important}'+
    '#langPhone{display:inline-flex;margin:8px 0 2px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}'+
    '#biBox,#buyPill{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.45)}'+
    '#biBox .bic,#buyPill .bic{width:min(420px,100%);background:#fff;color:#1b2733;border-radius:18px;padding:16px 16px 14px;font-family:Roboto,system-ui,sans-serif}'+
@@ -259,21 +259,23 @@
 (function(){
  function paid(){try{var q=JSON.parse(localStorage.getItem('ns_super')||'null');if(q&&(!q.exp||q.exp>Date.now()))return true}catch(_){}try{if(localStorage.getItem('ns_crsec'))return true}catch(_){}return false}
  function box(id,html){var old=document.getElementById(id);if(old)old.remove();var d=document.createElement('div');d.id=id;d.innerHTML='<div class="bic">'+html+'</div>';document.body.appendChild(d);return d}
- function offer(){if(document.getElementById('buyPill'))return;var d=box('buyPill','<p>Poți folosi aplicația gratis. Dacă vrei toate funcțiile de acum și toate actualizările de acum înainte, achiziționează <b>ONE TIME ONLY</b>: 50 lei · 11 $ · 3 700 Ft.</p><p class="en">You can use the app for free. For every feature now and every future update, buy once: 50 lei · $11 · 3,700 Ft. Google Play shows the price in your country\'s currency.</p><div class="bir"><button type="button" class="no" id="buyNo">Închide</button></div>');d.querySelector('#buyNo').onclick=function(){d.remove()}}
+ function offer(){if(document.getElementById('buyPill'))return;var d=box('buyPill','<p>Aplicația rămâne gratis.</p><p><b>ONE TIME ONLY</b><br>50 lei · 11 $ · 3 700 Ft</p><p class="en">All current features and future updates, once. Google Play shows your currency.</p><div class="bir"><button type="button" class="no" id="buyNo">Închide</button></div>');d.querySelector('#buyNo').onclick=function(){d.remove()}}
  window.notisPaid=paid;window.notisOffer=offer;
  document.addEventListener('click',function(e){if(paid())return;var b=e.target.closest&&e.target.closest('.pwadd,[data-m="complete"],[data-c="add"]');if(!b)return;e.preventDefault();e.stopPropagation();offer()},true);
  var field=$('sLang')&&$('sLang').parentNode;
  if(field&&!$('langPhone')){var lb=document.createElement('button');lb.type='button';lb.id='langPhone';lb.textContent='Limba telefonului';field.appendChild(lb);
   lb.onclick=function(){var d=box('biBox','<p>Se schimbă doar limba, la limba telefonului. Restul rămâne.</p><p class="en">Only the language changes, back to the phone language. Everything else stays.</p><div class="bir"><button type="button" class="go" id="lgGo">OK</button><button type="button" class="no" id="lgNo">Anulează / Cancel</button></div>');
    d.querySelector('#lgNo').onclick=function(){d.remove()};d.querySelector('#lgGo').onclick=function(){try{localStorage.removeItem('notis_lang')}catch(_){}location.reload()}}}
- window.notisResetAsk=function(){var d=box('biBox','<p>Înainte de reset fac un backup automat. Limba, tema și fontul revin ca la început. Datele tale rămân în aplicație, iar backup-ul îl poți pune înapoi din Backup.</p><p class="en">Before reset I save a backup. Language, theme and font go back to the start. Your data stays in the app. You can restore the backup from Backup.</p><div class="bir"><button type="button" class="go" id="rsGo">RESET</button><button type="button" class="no" id="rsNo">Anulează / Cancel</button></div>');
-  d.querySelector('#rsNo').onclick=function(){d.remove()};
-  d.querySelector('#rsGo').onclick=function(){try{if(typeof bkCreate==='function')bkCreate()}catch(_){}
-   try{localStorage.removeItem('notis_lang')}catch(_){}
-   try{LS.set('ns_theme','color');LS.set('ns_font','oslight');LS.set('ns_txc','');LS.set('ns_thshade',0);LS.set('ns_bg','none');LS.set('ns_relock','session')}catch(_){}
-   var done=box('biBox','<p>Gata. Backup-ul este salvat. Setările sunt ca la început, iar datele tale sunt în continuare aici. Dacă vrei varianta dinainte, o pui înapoi din Backup.</p><p class="en">Done. The backup is saved. Settings are back to the start and your data is still here. You can restore the earlier version from Backup.</p><div class="bir"><button type="button" class="go" id="rsOk">OK</button></div>');
-   done.querySelector('#rsOk').onclick=function(){location.reload()}}}
- setTimeout(function(){var ab=document.getElementById('secAbout');if(!ab||document.getElementById('abReset'))return;var rb=document.createElement('button');rb.type='button';rb.id='abReset';rb.textContent='RESET';rb.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();notisResetAsk()});ab.parentNode.insertBefore(rb,ab.nextSibling)},0);
+ window.notisResetAsk=function(){var m=$('cfModal');if(!m)return;var tx=m.querySelector('.cftxt'),ok=$('cfOk'),no=$('cfNo');var t0=tx.textContent,o0=ok.textContent,n0=no.textContent,d0=no.style.display;m.style.zIndex='80';
+ function restore(){tx.textContent=t0;ok.textContent=o0;no.textContent=n0;no.style.display=d0;m.style.zIndex='';jvClose('cfModal')}
+ tx.textContent='Fac un backup. Limba, tema și fontul revin ca la început. Datele rămân și le poți pune înapoi din Backup.';ok.textContent='RESET';no.textContent='Anulează';no.style.display='';
+ ok.onclick=function(){try{if(typeof bkCreate==='function')bkCreate()}catch(_){}try{localStorage.removeItem('notis_lang')}catch(_){}try{LS.set('ns_theme','color');LS.set('ns_font','oslight');LS.set('ns_txc','');LS.set('ns_thshade',0);LS.set('ns_bg','none');LS.set('ns_relock','session')}catch(_){}tx.textContent='Gata. Backup salvat. Setările sunt ca la început. Datele tale sunt aici.';ok.textContent='OK';no.style.display='none';ok.onclick=function(){location.reload()}};
+ no.onclick=restore;m.classList.add('show')};
+ window.notisTopOk=function(kind){if(kind!=='crm'&&kind!=='util')return true;try{if(localStorage.getItem('ns_crsec')||localStorage.getItem('ns_top')==='1')return true}catch(_){}var t=0;try{t=+localStorage.getItem('ns_top_at')||0}catch(_){}if(!t){try{localStorage.setItem('ns_top_at',String(Date.now()))}catch(_){}return true}return Date.now()-t<90*86400000};
+ window.notisTopAsk=function(){var m=$('cfModal');if(!m)return;var tx=m.querySelector('.cftxt'),ok=$('cfOk'),no=$('cfNo');var t0=tx.textContent,o0=ok.textContent,n0=no.textContent;m.style.zIndex='80';
+ function restore(){tx.textContent=t0;ok.textContent=o0;no.textContent=n0;m.style.zIndex='';jvClose('cfModal')}
+ tx.textContent='CRM și Plățile au fost gratis 3 luni. Le păstrezi o singură dată: 200 lei · 40 $ · 13 815 Ft. Înainte poți salva un backup. Datele rămân pe telefon, dar părțile acestea se închid până la plată.';ok.textContent='Salvează backup';no.textContent='Închide';
+ ok.onclick=function(){try{if(typeof bkCreate==='function')bkCreate()}catch(_){}restore()};no.onclick=restore;m.classList.add('show')};
 })();
 try{renderNotes()}catch(_){}
 
