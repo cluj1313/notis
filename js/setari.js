@@ -218,7 +218,7 @@
    '#modal .secb:has(#fVoices) #sRate{flex:1;width:auto;min-width:70px}'+
    '#modal .secb:has(#fVoices) .field:has(#sTest){grid-column:2;width:auto}'+
    '#modal .secb:has(#fVoices) .field:has(#sTest) .btn{padding:8px 14px;min-height:40px;font-size:15px}'+
-   '#abReset{display:flex!important;flex:1 0 100%;align-items:center;justify-content:center;box-sizing:border-box;margin:8px 0 2px;padding:10px 18px;border:0!important;border-radius:999px;background:#d32f2f!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-family:inherit;font-size:14px!important;font-weight:800!important;letter-spacing:.12em;cursor:pointer}#secAbout{flex-wrap:wrap!important}'+
+   '#abReset{display:inline-flex!important;flex:0 0 auto;align-self:flex-start;width:auto;box-sizing:border-box;margin:4px 0 2px;padding:0 2px;border:0!important;border-radius:999px;background:#d32f2f!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-family:"Oswald",Roboto,"Segoe UI",system-ui,sans-serif!important;font-size:14.5px!important;font-weight:500!important;letter-spacing:.08em!important;line-height:1.25!important;text-transform:uppercase!important;cursor:pointer}#secAbout{flex-wrap:wrap!important}'+
    '#langPhone{display:inline-flex;margin:8px 0 2px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}'+
    '#biBox,#buyPill{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.45)}'+
    '#biBox .bic,#buyPill .bic{width:min(420px,100%);background:#fff;color:#1b2733;border-radius:18px;padding:16px 16px 14px;font-family:Roboto,system-ui,sans-serif}'+

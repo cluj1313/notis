@@ -279,8 +279,9 @@ ul.tasks{list-style:none;margin:0;padding:0}
 .bkrow .bkacts .btn{padding:5px 10px;font-size:12.5px}
 .bkempty{color:var(--mut);font-size:13px;padding:2px 0}
 #sLangQ{width:100%;margin:0 0 8px;box-sizing:border-box}
-#sLangList{max-height:280px;overflow:auto;display:flex;flex-direction:column;gap:6px}
-.langb{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:15px}
+#sLangList{max-height:320px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.langb{display:block;width:100%;text-align:left;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.langb.wide,.langb.on.wide{grid-column:1 / -1}
 .langb.on{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
 [dir=rtl] .ntop{direction:ltr}[dir=rtl] .ntop input,[dir=rtl] .ntop .nsbox{direction:rtl}
 #sLang[size]{height:auto;padding:4px}
@@ -2893,7 +2894,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=374;
+window.NOTIS_SHELL=375;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
