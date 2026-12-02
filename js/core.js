@@ -2875,8 +2875,8 @@ function cropEdit1(file,idx,tot){try{var ae=document.activeElement;if(ae&&ae.blu
  var sk=$('cropSkip');if(sk){sk.hidden=!(tot>1);sk.setAttribute('aria-label',TR('Șterge din selecție'));sk.onclick=function(){close(null)}}
  $('cropRot').onclick=function(){rot=(rot+90)%360;used=false;reset()};$('cropNo').onclick=function(){close(null)};var busy=false;$('cropOk').onclick=function(){if(busy)return;busy=true;ov.classList.add('ld');/* v211: paint the busy state before the heavy draw/encode */new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,16)})}).then(out).then(function(b){busy=false;if(!b||b.size<200){ov.classList.remove('ld');toast(TR('Nu am putut decupa poza'));return}close(b)},function(){busy=false;ov.classList.remove('ld');toast(TR('Nu am putut decupa poza'))})}})}
 var jvBtn=$('bJvImport');if(jvBtn)jvBtn.onclick=function(){nsImportJarvis();nsRenderJv()};
-$('nsImpGo').onclick=function(){if(!nsImportJarvis()){toast(TR('Alege fișierul de backup Jarvis (.json)'));$('bBkFile').value='';$('bBkFile').click()}};
-$('nsImpX').onclick=function(){try{localStorage.setItem('ns_impban','off')}catch(_){}nsBanner()};
+var nsGo=$('nsImpGo'),nsX=$('nsImpX');if(nsGo)nsGo.onclick=function(){if(!nsImportJarvis()){toast(TR('Alege fișierul de backup Jarvis (.json)'));$('bBkFile').value='';$('bBkFile').click()}};
+if(nsX)nsX.onclick=function(){try{localStorage.setItem('ns_impban','off')}catch(_){}nsBanner()};
 (function(){var orig=$('bBkFile').onchange;$('bBkFile').onchange=function(){var self=this,f=this.files&&this.files[0];if(!f)return;var r=new FileReader();
  r.onload=function(){var s=null;try{s=nsFromData(JSON.parse(r.result))}catch(_){}
   if(s){var n=nsMerge(s);try{localStorage.setItem('ns_impban','off')}catch(_){}nsBanner();nsMsg(n,s.notes.length||0);return}orig.call(self)};r.readAsText(f)}})();

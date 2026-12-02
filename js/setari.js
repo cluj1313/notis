@@ -34,7 +34,7 @@
  var EX=[['util','ut','Plăți','#5fd38d'],['med','med','Medicamente','#ff8a65'],['crm','crm','CRM','#f5d76e'],['task','tk','Sarcini','#8fd3ff']];
  var lib=$('tbLib'),uU=$('tbUser'),uE=$('tbEx'),unl=false;
  function pinGet(){var p=LS.get('ns_libpin',null);return p&&p.ct?p:null}
- function locked(){return false}
+ function locked(){return !!pinGet()&&!unl}
  function row(t,ex){var on=t?!t.off:false,id=t?t.id:'x:'+ex[0];return '<li class="tbr'+(on?'':' off')+'" data-id="'+esc(id)+'"'+((t&&t.color)||ex?' style="--tc:'+esc((t&&t.color)||ex[3])+'"':'')+'><span class="tbh" aria-label="'+esc(TR('Mută'))+'">≡</span><span class="tbd"></span><span class="tbn ux">'+esc(t?t.name:TR(ex[2]))+'</span>'+((t&&t.kind)||ex?'<button type="button" class="lk tbpc">('+esc(TR('precreate'))+'*)</button>':'')+(t&&isUrgTab(t)?'<button type="button" class="tbui" data-ui="1" aria-label="'+esc(TR('Iconiță urgență'))+'">'+esc(LS.get('ns_urgico','🚨'))+'</button>':'')+'<input type="checkbox"'+(on?' checked':'')+' aria-label="'+esc(TR('Arată pe pagina principală'))+'"></li>'}
  function render(){lib.classList.toggle('lkd',locked());var p=pinGet();$('tbLockS').textContent=p?(unl?TR('deblocată'):TR('protejată cu PIN')):TR('fără PIN');
   if(locked()){uU.innerHTML='';uE.innerHTML='';return}
