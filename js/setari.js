@@ -183,6 +183,7 @@
   if($('sVer'))abB.appendChild($('sVer'));if($('sVerUp'))abB.appendChild($('sVerUp'));
   [].forEach.call(abB.querySelectorAll('.sec'),function(s){s.classList.remove('sec')});
   put([app,appB]);put(bAspect);put(bTabs);put(bLimba);put(bVoce);put(bAlarm);put([uSec,uBox]);put(bBackup);put(bWidget);put([sc,scB]);put([sh,shB]);put([ab,abB]);
+  if(!document.getElementById('abReset')){var rb=document.createElement('button');rb.type='button';rb.id='abReset';rb.textContent='RESET';abB.insertBefore(rb,abB.firstChild);rb.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();notisResetAsk()})}
   var ns=card.querySelector('.nsx');if(ns)anchor.parentNode.insertBefore(ns,anchor);
   try{localStorage.removeItem('nt_secopen')}catch(_){}
   paintU();
@@ -217,7 +218,19 @@
    '#modal .secb:has(#fVoices) .field:has(#sRate) .hint{display:none!important}'+
    '#modal .secb:has(#fVoices) #sRate{flex:1;width:auto;min-width:70px}'+
    '#modal .secb:has(#fVoices) .field:has(#sTest){grid-column:2;width:auto}'+
-   '#modal .secb:has(#fVoices) .field:has(#sTest) .btn{padding:8px 14px;min-height:40px;font-size:15px}';
+   '#modal .secb:has(#fVoices) .field:has(#sTest) .btn{padding:8px 14px;min-height:40px;font-size:15px}'+
+   '#abReset{display:inline-flex;align-items:center;justify-content:center;margin:10px 0 14px;padding:7px 18px;border:0;border-radius:999px;background:#d32f2f;color:#fff;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.14em;cursor:pointer}'+
+   '#langPhone{display:inline-flex;margin:8px 0 2px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}'+
+   '#biBox,#buyPill{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.45)}'+
+   '#biBox .bic,#buyPill .bic{width:min(420px,100%);background:#fff;color:#1b2733;border-radius:18px;padding:16px 16px 14px;font-family:Roboto,system-ui,sans-serif}'+
+   '#biBox p,#buyPill p{margin:0 0 8px;font-size:15px;line-height:1.35}'+
+   '#biBox .en,#buyPill .en{opacity:.72;font-size:13px}'+
+   '#buyPill .one{font-size:13px;font-weight:800;letter-spacing:.08em;color:#d32f2f;margin-bottom:6px}'+
+   '#buyPill .pr{font-size:22px;font-weight:800;margin:0 0 8px}'+
+   '#biBox .bir,#buyPill .bir{display:flex;gap:8px;margin-top:12px}'+
+   '#biBox button,#buyPill button{flex:1;min-height:42px;border-radius:999px;border:0;font:inherit;font-size:14px;font-weight:700;cursor:pointer}'+
+   '#biBox .go,#buyPill .go{background:#d32f2f;color:#fff}'+
+   '#biBox .no,#buyPill .no{background:#e6e8ec;color:#1b2733}';
   document.head.appendChild(css);
   var fl=$('fFont')&&$('fFont').querySelector('label');if(fl)fl.textContent=TR('Font meniuri');
   var hint=$('tbHint');if(hint)hint.textContent=TR('Trage de ≡ ca să schimbi ordinea.');
@@ -243,6 +256,24 @@
   function draw(){var host=$('ulkAskP');host.hidden=false;host.innerHTML='';var msg=$('ulkAskH');msg.textContent=TR('Desenează modelul, câte puncte vrei. Apoi încă o dată, la fel.');var box=document.createElement('div');host.appendChild(box);var one='',board=patBoard(box,{onBad:function(m){msg.textContent=m},onDone:function(seq){if(!one){one=seq;msg.textContent=TR('Desenează din nou, la fel.');board.clear();return}if(seq!==one){one='';msg.textContent=TR('Nu se potrivește. Începe din nou.');board.clear();return}msg.textContent='…';patSave(seq).then(function(){ulkSet('pat');done()}).catch(function(){msg.textContent=TR('Nu s-a putut salva modelul')})}})}
   $('ulkAskB').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var m=b.dataset.m;if(m==='bio'&&!bioOk()){$('ulkAskH').textContent=TR('Amprenta merge în aplicația Notis pentru Android.');return}if(m==='pat'){draw();return}ulkSet(m);done()})}
  setTimeout(ulkAsk,700);
+})();
+(function(){
+ function paid(){try{var q=JSON.parse(localStorage.getItem('ns_super')||'null');if(q&&(!q.exp||q.exp>Date.now()))return true}catch(_){}try{if(localStorage.getItem('ns_crsec'))return true}catch(_){}return false}
+ function box(id,html){var old=document.getElementById(id);if(old)old.remove();var d=document.createElement('div');d.id=id;d.innerHTML='<div class="bic">'+html+'</div>';document.body.appendChild(d);return d}
+ function offer(){if(document.getElementById('buyPill'))return;var d=box('buyPill','<div class="one">ONE TIME ONLY</div><p class="pr">11 $ · 50 lei</p><p>Dacă vrei să activezi această opțiune și toate opțiunile de acum și cele viitoare, o cumperi o singură dată. După aceea rămân gratis.</p><p class="en">Buy once, in Google Play, in your country\'s currency. This option and every current and future option stay free after that.</p><div class="bir"><button type="button" class="no" id="buyNo">Închide</button></div>');d.querySelector('#buyNo').onclick=function(){d.remove()}}
+ window.notisPaid=paid;window.notisOffer=offer;
+ document.addEventListener('click',function(e){if(paid())return;var b=e.target.closest&&e.target.closest('.pwadd,[data-m="complete"],[data-c="add"]');if(!b)return;e.preventDefault();e.stopPropagation();offer()},true);
+ var field=$('sLang')&&$('sLang').parentNode;
+ if(field&&!$('langPhone')){var lb=document.createElement('button');lb.type='button';lb.id='langPhone';lb.textContent='Limba telefonului';field.appendChild(lb);
+  lb.onclick=function(){var d=box('biBox','<p>Se schimbă doar limba, la limba telefonului. Restul rămâne.</p><p class="en">Only the language changes, back to the phone language. Everything else stays.</p><div class="bir"><button type="button" class="go" id="lgGo">OK</button><button type="button" class="no" id="lgNo">Anulează / Cancel</button></div>');
+   d.querySelector('#lgNo').onclick=function(){d.remove()};d.querySelector('#lgGo').onclick=function(){try{localStorage.removeItem('notis_lang')}catch(_){}location.reload()}}}
+ window.notisResetAsk=function(){var d=box('biBox','<p>Înainte de reset fac un backup automat. Limba, tema și fontul revin ca la început. Datele tale rămân în aplicație, iar backup-ul îl poți pune înapoi din Backup.</p><p class="en">Before reset I save a backup. Language, theme and font go back to the start. Your data stays in the app. You can restore the backup from Backup.</p><div class="bir"><button type="button" class="go" id="rsGo">RESET</button><button type="button" class="no" id="rsNo">Anulează / Cancel</button></div>');
+  d.querySelector('#rsNo').onclick=function(){d.remove()};
+  d.querySelector('#rsGo').onclick=function(){try{if(typeof bkCreate==='function')bkCreate()}catch(_){}
+   try{localStorage.removeItem('notis_lang')}catch(_){}
+   try{LS.set('ns_theme','color');LS.set('ns_font','oslight');LS.set('ns_txc','');LS.set('ns_thshade',0);LS.set('ns_bg','none');LS.set('ns_relock','session')}catch(_){}
+   var done=box('biBox','<p>Gata. Backup-ul este salvat. Setările sunt ca la început, iar datele tale sunt în continuare aici. Dacă vrei varianta dinainte, o pui înapoi din Backup.</p><p class="en">Done. The backup is saved. Settings are back to the start and your data is still here. You can restore the earlier version from Backup.</p><div class="bir"><button type="button" class="go" id="rsOk">OK</button></div>');
+   done.querySelector('#rsOk').onclick=function(){location.reload()}}}
 })();
 try{renderNotes()}catch(_){}
 
