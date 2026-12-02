@@ -324,7 +324,10 @@ function addShop(txt){txt=(txt||'').trim();if(!txt)return false;txt=txt.charAt(0
  ul.addEventListener('contextmenu',function(e){if(e.target.closest('.task'))e.preventDefault()})})();
 $('fShop').addEventListener('submit',function(e){e.preventDefault();if(addShop($('iShop').value)){$('iShop').value='';toast(TR('Produs adăugat'))}});
 $('bMicShop').onclick=function(){var i=$('iShop');i.focus();try{i.click()}catch(e){}};
-function shopLines(raw){return String(raw||'').split(/\r?\n/).map(function(s){return s.replace(/^[\s☐☑✓✔•\-*]+/,'').trim()}).filter(function(s){return s&&!/^cump[aă]r[aă]turi(\s+notis)?$/i.test(s)})}
+function listParts(raw){var t=String(raw||'').replace(/\u00a0/g,' ').replace(/\r/g,'').trim();if(!t)return [];t=t.replace(/(\d),(\d)/g,'$1§$2');var out=[],conn=/^(de|cu|la|din|pe|sau|of|the|a|un|o|pentru)$/i;
+ t.split(/\n+/).forEach(function(line){line=line.replace(/^[\s☐☑✓✔•\-*]+/,'').trim();if(!line||/^cump[aă]r[aă]turi(\s+notis)?$/i.test(line))return;
+  line.split(/\s*[,;•·|]\s*|\s+și\s+|\s+si\s+|\s+and\s+/i).forEach(function(p){p=p.replace(/§/g,',').replace(/^[\s☐☑✓✔•\-*]+/,'').trim();if(!p)return;var w=p.split(/\s+/);if(w.length>=3&&!/\d/.test(p)&&w.every(function(x){return !conn.test(x)}))w.forEach(function(x){out.push(x)});else out.push(p)})});return out}
+function shopLines(raw){return listParts(raw)}
 function shopTake(raw){var lines=shopLines(raw),have={},n=0;shop.forEach(function(s){if(!s.hidden)have[(s.text||'').toLowerCase()]=1});lines.forEach(function(s){var k=s.toLowerCase();if(have[k])return;have[k]=1;if(addShop(s))n++});return n}
 function shopMsg(n){toast(n?(TR('Am adăugat ')+n+(n===1?TR(' produs'):TR(' produse'))):TR('Nimic nou de adăugat'))}
 function shopAskPaste(){var m=$('shPaste');if(!m){m=document.createElement('div');m.id='shPaste';m.className='modal';m.style.zIndex='90';m.innerHTML='<div class="card jvdlg"><div class="cftxt">'+esc(TR('Lipește lista'))+'</div><textarea id="shPasteIn" rows="6" style="width:100%;box-sizing:border-box;margin-top:8px"></textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button type="button" class="btn" id="shPasteNo">'+esc(TR('Renunță'))+'</button><button type="button" class="btn" id="shPasteOk">'+esc(TR('Adaugă'))+'</button></div></div>';document.body.appendChild(m);m.addEventListener('click',function(e){if(e.target===m||e.target.id==='shPasteNo')m.classList.remove('show')});$('shPasteOk').onclick=function(){var t=$('shPasteIn').value;m.classList.remove('show');shopMsg(shopTake(t))}}
@@ -333,7 +336,7 @@ function shopPaste(){if(navigator.clipboard&&navigator.clipboard.readText){navig
 function shopShare(){var list=shop.filter(function(s){return !s.hidden&&!s.bought});if(!list.length)list=shop.filter(function(s){return !s.hidden});if(!list.length){toast(TR('Lista e goală.'));return}var t=TR('Cumpărături')+'\n'+list.map(function(s){return s.text}).join('\n');if(window.notisWaOpen){notisWaOpen(t,'');return}try{location.href='https://wa.me/?text='+encodeURIComponent(t)}catch(_){}}
 $('bShareShop').onclick=shopShare;
 $('bPasteShop').onclick=shopPaste;
-$('iShop').addEventListener('paste',function(e){var t='';try{t=(e.clipboardData||window.clipboardData).getData('text')||''}catch(_){}if(!t||(t.indexOf('\n')<0&&!/^cump[aă]r/i.test(t.trim())))return;e.preventDefault();this.value='';shopMsg(shopTake(t))});
+$('iShop').addEventListener('paste',function(e){var t='';try{t=(e.clipboardData||window.clipboardData).getData('text')||''}catch(_){}if(listParts(t).length<2)return;e.preventDefault();this.value='';shopMsg(shopTake(t))});
 
 
 /* ---------- custom tabs (list cards like Cumpărături; open items carry over, done ones vanish after their day; deleted tab/items = hidden, kept in storage) ---------- */
@@ -1750,7 +1753,11 @@ function chkAdd(){var n=chkNote();if(!n)return;chkPre(n);n.items=n.items||[];var
 $('nfChk').addEventListener('click',function(e){if(e.target.closest('.ciadd')){e.preventDefault();chkAdd();return}if(e.target===this||e.target.id==='nfItems')chkAdd()});
 $('noteFull').addEventListener('click',function(e){if($('noteFull').classList.contains('chk')&&e.target.classList&&e.target.classList.contains('nfcard'))chkAdd()});
 $('nfItems').addEventListener('click',function(e){if(!e.target.classList.contains('cix'))return;var r=chkItem(e.target);if(!r.x)return;chkPre(r.n);r.n.items.splice(r.i,1);chkTouch(r.n);nFlush();chkRender()});
-function chkEnter(el,rest){var r=chkItem(el);if(!r.x)return;chkPre(r.n);var it=ciNew(r.x.done);if(rest){it.text=rest}r.n.items.splice(r.i+1,0,it);chkTouch(r.n);nFlush();chkRender(it.id,!!rest)}
+function ciFill(el,parts){if(!parts||parts.length<2)return false;
+ if(el.closest('#nfItems')){var r=chkItem(el);if(!r.x)return false;chkPre(r.n);r.x.text=parts[0];r.x.updatedAt=new Date().toISOString();var extra=parts.slice(1).map(function(p){var it=ciNew(!!r.x.done);it.text=p;return it});r.n.items.splice.apply(r.n.items,[r.i+1,0].concat(extra));chkTouch(r.n);nFlush();chkRender(extra[extra.length-1].id,true);return true}
+ if(el.closest('#nfBlocks')){var q=mItem(el);if(!q.x)return false;mPre(q.n);q.x.text=parts[0];q.x.updatedAt=new Date().toISOString();var extra=parts.slice(1).map(function(p){var it=ciNew(!!q.x.done);it.text=p;return it});q.b.items.splice.apply(q.b.items,[q.xi+1,0].concat(extra));mTouch(q.n);nFlush();mRender({b:q.b.id,item:extra[extra.length-1].id,end:true});return true}
+ return false}
+function chkEnter(el,rest){var r=chkItem(el);if(!r.x)return;var many=listParts((r.x.text||'')+(rest?' '+rest:''));if(many.length>1){ciFill(el,many);return}chkPre(r.n);var it=ciNew(r.x.done);if(rest){it.text=rest}r.n.items.splice(r.i+1,0,it);chkTouch(r.n);nFlush();chkRender(it.id,!!rest)}
 function chkBack(el){var r=chkItem(el);if(!r.x)return;chkPre(r.n);var ord=chkOrder(r.n),k=ord.indexOf(r.x),prev=ord[k-1];r.n.items.splice(r.i,1);chkTouch(r.n);nFlush();chkRender(prev&&prev.id,true);if(!prev)try{$('nfTitle').focus()}catch(_){}}
 /* v54: per-tab sort */
 $('nfSort').addEventListener('click',function(){var n=chkNote();if(!n)return;var b=this,cur=n.isort||'alpha',h='';if(n.type==='check'||n.type==='mix'){h='<div class="lph">Sortare</div>';[['alpha',TR('Alfabetic')],['manual',TR('Manual')],['created',TR('Data creării')],['updated',TR('Data modificării')]].forEach(function(k){h+='<button data-isrt="'+k[0]+'"'+(k[0]===cur?' class="cur"':'')+'>'+k[1]+(k[0]===cur?' ✓':'')+'</button>'})}
@@ -2753,7 +2760,8 @@ function mAdd(w){var r=mBlk(w.dataset.b);if(!r.b)return;mPre(r.n);var un=r.b.ite
 B.addEventListener('click',function(e){var t=e.target;if(t.closest('.ciadd')){e.preventDefault();mAdd(t.closest('.nbc'));return}
  if(t.classList.contains('cix')){var q=mItem(t);if(!q.x)return;mPre(q.n);q.b.items.splice(q.xi,1);mTouch(q.n);nFlush();mRender();return}
  if(t===B){var tl=B.querySelectorAll('.nbt'),l=tl[tl.length-1];if(l){l.focus();try{l.setSelectionRange(l.value.length,l.value.length)}catch(_){}}}});
-function mEnter(t,rest){var q=mItem(t);if(!q.x)return;mPre(q.n);var it=ciNew(q.x.done);if(rest)it.text=rest;q.b.items.splice(q.xi+1,0,it);mTouch(q.n);nFlush();mRender({b:q.b.id,item:it.id,end:!!rest})}
+document.addEventListener('paste',function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains('cit')||!(t.closest('#nfItems')||t.closest('#nfBlocks')))return;var clip='';try{clip=(e.clipboardData||window.clipboardData).getData('text')||''}catch(_){}var v=t.value||'',a=t.selectionStart==null?v.length:t.selectionStart,b=t.selectionEnd==null?a:t.selectionEnd;var parts=listParts(v.slice(0,a)+clip+v.slice(b));if(parts.length<2)return;e.preventDefault();ciFill(t,parts)},true);
+function mEnter(t,rest){var q=mItem(t);if(!q.x)return;var many=listParts((q.x.text||'')+(rest?' '+rest:''));if(many.length>1){ciFill(t,many);return}mPre(q.n);var it=ciNew(q.x.done);if(rest)it.text=rest;q.b.items.splice(q.xi+1,0,it);mTouch(q.n);nFlush();mRender({b:q.b.id,item:it.id,end:!!rest})}
 function mBack(t){var q=mItem(t);if(!q.x)return;mPre(q.n);var ord=mOrder(q.n,q.b),k=ord.indexOf(q.x),prev=ord[k-1];q.b.items.splice(q.xi,1);mTouch(q.n);nFlush();
  if(prev){mRender({b:q.b.id,item:prev.id,end:true});return}if(q.b.items.length){mRender({b:q.b.id,item:mOrder(q.n,q.b)[0].id});return}
  var pb=q.n.blocks[q.i-1];if(pb&&pb.t==='text'){mRender({b:pb.id,pos:(pb.v||'').length});return}mRender()}
