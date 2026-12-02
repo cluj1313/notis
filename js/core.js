@@ -324,6 +324,16 @@ function addShop(txt){txt=(txt||'').trim();if(!txt)return false;txt=txt.charAt(0
  ul.addEventListener('contextmenu',function(e){if(e.target.closest('.task'))e.preventDefault()})})();
 $('fShop').addEventListener('submit',function(e){e.preventDefault();if(addShop($('iShop').value)){$('iShop').value='';toast(TR('Produs adăugat'))}});
 $('bMicShop').onclick=function(){var i=$('iShop');i.focus();try{i.click()}catch(e){}};
+function shopLines(raw){return String(raw||'').split(/\r?\n/).map(function(s){return s.replace(/^[\s☐☑✓✔•\-*]+/,'').trim()}).filter(function(s){return s&&!/^cump[aă]r[aă]turi(\s+notis)?$/i.test(s)})}
+function shopTake(raw){var lines=shopLines(raw),have={},n=0;shop.forEach(function(s){if(!s.hidden)have[(s.text||'').toLowerCase()]=1});lines.forEach(function(s){var k=s.toLowerCase();if(have[k])return;have[k]=1;if(addShop(s))n++});return n}
+function shopMsg(n){toast(n?(TR('Am adăugat ')+n+(n===1?TR(' produs'):TR(' produse'))):TR('Nimic nou de adăugat'))}
+function shopAskPaste(){var m=$('shPaste');if(!m){m=document.createElement('div');m.id='shPaste';m.className='modal';m.style.zIndex='90';m.innerHTML='<div class="card jvdlg"><div class="cftxt">'+esc(TR('Lipește lista'))+'</div><textarea id="shPasteIn" rows="6" style="width:100%;box-sizing:border-box;margin-top:8px"></textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button type="button" class="btn" id="shPasteNo">'+esc(TR('Renunță'))+'</button><button type="button" class="btn" id="shPasteOk">'+esc(TR('Adaugă'))+'</button></div></div>';document.body.appendChild(m);m.addEventListener('click',function(e){if(e.target===m||e.target.id==='shPasteNo')m.classList.remove('show')});$('shPasteOk').onclick=function(){var t=$('shPasteIn').value;m.classList.remove('show');shopMsg(shopTake(t))}}
+ m.classList.add('show');var i=$('shPasteIn');i.value='';setTimeout(function(){try{i.focus()}catch(_){}},30)}
+function shopPaste(){if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(function(t){if(t&&String(t).trim())shopMsg(shopTake(t));else shopAskPaste()}).catch(function(){shopAskPaste()});return}shopAskPaste()}
+function shopShare(){var list=shop.filter(function(s){return !s.hidden&&!s.bought});if(!list.length)list=shop.filter(function(s){return !s.hidden});if(!list.length){toast(TR('Lista e goală.'));return}var t=TR('Cumpărături')+'\n'+list.map(function(s){return s.text}).join('\n');if(window.notisWaOpen){notisWaOpen(t,'');return}try{location.href='https://wa.me/?text='+encodeURIComponent(t)}catch(_){}}
+$('bShareShop').onclick=shopShare;
+$('bPasteShop').onclick=shopPaste;
+$('iShop').addEventListener('paste',function(e){var t='';try{t=(e.clipboardData||window.clipboardData).getData('text')||''}catch(_){}if(!t||(t.indexOf('\n')<0&&!/^cump[aă]r/i.test(t.trim())))return;e.preventDefault();this.value='';shopMsg(shopTake(t))});
 
 
 /* ---------- custom tabs (list cards like Cumpărături; open items carry over, done ones vanish after their day; deleted tab/items = hidden, kept in storage) ---------- */
