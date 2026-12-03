@@ -9,7 +9,7 @@ function B(a,t){return '<button data-spx="'+a+'">'+esc(t)+'</button>'}
 function BI(a,svg,lab){return '<button data-spx="'+a+'">'+svg+'<span>'+esc(lab)+'</span></button>'}
 var IC_NOTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h8l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>';
 var IC_SEP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h6M15 12h6"/><rect x="9" y="9" width="6" height="6" rx="3"/></svg>';
-var IC_MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3M9 21h6"/></svg>';
+var IC_MIC='<span class="vpmic" aria-hidden="true">🎙️</span>';
 /* + → Notiță / Separator / Microfon (only on plain note tabs; other tab kinds keep their own +) */
 $('noteFab').addEventListener('click',function(e){if(!plainTab()||(typeof selOn==='function'&&selOn()))return;e.stopImmediatePropagation();e.preventDefault();
  menu(this,'<div class="lph">'+esc(TR('Adaugă'))+'</div>'+BI('newn',IC_NOTE,TR('Notiță'))+BI('news',IC_SEP,TR('Separator'))+BI('mic',IC_MIC,TR('Microfon')),'fab')},true);

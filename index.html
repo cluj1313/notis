@@ -2312,7 +2312,8 @@ html.norg #noteFab,#noteFab{padding:0!important;font-size:0!important;line-heigh
 #lpBox.vpc{min-width:158px;max-width:210px;padding:4px}
 #lpBox.vpc .lph{font-size:11px;padding:3px 8px 1px}
 #lpBox.vpc button{display:flex;align-items:center;gap:8px;font-size:14px;padding:8px 10px;line-height:1.2}
-#lpBox.vpc button svg{width:18px;height:18px;flex:none}
+#lpBox.vpc button svg,#lpBox.vpc button .vpmic{width:18px;height:18px;flex:none}
+#lpBox.vpc button .vpmic{display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
 #notesList .vlive{list-style:none;margin:4px 0 10px;padding:0}
 #notesList .vlbox{border:1px solid var(--line);border-radius:16px;padding:8px 10px;background:rgba(var(--acR),.06)}
 #notesList .vlrow{display:flex;align-items:center;gap:8px}
@@ -2917,7 +2918,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=383;
+window.NOTIS_SHELL=384;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
