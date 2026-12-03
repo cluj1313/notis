@@ -41,7 +41,7 @@ TR.x=function(s){var D=NOTIS_I18N,m,r,i;if(Object.prototype.hasOwnProperty.call(
  for(i=0;i<NOTIS_I18N_RX.length;i++){var x=NOTIS_I18N_RX[i];x[0].lastIndex=0;if(x[0].test(s)){x[0].lastIndex=0;return s.replace(x[0],function(){var g=arguments;return x[1].replace(/\$(\d)/g,function(_,k){var v=g[+k]||'';var q=TR.x(v);return q==null?v:q})})}}
  return null};
 /* DOM pass: static HTML + HTML built from strings. User content (note text, tab/folder names, inputs) is never touched. */
-if(NL!=='ro')(function(){var SKIP='.ux,textarea,input,select option[data-u],.t,.nvti,.nvbd,.nvall,.vllive,.abn,.nsnip,.nstab,.ntab,.fcrumb,.fcb,.fil,.nfo .t,#nfBlocks,#nfItems,#alTask,#alfTask,#alChips,#alWd,.tkv,#tkPop,[data-mv],[data-fmv],.nbt,script,style,svg';
+if(NL!=='ro')(function(){var SKIP='.ux,textarea,input,select option[data-u],.t,.nsnip,.nstab,.ntab,.fcrumb,.fcb,.fil,.nfo .t,#nfBlocks,#nfItems,#alTask,#alfTask,#alChips,#alWd,.tkv,#tkPop,[data-mv],[data-fmv],.nbt,script,style,svg';
  var AT=['aria-label','title','placeholder','alt'];
  function txt(n){var p=n.parentNode;if(!p||p.nodeType!==1||p.closest(SKIP))return;var v=n.nodeValue;if(!v||!/\S/.test(v)||!/\p{L}/u.test(v))return;var r=TR.x(v);if(r!=null&&r!==v)n.nodeValue=r}
  function el(e){if(e.hasAttribute('data-u'))return;for(var i=0;i<AT.length;i++){var a=e.getAttribute(AT[i]);if(a){var r=TR.x(a);if(r!=null&&r!==a)e.setAttribute(AT[i],r)}}}
@@ -1165,10 +1165,10 @@ html[data-font] body,html[data-font] button,html[data-font] input,html[data-font
 #noteFull.kb #nfPin.nfpinb{bottom:calc(var(--kbo,0px) + 58px)}
 #noteFull .nfhist .btn.pill.hist{width:40px;height:40px;min-width:40px;flex:0 0 40px}
 #noteFull .nfhist #nfMic,#noteFull .nfhist #nfRead{width:44px;height:44px}
-#vcMenu{position:fixed;z-index:80;min-width:200px;max-width:min(300px,92vw);padding:6px;border-radius:14px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 8px 28px rgba(0,0,0,.16);color:#1c2430}
+#vcMenu{position:fixed;z-index:80;min-width:200px;max-width:min(300px,92vw);padding:6px;border-radius:14px;background:rgba(16,20,28,.94);border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 28px rgba(0,0,0,.4);color:var(--txt)}
 #vcMenu .vci{all:unset;display:block;width:100%;box-sizing:border-box;padding:10px 12px;font-size:14px;font-weight:300;border-radius:8px;cursor:pointer}
 #vcMenu .vci:active,#vcMenu .vci.on{background:rgba(var(--acR),.16);color:var(--cyan)}
-#vcMenu .vcs{height:1px;margin:4px 6px;background:rgba(0,0,0,.12)}
+#vcMenu .vcs{height:1px;margin:4px 6px;background:rgba(255,255,255,.14)}
 #vcMenu .vch{padding:6px 12px 2px;font-size:11px;opacity:.65;text-transform:uppercase;letter-spacing:.4px}
 body.ndmode #notesList .note{padding-left:36px}
 body.ndmode #notesList .note .ndh{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:28px;height:36px;display:grid;place-items:center;font-size:18px;opacity:.7;cursor:grab;z-index:2;touch-action:none}
@@ -2074,10 +2074,9 @@ html.vcset #cfModal{z-index:95!important}
 ::selection{background:var(--selbg)!important;color:var(--selfg)!important}
 input::selection,textarea::selection{background:var(--selbg)!important;color:var(--selfg)!important}
 textarea,input[type=text],input[type=search],input:not([type]){caret-color:var(--cyan)}
-/* v385: voice menu is a white card, dark text */
-#vcMenu{background:#fff!important;color:#1c2430!important;border:1px solid rgba(0,0,0,.08)!important}
-#vcMenu .vci:active,#vcMenu .vci.on{color:#1565c0!important;background:rgba(21,101,192,.08)!important}
-#vcMenu .vcs{background:rgba(0,0,0,.12)!important}
+/* v223: voice menu (Citire / Dictare / Înregistrare) is always a dark card → always light text */
+#vcMenu{color:#eef2f6}
+#vcMenu .vci:active,#vcMenu .vci.on{color:#fff}
 /* v223: note editor — creation date+time instead of the ✓ button (Back saves and closes) */
 #nfDone.nfdate{width:auto!important;min-width:44px;height:44px!important;padding:0 2px!important;border-radius:0!important;background:none!important;border:0!important;box-shadow:none!important;pointer-events:none;cursor:default;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:1px;color:var(--mut)!important;font-size:11px;font-weight:300;line-height:1.2;letter-spacing:.02em;text-shadow:0 0 6px rgba(var(--s2R),.9),0 0 2px rgba(var(--s2R),.9);opacity:.9}
 #nfDone.nfdate svg{display:none}
@@ -2200,7 +2199,6 @@ b,strong,h1,h2,h3,h4,h5,h6,th,dt,summary,legend,caption{font-weight:400}
 </style>
 <script src="js/v223.js"></script>
 <script src="js/v224.js"></script>
-<script src="js/v383.js"></script>
 <style id="v278css">
 /* v278: section titles follow the theme (light card = dark ink). Share dialog sits above Setări. Solid page colour is the page, not a grey veil. */
 #modal .sec,#modal .sect,#modal .secact{color:var(--txt)!important;border-top-color:var(--line)!important}
@@ -2308,33 +2306,9 @@ html.norg #noteFab,#noteFab{padding:0!important;font-size:0!important;line-heigh
 #tsMenu .tsop input{flex:1}
 #notesList .note.nsep{position:relative;padding:14px 4px 12px}
 #notesList .nsep .sept{margin:0!important;position:relative;display:flex!important;justify-content:center;align-items:center;width:100%;min-height:26px}
-#notesList .nsep .sept::before,#notesList .nsep .sept::after{content:""!important;position:static!important;display:block!important;flex:1 1 14px;min-width:14px;width:auto;height:1px;background:currentColor;opacity:.55}
-#notesList .nsep .sepp{position:relative;z-index:1;flex:0 1 auto;max-width:calc(100% - 36px);margin:0;text-align:center}
-#lpBox.vpc{min-width:158px;max-width:210px;padding:4px}
-#lpBox.vpc .lph{font-size:11px;padding:3px 8px 1px}
-#lpBox.vpc button{display:flex;align-items:center;gap:8px;font-size:14px;padding:8px 10px;line-height:1.2}
-#lpBox.vpc button svg,#lpBox.vpc button .vpmic{width:18px;height:18px;flex:none}
-#lpBox.vpc button .vpmic{display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
-#notesList .vlive{list-style:none;margin:4px 0 10px;padding:0}
-#notesList .vlbox{border:1px solid var(--line);border-radius:16px;padding:8px 10px;background:rgba(var(--acR),.06)}
-#notesList .vlrow{display:flex;align-items:center;gap:8px}
-#notesList .vltm{font:600 22px/1 system-ui,sans-serif;min-width:52px}
-#notesList .vlmode{flex:1;font-size:13px;opacity:.75}
-#notesList .vlstop{width:42px;height:42px;border:0;border-radius:50%;background:#e23b3b;flex:none;padding:0;box-shadow:0 4px 12px rgba(226,59,59,.35)}
-#notesList .vlbox.on .vlstop{border-radius:12px;width:36px;height:36px}
-#notesList .vllive{max-height:4.4em;overflow:auto;margin-top:6px;font-size:15px;line-height:1.4;white-space:pre-wrap}
-#notesList .vlsw{display:flex;gap:6px;margin-top:8px}
-#notesList .vlsw button{flex:1;border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:999px;padding:5px 8px;font-size:13px}
-#notesList .vlsw button.on{background:rgba(var(--acR),.2);border-color:transparent}
-#notesList .note.nvoice{display:block;overflow:visible;cursor:default;padding:8px 2px 12px;align-items:stretch}
-#notesList .nvbox{position:relative;border:1px solid #e23b3b;border-radius:12px;padding:8px 30px 8px 10px}
-#notesList .nvti{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
-#notesList .nvbd,#notesList .nvall{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;line-height:1.35;margin-top:2px;opacity:.9}
-#notesList .nvall{-webkit-line-clamp:3;margin-top:0}
-#notesList .nvmark{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:14px;line-height:1;opacity:.9}
-#notesList .nvacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-#notesList .nvacts button{border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:999px;padding:4px 10px;font-size:12.5px}
-#notesList .nvbox .nba{margin:0;padding:0;border:0;background:none;box-shadow:none}
+#notesList .nsep .sept::before{content:""!important;position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;opacity:.55;flex:none;min-width:0;width:auto}
+#notesList .nsep .sept::after{content:none!important;display:none}
+#notesList .nsep .sepp{position:relative;z-index:1;max-width:calc(100% - 36px);margin:0 auto;text-align:center}
 .nsgrid,#lbModal .lbgrid{display:grid;grid-template-columns:repeat(8,22px);gap:4px;justify-content:start}
 .nsgrid button,#lbModal .lbgrid button{width:22px!important;height:22px!important;padding:0;border-radius:4px;border:1px solid rgba(255,255,255,.22);cursor:pointer;aspect-ratio:auto}
 .nsgrid button.cur,#lbModal .lbgrid button.cur{box-shadow:0 0 0 2px #fff}
@@ -2919,7 +2893,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=388;
+window.NOTIS_SHELL=389;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
