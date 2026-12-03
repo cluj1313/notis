@@ -621,7 +621,7 @@ function chEnd(w,nx){if(!/[.!?;…]$/.test(w))return false;if(/[!?;…]$/.test(w
 function buildChunks(segs){var out=[];
  segs.forEach(function(seg){var n=seg.words.length,a=0,made=0;
   for(var i=0;i<n;i++){var w=seg.words[i].w,nx=i+1<n?seg.words[i+1].w:'',chars=seg.words[i].e-(seg.words[a]?seg.words[a].s:0),len=i-a+1;
-   if(chEnd(w,nx)||i===n-1||len>=22||(len>=14&&/[,:]$/.test(w))||(made===0&&len>=2)||(made===1&&len>=4)||(made===2&&len>=8)){var parts=[];for(var t=a;t<=i;t++)parts.push(seg.words[t].w);out.push({seg:seg,a:a,b:i+1,text:parts.join(' ')});a=i+1;made++}}});
+   if(chEnd(w,nx)||i===n-1||len>=22||(len>=14&&/[,:]$/.test(w))){var parts=[];for(var t=a;t<=i;t++)parts.push(seg.words[t].w);out.push({seg:seg,a:a,b:i+1,text:parts.join(' ')});a=i+1;made++}}});
  return out}
 function chunkTimes(ch,pcm,sr){var win=Math.max(1,Math.round(sr*.01)),n=Math.floor(pcm.length/win),en=new Float32Array(n),peak=0;
  for(var i=0;i<n;i++){var s=0;for(var j=i*win,e=j+win;j<e;j++)s+=pcm[j]*pcm[j];en[i]=Math.sqrt(s/win);if(en[i]>peak)peak=en[i]}
@@ -690,7 +690,7 @@ function speakBrowser(segs,gen,mx){
  var p=Promise.resolve();segs.forEach(function(s){p=p.then(function(){if(gen===kGen)return speakBrowserSeg(s,gen)})});return p}
 
 function stopSpeaking(){kGen++;try{TTS.flush()}catch(_){}sources.forEach(function(s){try{s.stop()}catch(e){}});sources=[];
- if(window.speechSynthesis)speechSynthesis.cancel();if(NTTS)try{NTTS.ttsStop();ttsCb={}}catch(_){}clearActive();speaking=false;speakKey=null;updEq()}
+ if(window.speechSynthesis)speechSynthesis.cancel();if(NTTS)try{NTTS.ttsStop();ttsCb={}}catch(_){}try{nrMarkStop()}catch(_){}clearActive();speaking=false;speakKey=null;updEq()}
 /* v138: per-segment language detection (offline heuristic) for read-aloud */
 var LD_SW={ro:'și si în in este sunt să sa nu cu pe la de care pentru mai dar sau ce un o ale lui am ai au fost acest această aceasta fi poate doar foarte unde când cand trebuie face',
  en:'the and is are to of in it you that this for with on be not have has had can will would your from or at as by an was were we they all if do does our about please no yes what which who there their them been my me he she his her its any shall may must should could into than then only also',
@@ -759,18 +759,23 @@ window.__ttsCfg=function(k,v){var o=cfg[k];if(arguments.length>1)cfg[k]=v;return
 window.ttsRoute=function(segs){return segs.map(function(s){var v=vRoute(s.lang||NL);return v?v.id:'phone'})};
 function ttsGroupsL(segs){var gr=[];segs.forEach(function(s){var l=ldBase(s.lang||NL),v=vRoute(l),k=v?v.id:'@'+l,g=gr[gr.length-1];if(g&&g.k===k)g.s.push(s);else gr.push({k:k,v:v,l:l,s:[s]})});return gr}
 window.ttsGroups=function(segs){return ttsGroupsL(segs).map(function(g){return g.k+':'+g.s.length})};
+function speakNote(segs,gen){ttsLd(false);var text=segs.map(function(s){return (s.text||'').trim()}).filter(Boolean).join('\n');if(!text)return Promise.resolve();
+ return new Promise(function(resolve){if(gen!==kGen){resolve();return}var rate=1,done=false;function fin(){if(done)return;done=true;resolve()}
+  if(NTTS){var id='n'+(++ttsN),u={onend:fin,onerror:fin};ttsCb[id]=u;if(!NTTS.ttsSpeak(text,'',NL,rate,1,id)){delete ttsCb[id];fin()}return}
+  if(!window.speechSynthesis){fin();return}var u=new SpeechSynthesisUtterance(text);u.lang=ttsTag();if(roVoice&&!roVoice.nat){u.voice=roVoice;u.lang=roVoice.lang}u.rate=rate;u.pitch=curPitch();u.onend=u.onerror=fin;try{speechSynthesis.cancel()}catch(_){}speechSynthesis.speak(u)})}
 function speak(segs,key){
  stopSpeaking();var gen=++kGen;speaking=true;speakKey=key||null;ttsWait=true;updEq();unlockAudio();
  var v=selVoice(),e=v&&v.engine,useN=!!v&&(TTS.state(e)==='ready'||TTS.has(e));
  if(v&&!useN&&false){
   toast(TTS.state(e)==='loading'?TR('Vocea ')+v.short+TR(' se pregătește (')+Math.round(TTS.progress(e)*100)+TR('%). Până atunci folosesc vocea telefonului.'):TR('Vocea ')+v.short+TR(' nu e disponibilă. Folosesc vocea telefonului.'))}
  var gr=ttsGroupsL(segs),p,anyN=gr.some(function(g){return g.v});
- setStatus(anyN?TR('Vorbesc (')+gr.filter(function(g){return g.v}).map(function(g){return g.v.short}).filter(function(x,i,a){return a.indexOf(x)===i}).join(', ')+')…':TR('Vorbesc…'));
- if(gr.length===1&&!gr[0].v)p=speakBrowser(segs,gen);
+ setStatus(key==='note'?TR('Vorbesc…'):(anyN?TR('Vorbesc (')+gr.filter(function(g){return g.v}).map(function(g){return g.v.short}).filter(function(x,i,a){return a.indexOf(x)===i}).join(', ')+')…':TR('Vorbesc…')));
+ if(key==='note'&&(NTTS||window.speechSynthesis))p=speakNote(segs,gen);
+ else if(gr.length===1&&!gr[0].v)p=speakBrowser(segs,gen);
  else{var multi=gr.length>1;p=Promise.resolve();gr.forEach(function(g){p=p.then(function(){if(gen!==kGen)return;
    if(g.v)return speakNeural(g.s,gen,g.v).catch(function(err){console.warn(err);if(gen!==kGen)return;if(!multi)setStatus(TR('Eroare voce ')+g.v.short+': '+(err&&err.message||err)+TR('. Folosesc vocea telefonului.'),true);return speakBrowser(g.s,gen,1)});
    return speakBrowser(g.s,gen,multi?1:undefined)})})}
- function fin(){if(gen!==kGen)return;ttsWait=false;speaking=false;speakKey=null;updEq();clearActive();setStatus();if(!greetBusy)renderGreet(true)}
+ function fin(){if(gen!==kGen)return;try{nrMarkStop()}catch(_){}ttsWait=false;speaking=false;speakKey=null;updEq();clearActive();setStatus();if(!greetBusy)renderGreet(true)}
  return p.then(fin,fin)}
 
 /* what each card says */
@@ -1909,9 +1914,13 @@ document.addEventListener('click',function(e){if(Date.now()-ndragT<400&&e.target
 })();
 /* read-aloud word bar over editor fields: mirror overlays, inputs untouched (read-only while reading) */
 var nrMir=[],nrBusy=false;window.__nr={read:function(){noteRead()},stop:function(){stopSpeaking()},seg:function(){return activeSeg}};
-function nrClear(){nrOutlineStop();nrMir.forEach(function(m){if(m.d)[].forEach.call(m.d.querySelectorAll('.nrbox'),function(n){if(n._fn&&m.ta)m.ta.removeEventListener('scroll',n._fn);n.remove()});if(m.d&&m.own&&m.d.parentNode)m.d.parentNode.removeChild(m.d);if(m.bar&&m.own&&m.bar.parentNode)m.bar.parentNode.removeChild(m.bar);if(m.host)m.host.classList.remove('nrHost');m.ta.readOnly=m.ro});nrMir=[];
+function nrClear(){nrOutlineStop();try{nrMarkStop()}catch(_){}nrMir.forEach(function(m){if(m.d)[].forEach.call(m.d.querySelectorAll('.nrbox'),function(n){if(n._fn&&m.ta)m.ta.removeEventListener('scroll',n._fn);n.remove()});if(m.d&&m.own&&m.d.parentNode)m.d.parentNode.removeChild(m.d);if(m.bar&&m.own&&m.bar.parentNode)m.bar.parentNode.removeChild(m.bar);if(m.host)m.host.classList.remove('nrHost');m.ta.readOnly=m.ro});nrMir=[];
  var vw=$('nfView');if(vw)[].forEach.call(vw.querySelectorAll('.nrbox'),function(n){n.remove()});
  window.nrPainted=false;if(window.nrViewOn)window.nrViewOn=false;var sb=$('nfStopRead');if(sb)sb.classList.remove('on');try{window.nvInvalidate&&nvInvalidate();window.nvSync&&nvSync()}catch(_){}}
+function nrMarkStop(){var d=document.getElementById('nrMark');if(d)d.remove();if(nrMarkStop.fn){window.removeEventListener('scroll',nrMarkStop.fn,true);window.removeEventListener('resize',nrMarkStop.fn);if(nrMarkStop.ta)nrMarkStop.ta.removeEventListener('scroll',nrMarkStop.fn);if(window.visualViewport)visualViewport.removeEventListener('resize',nrMarkStop.fn)}nrMarkStop.fn=null;nrMarkStop.ta=null}
+function nrMark(ta,pos){nrMarkStop();if(!ta||!ta.isConnected)return;var d=document.createElement('i');d.id='nrMark';d.setAttribute('aria-hidden','true');d.style.cssText='position:fixed;z-index:46;width:3px;border-radius:2px;background:#e23b3b;pointer-events:none;box-shadow:0 0 0 1px #fff';document.body.appendChild(d);
+ function place(){if(!ta.isConnected){nrMarkStop();return}var v=ta.value||'',i=Math.max(0,Math.min(pos|0,v.length)),cs=getComputedStyle(ta),c=document.createElement('div');c.setAttribute('data-fz','1');c.style.cssText='position:absolute;left:0;top:0;opacity:0;pointer-events:none;white-space:pre-wrap;overflow-wrap:break-word;box-sizing:border-box';c.style.width=ta.clientWidth+'px';c.style.fontFamily=cs.fontFamily;c.style.fontSize=cs.fontSize;c.style.fontWeight=cs.fontWeight;c.style.lineHeight=cs.lineHeight;c.style.letterSpacing=cs.letterSpacing;c.style.paddingTop=cs.paddingTop;c.style.paddingRight=cs.paddingRight;c.style.paddingBottom=cs.paddingBottom;c.style.paddingLeft=cs.paddingLeft;c.textContent=v.slice(0,i);var s=document.createElement('span');s.textContent='\u200b';c.appendChild(s);document.body.appendChild(c);var cr=c.getBoundingClientRect(),sr=s.getBoundingClientRect(),tr=ta.getBoundingClientRect();c.remove();var h=sr.height||parseFloat(cs.fontSize)||18,x=tr.left+(sr.left-cr.left),y=tr.top+(sr.top-cr.top)-ta.scrollTop;if(y+h<tr.top+2||y>tr.bottom-2){d.style.display='none';return}d.style.display='block';d.style.left=Math.round(Math.max(tr.left+2,Math.min(tr.right-6,x)))+'px';d.style.top=Math.round(y+h*0.08)+'px';d.style.height=Math.round(h*0.84)+'px'}
+ place();nrMarkStop.fn=place;nrMarkStop.ta=ta;window.addEventListener('scroll',place,true);window.addEventListener('resize',place);ta.addEventListener('scroll',place);if(window.visualViewport)visualViewport.addEventListener('resize',place)}
 /* v140: read-aloud highlight WITHOUT duplicated text: only an empty bar under the current word.
    Main note text: measured on the rendered view (#nfView) with Range rects. Other fields: measured once with a throw-away clone (removed synchronously). */
 function nrFake(host,bar,rectFn){var o={classList:{toggle:function(){},remove:function(){},add:function(){}},_r:null};
@@ -1993,10 +2002,11 @@ function noteRead(){if(speaking&&speakKey==='note'){stopSpeaking();return}var se
  else if(cn&&cn.type==='check'){var hitC=sel&&sel.el,seenC=false,goC=!hitC,stopC=false;if((cn.title||'').trim()||($('nfTitle')&&hitC===$('nfTitle'))){var tt=$('nfTitle');if(hitC&&tt===hitC){seenC=true;goC=true;stopC=plain(tt,tt.value||cn.title||'')}else if(goC)nrField(tt,cn.title,sg)}chkOrder(cn).forEach(function(x){if(stopC)return;var ta=Q('#nfChk .ci[data-id="'+x.id+'"] .cit');if(hitC&&ta===hitC){seenC=true;goC=true;stopC=plain(ta,ta.value||x.text||'')}else if(goC&&x.text.trim())nrField(ta,x.text,sg,x.done?TR(', bifat'):'')});if(hitC&&!seenC){if((cn.title||'').trim())nrField($('nfTitle'),cn.title,sg);chkOrder(cn).forEach(function(x){if(x.text.trim())nrField(Q('#nfChk .ci[data-id="'+x.id+'"] .cit'),x.text,sg,x.done?TR(', bifat'):'')})}}
  else {var ta=$('nfText'),v=ta?ta.value:'';plain(ta,v)}
  if(!sg.length){nrClear();toast(TR('Notița e goală'));return}try{ldMark(sg)}catch(_){}
+ var markTa=sel&&sel.el,markAt=sel?sel.a:0;if(!markTa){markTa=cn&&cn.type==='check'?($('nfTitle')||$('nfText')):(cn&&cn.type==='mix'?(Q('.nbt')||$('nfText')):$('nfText'));markAt=0}
  var fv=nrLang&&TTS.voice(nrLang);if(fv&&(!vAvail(fv)||!vOn(fv.id))){nrLang=null;fv=null}
  if(fv){sg.forEach(function(x){x.lang=fv.lang});vForce=fv.id}
  try{if(!vHinted&&cfg.engine!=='browser'&&ttsGroupsL(sg).some(function(g){return !g.v})){vHinted=true;setTimeout(function(){toast(TR('Descarcă vocea din Setări → Voce pentru o voce mai bună'))},400)}}catch(_){}
- nrBusy=true;var sb=$('nfStopRead');if(sb)sb.classList.add('on');try{return speak(sg,'note')}finally{nrBusy=false;vForce=null}}
+ nrBusy=true;var sb=$('nfStopRead');if(sb)sb.classList.add('on');try{var ret=speak(sg,'note');nrMark(markTa,markAt);return ret}finally{nrBusy=false;vForce=null}}
 window.__nr2={get lang(){return nrLang},set lang(x){nrLang=x},menu:function(){nrLMOpen()}};
 function nrCode(){var v=nrLang&&TTS.voice(nrLang);return v?String(v.lang).toUpperCase():''}
 function nrLMClose(){var m=$('nrLM');if(m)m.remove();document.removeEventListener('pointerdown',nrLMOut,true)}
