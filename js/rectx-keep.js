@@ -1,0 +1,25 @@
+/* LOCKED 2026-12-03. Înregistrare + Transcrie, confirmat de user.
+   Nu modifica acest fișier când lucrezi la dictare. Se încarcă după core.js
+   și păstrează funcția chiar dacă core.js se schimbă. */
+function recHeard(R,t,fin){t=String(t||'').trim();if(!fin){if(R.part&&t&&t.indexOf(R.part)!==0&&R.part.indexOf(t)!==0)recCommit(R);if(t)R.part=t;recPaint(R)}else{if(t){if(R.part&&(t.indexOf(R.part)===0||R.part.indexOf(t)===0))R.part=t.length>=R.part.length?t:R.part;else{recCommit(R);R.part=t}}recCommit(R);recPaint(R)}if(t&&!R.micTried&&!R.keepMic)setTimeout(function(){if(REC===R&&R.live)recMic(R)},400)}
+function recLiveBegin(R){R.tx=R.tx||'';R.done=R.done||'';R.part='';R.live=1;recPaint(R);
+ if(window.NotisNative&&NotisNative.sttStart){R._stt=window.__stt;window.__stt=function(k,t){if(REC!==R)return;t=String(t||'').trim();
+  if(k==='part'){R.errN=0;recHeard(R,t,false)}
+  else if(k==='final'){R.errN=0;recHeard(R,t,true)}
+  else if(k==='err'){recCommit(R);if(R.mr&&!R.micOff&&!R.keepMic){recDropMic(R);R.errN=0;recAgain(R);return}R.errN=(R.errN||0)+1;if(R.errN>2){R.live=0;try{NotisNative.sttStop()}catch(_){}return}recAgain(R)}
+  else if(k==='end'&&REC===R&&R.live){recCommit(R);recAgain(R)};try{var r=NotisNative.sttStart(dictLang());if(r!=='ok'&&r!=='perm'){window.__stt=R._stt;R._stt=null;R.live=0}}catch(_){window.__stt=R._stt;R._stt=null;R.live=0}return}
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){R.live=0;return}
+ try{var rc=new SR();rc.lang=dictLang();rc.continuous=true;rc.interimResults=true;rc.onresult=function(ev){var fin='',part='';for(var i=0;i<ev.results.length;i++){if(ev.results[i].isFinal)fin=(fin?fin+' ':'')+ev.results[i][0].transcript;else part=(part?part+' ':'')+ev.results[i][0].transcript}if(fin)R.done=((R.done?R.done+' ':'')+fin.trim()).trim();R.part=part.trim();recPaint(R)};rc.onend=function(){if(REC===R&&R.live){try{rc.start()}catch(_){}}};rc.start();R.rec=rc}catch(_){R.live=0}}}
+function recBegin(){if(REC)return;try{if(dict.on)dictStop()}catch(_){}var caret=mCaret?JSON.parse(JSON.stringify(mCaret)):null,want=!!($('recLive')&&$('recLive').checked),mt=recMime();
+ if(mt!==null&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){$('recMsg').textContent=TR('Pornesc microfonul…');
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){if(!$('recModal').classList.contains('show')){st.getTracks().forEach(function(t){t.stop()});return}
+   var mr=mt?new MediaRecorder(st,{mimeType:mt}):new MediaRecorder(st),ch=[],R={mr:mr,st:st,ch:ch,t0:Date.now(),caret:caret,keep:false,want:want,keepMic:true,tx:''};
+   mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
+   mr.onstop=function(){var X=REC&&REC===R?R:R;if(REC===R)REC=null;st.getTracks().forEach(function(t){t.stop()});clearInterval(X.iv);$('recModal').classList.remove('show','on');if(!X.keep||!ch.length)return;recStore(new Blob(ch,{type:(mr.mimeType||mt||'audio/webm').split(';')[0]}),(Date.now()-X.t0)/1000,X.caret,X.tx)};
+   mr.start(250);recArm(R)}).catch(function(e){var nm=(e&&e.name)||'Error';if(recNative(caret,nm))return;toast(nm==='NotAllowedError'?TR('Permite accesul la microfon ca să înregistrezi (NotAllowedError)'):TR('Microfonul nu e disponibil (')+nm+(e&&e.message?': '+String(e.message).slice(0,60):'')+')')});return}
+ if(!recNative(caret,'no getUserMedia'))toast(TR('Înregistrarea nu e disponibilă aici')+(window.isSecureContext?'':TR(' (context nesigur)')))}
+function recStore(blob,dur,caret,tx){var n=fullId&&findN(fullId);if(!n){var now=new Date().toISOString();n={id:ntUid(),text:$('nfText').value||'',ts:now,createdAt:now,updatedAt:now,tab:noteTab,fd:nFolder||undefined};notes.push(n);fullId=n.id;fullIsNew=true}
+ var key=n.lock?n._key:null,id='a'+ntUid();return blob.arrayBuffer().then(function(buf){return key?phSeal(key,buf):{buf:buf}}).then(function(x){var r={id:id,note:n.id,ts:Date.now(),buf:x.buf,k:'a',mt:blob.type||'audio/webm',dur:Math.round(dur)};if(x.iv)r.iv=x.iv;return phPut(r)})
+  .then(function(){mCaret=caret;var nb={id:bUid(),t:'aud',a:id,dur:Math.round(dur),nm:fDate(new Date(),1)};if(tx)nb.tx=tx;var n2=mInsertB(nb);recAir(n2,nb);toast(TR('Înregistrare salvată'))}).catch(function(e){console.warn(e);toast(TR('Nu am putut salva înregistrarea'))})}
+function auTx(w){if(auTxBusy)return;var r=mBlk(w.dataset.b);if(!r.b)return;var n=r.n,i=n.blocks.indexOf(r.b);if(i<0)return;var tx=String(r.b.tx||'').trim();if(!tx){toast(TR('La înregistrarea asta nu s-a salvat textul. Înregistrează din nou cu Transcriere live bifată, apoi apasă Transcrie.'));return}var ex=null,j,box;for(j=i+1;j<n.blocks.length;j++){var bb=n.blocks[j];if(bb.t==='rtx'&&bb.aud===r.b.id){ex=bb;break}if(bb.t!=='text'||String(bb.v||'').trim())break}box=ex||{id:bUid(),t:'rtx',v:'',aud:r.b.id};box.live=0;box.v=tx;if(!ex)n.blocks.splice(i+1,0,box);mTouch(n);nFlush();mRender()}
+function qrTx(id){var r=qrFind(id);if(!r||r._tx)return;if(String(r.tx||'').trim()){renderNotes();return}toast(TR('La înregistrarea asta nu s-a salvat textul. Înregistrează din nou cu Transcriere live bifată, apoi apasă Transcrie.'))}
