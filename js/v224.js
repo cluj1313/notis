@@ -4,11 +4,15 @@
 function q(s){return document.querySelector(s)}
 function plainTab(){try{return !(typeof kindOf==='function'&&kindOf())&&!nTrash&&!tbHidden(noteTab)}catch(_){return false}}
 function ask(txt,yes){var m=$('cfModal'),cf=m.querySelector('.cftxt'),t0=cf.textContent,ok=$('cfOk'),no=$('cfNo'),o0=ok.textContent,n0=no.textContent;cf.textContent=txt;ok.textContent=TR('Da');no.textContent=TR('Nu');var back=function(){cf.textContent=t0;ok.textContent=o0;no.textContent=n0};ok.onclick=function(){jvClose('cfModal');back();yes()};no.onclick=function(){jvClose('cfModal');back()};m.classList.add('show')}
-function menu(li,html,kind){lpCur={li:li,spx:kind};li.classList.add('jv-lpon');$('lpBox').innerHTML=html;$('lpMenu').classList.add('show');lpPos()}
+function menu(li,html,kind){lpCur={li:li,spx:kind};li.classList.add('jv-lpon');var bx=$('lpBox');bx.classList.toggle('vpc',kind==='fab');bx.innerHTML=html;$('lpMenu').classList.add('show');lpPos()}
 function B(a,t){return '<button data-spx="'+a+'">'+esc(t)+'</button>'}
-/* + → Notiță / Separator (only on plain note tabs; other tab kinds keep their own +) */
+function BI(a,svg,lab){return '<button data-spx="'+a+'">'+svg+'<span>'+esc(lab)+'</span></button>'}
+var IC_NOTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h8l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>';
+var IC_SEP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h6M15 12h6"/><rect x="9" y="9" width="6" height="6" rx="3"/></svg>';
+var IC_MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3M9 21h6"/></svg>';
+/* + → Notiță / Separator / Microfon (only on plain note tabs; other tab kinds keep their own +) */
 $('noteFab').addEventListener('click',function(e){if(!plainTab()||(typeof selOn==='function'&&selOn()))return;e.stopImmediatePropagation();e.preventDefault();
- menu(this,'<div class="lph">'+esc(TR('Adaugă'))+'</div>'+B('newn','📝 '+TR('Notiță'))+B('news','➖ '+TR('Separator')),'fab')},true);
+ menu(this,'<div class="lph">'+esc(TR('Adaugă'))+'</div>'+BI('newn',IC_NOTE,TR('Notiță'))+BI('news',IC_SEP,TR('Separator'))+BI('mic',IC_MIC,TR('Microfon')),'fab')},true);
 function sepNew(){jvPrompt(TR('Separator'),'',function(v){v=String(v||'').trim();if(!v)return;var now=new Date().toISOString(),n={id:ntUid(),text:v,sep:1,ts:now,createdAt:now,updatedAt:now,tab:noteTab};if(nFolder)n.fd=nFolder;notes.push(n);nPlaceNew(n);saveNotes();renderNotes();
  setTimeout(function(){var li=q('#notesList .nsep[data-id="'+n.id+'"]');if(li)try{li.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},60)})}
 window.sepMenu=sepMenu;function sepMenu(li){var n=findN(li.dataset.id);if(!n)return;menu(li,'<div class="lph">'+esc(String(n.text||'').trim())+'</div>'+B('ren',TR('📛 Redenumește'))+B('col',TR('🎨 Culoare'))+B('mv','✥ '+TR('Mută (drag & drop)'))+'<button data-spx="del" class="dng">🗑 '+esc(TR('Șterge'))+'</button>','sep')}
@@ -20,7 +24,7 @@ $('lpMenu').addEventListener('click',function(e){var c=lpCur;if(!c||!c.spx||lpJu
  var li=c.li,id=li&&li.dataset&&li.dataset.id,n=id&&findN(id),a=b.dataset.spx;
  if(c.spx==='sepc'){if(!n){lpClose();return}if(b.classList.contains('nsplus')){var ix=b.parentNode.querySelector('.nshex');if(ix)ix.click();return}var col=b.dataset.spc;if(col==null)return;if(col)n.color=col;else delete n.color;n.updatedAt=new Date().toISOString();saveNotes();renderNotes();return}
  lpClose();
- if(a==='newn'){fullNew();return}if(a==='news'){sepNew();return}if(!n)return;
+ if(a==='newn'){fullNew();return}if(a==='news'){sepNew();return}if(a==='mic'){if(window.vpStart)vpStart();return}if(!n)return;
  if(a==='ren'){jvPrompt(TR('Redenumește'),String(n.text||'').trim(),function(v){v=String(v||'').trim();if(!v)return;n.text=v;n.updatedAt=new Date().toISOString();saveNotes();renderNotes()});return}
  if(a==='col'){var l2=q('#notesList .nsep[data-id="'+id+'"]');if(l2)sepPal(l2);return}
  if(a==='mv'){toast(TR('Ține apăsat și trage'));return}
