@@ -1193,6 +1193,7 @@ body.ndmode #ndDone{display:grid!important}
 #dictBar{position:fixed;left:8px;right:8px;z-index:80;display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:8px;background:rgba(11,26,51,.92);border:1px solid #d4af37;border-radius:999px;padding:6px 8px;box-shadow:0 6px 16px rgba(0,0,0,.28)}
 #dictBar .dict-stop{flex:none;height:36px;padding:0 12px 0 8px;display:inline-flex;align-items:center;gap:6px;background:rgba(247,245,240,.94);color:#0b1a33;border:1.5px solid #d4af37;border-radius:999px;font:600 14px/1 system-ui,sans-serif}
 #dictBar .dict-stop i{width:10px;height:10px;border-radius:50%;background:#e23b3b;box-shadow:0 0 0 3px rgba(226,59,59,.28);flex:none}
+#dictBar .dict-stop.idle i{background:#1f8f4e;box-shadow:0 0 0 3px rgba(31,143,78,.28)}
 #dictBar .punct-btn{background:transparent;border:1.5px solid #d4af37;color:#f7efd4;border-radius:999px;min-width:42px;height:36px;padding:0 8px;font:600 18px/1 system-ui,sans-serif}
 #dictBar .punct-btn.on{background:#d9b45f;color:#0b1a33}
 #nsUpOk{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;display:inline-flex;align-items:center;justify-content:center;width:auto;max-width:calc(100vw - 48px);padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.62);color:#1a3a5c;border:1px solid rgba(26,58,92,.16);box-shadow:none;font:600 13px/1.2 system-ui,sans-serif;white-space:nowrap;pointer-events:none;animation:nsUpBlink 2.5s ease-in-out 2}
@@ -2893,7 +2894,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=389;
+window.NOTIS_SHELL=390;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}

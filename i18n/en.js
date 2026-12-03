@@ -1174,6 +1174,7 @@ NOTIS_I18N={
 "Știai că?": "Did you know?",
 "m": "m",
 "Oprește": "Stop",
+"Pornește": "Start",
 "Sfat": "Tip",
 "Știu opțiunea": "I know this",
 "Nu mai arăta info": "Don't show info again",
