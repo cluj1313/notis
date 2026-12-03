@@ -4,7 +4,7 @@
 function q(s){return document.querySelector(s)}
 function plainTab(){try{return !(typeof kindOf==='function'&&kindOf())&&!nTrash&&!tbHidden(noteTab)}catch(_){return false}}
 function ask(txt,yes){var m=$('cfModal'),cf=m.querySelector('.cftxt'),t0=cf.textContent,ok=$('cfOk'),no=$('cfNo'),o0=ok.textContent,n0=no.textContent;cf.textContent=txt;ok.textContent=TR('Da');no.textContent=TR('Nu');var back=function(){cf.textContent=t0;ok.textContent=o0;no.textContent=n0};ok.onclick=function(){jvClose('cfModal');back();yes()};no.onclick=function(){jvClose('cfModal');back()};m.classList.add('show')}
-function menu(li,html,kind){lpCur={li:li,spx:kind};li.classList.add('jv-lpon');var bx=$('lpBox');bx.classList.toggle('vpc',kind==='fab');bx.innerHTML=html;$('lpMenu').classList.add('show');lpPos()}
+function menu(li,html,kind){lpCur={li:li,spx:kind};li.classList.add('jv-lpon');var bx=$('lpBox');bx.classList.toggle('vpc',kind==='fab');bx.innerHTML=html;$('lpMenu').classList.add('show');lpPos();try{if(!history.state||!history.state.lp)history.pushState({lp:1},'')}catch(e){}}
 function B(a,t){return '<button data-spx="'+a+'">'+esc(t)+'</button>'}
 function BI(a,svg,lab){return '<button data-spx="'+a+'">'+svg+'<span>'+esc(lab)+'</span></button>'}
 var IC_NOTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h8l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>';
