@@ -1471,6 +1471,7 @@ function dictLive(){var d=$('dictLive');if(d)d.remove()} /* v215: no italic over
 function dictFold(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ș|ş/g,'s').replace(/ț|ţ/g,'t').replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(/\s+/).filter(Boolean)}
 function dictLeft(base,incoming){var raw=String(incoming||'').trim();if(!raw)return '';var bw=dictFold(base),tw=dictFold(raw),n=0,k;for(k=Math.min(bw.length,tw.length);k>0;k--){if(bw.slice(-k).join(' ')===tw.slice(0,k).join(' ')){n=k;break}}if(!n)return raw;var parts=raw.match(/\S+|\s+/g)||[],left=n,out=[],i,tok;for(i=0;i<parts.length;i++){tok=parts[i];if(/^\s+$/.test(tok)){if(left<=0)out.push(tok);continue}if(left>0){left--;continue}out.push(tok)}return out.join('').trim()}
 function dictAlready(v,txt){var a=dictFold(v).join(' '),b=dictFold(txt).join(' ');return !!b&&a.slice(-b.length)===b}
+function dictRestated(seen,incoming){var bw=dictFold(seen),tw=dictFold(incoming);if(tw.length<8)return false;var start=Math.max(0,bw.length-tw.length-8),hay=bw.slice(start),j=0,i;for(i=0;i<hay.length&&j<tw.length;i++){if(hay[i]===tw[j]){j++;continue}if(j+1<tw.length&&hay[i]===tw[j]+tw[j+1]){j+=2;continue}if(i+1<hay.length&&hay[i]+hay[i+1]===tw[j]){i++;j++;continue}}return j>=Math.floor(tw.length*0.72)}
 function dictPlace(){var el=dictEl();if(!el||el.isContentEditable)return;var v=el.value||'',len=v.length,p=null;if(document.activeElement===el&&el.selectionStart!=null)p=el.selectionStart;else if(dict.el===el&&dict.anchor!=null)p=dict.anchor;else if(el.selectionStart!=null)p=el.selectionStart;else p=len;if(p<0)p=0;if(p>len)p=len;var pre=v.slice(0,p);dict.el=el;dict.anchor=dict.mark=dict.s=dict.e=dict.hard=p;dict.live=0;dict.cap=/[.!?\n]\s*$/.test(pre)||!pre.trim();dict.low=/,\s*$/.test(pre)}
 function dictWrite(txt,live){if(window.__txOnly)return;txt=String(txt||'');if(!live)txt=txt.trim();if(!txt&&!dict.live)return;var el=dictEl();if(!el)return;
  if(el.isContentEditable){if(live)return;el.focus();try{document.execCommand('insertText',false,txt+' ')}catch(_){el.textContent+=' '+txt}return}
@@ -1480,6 +1481,7 @@ function dictWrite(txt,live){if(window.__txOnly)return;txt=String(txt||'');if(!l
  var before=v.slice(0,anchor),tail=dict.live&&dict.el===el?Math.min(v.length,anchor+dict.live):anchor,after=v.slice(tail);
  if(dict.hard!=null&&anchor<dict.hard&&!(dict.live&&dict.mark!=null&&dict.mark>=dict.hard)){anchor=dict.hard;before=v.slice(0,anchor);tail=anchor;after=v.slice(tail);dict.live=0}
  if(!live&&dictAlready(before,txt)){dict.live=0;dict.mark=dict.s=dict.e=dict.anchor=anchor;try{el.setSelectionRange(anchor,anchor)}catch(_){}return}
+ if(!live&&dictRestated(v.slice(0,tail),txt)){dict.live=0;dict.mark=dict.s=dict.e=dict.anchor=anchor;try{el.setSelectionRange(anchor,anchor)}catch(_){}return}
  var use=dictLeft(before,txt);
  if(!use){if(dict.live){el.value=before+after;dict.live=0;dict.mark=dict.s=dict.e=dict.anchor=anchor;try{el.setSelectionRange(anchor,anchor)}catch(_){}}return}
  if(dict.low||/,\s*$/.test(before)){use=use.charAt(0).toLowerCase()+use.slice(1);if(!live)dict.low=false}
