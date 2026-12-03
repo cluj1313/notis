@@ -910,7 +910,7 @@ $('sTest').onclick=function(){var old={engine:cfg.engine,rate:cfg.rate,pitch:cfg
 $('bSettings').onclick=function(){draft={clockFont:cfg.clockFont,clockColor:cfg.clockColor,clockSize:cfg.clockSize,newsSize:newsScale,newsCats:newsCats.slice()};
  $('sName').value=cfg.name;$('sCity').value=cfg.city;$('cityList').innerHTML='';pending=null;$('citySel').textContent='';
  fillEngineSelect();$('sEngine').value=NL==='ro'?cfg.engine:'browser';$('sTone').value=cfg.tone;loadVoices();fillVoiceSelect();$('sVoice').value=cfg.voiceURI||'';$('sRate').value=curRate();$('sPitch').value=curPitch();$('sSize').value=cfg.clockSize;$('sNewsSize').value=newsScale;buildNewsCats(draft.newsCats);
- $('sRemindUrg').checked=cfg.remindUrgent!==false;addPosPaint();showVals();updEngineUI();updVoiceRow();buildFontGrid();buildColors();renderBkList();$('modal').classList.add('show');setSheet()};
+ $('sRemindUrg').checked=cfg.remindUrgent!==false;addPosPaint();showVals();updEngineUI();updVoiceRow();buildFontGrid();buildColors();renderBkList();if(typeof renderFnList==='function')renderFnList();$('modal').classList.add('show');setSheet()};
 function setSheet(){var M=$('modal');if(!M)return;var top=0,tabs=$('noteTabs'),pg=$('notesPg');
  if(pg&&pg.classList.contains('show')&&tabs){var r=tabs.getBoundingClientRect();if(r.top>=-4&&r.height>10&&r.bottom<window.innerHeight*0.62)top=Math.round(r.bottom)}
  M.style.top=top+'px'}
@@ -1022,6 +1022,16 @@ $('bBkFile').onchange=function(){var f=this.files&&this.files[0];if(!f)return;
  bkImportFile(f).then(function(entry){var a=bkList();a.unshift(entry);if(a.length>BK_MAX)a=a.slice(0,BK_MAX);bkSaveList(a);renderBkList();toast(TR('Backup importat · ')+entry.label);
   if(confirm(TR('Backup importat (')+entry.label+TR('). Restaurezi acum?'))){try{bkApply(entry.data);toast(TR('Restaurat · ')+entry.label)}catch(err){console.warn(err);toast(TR('Nu am putut restaura backup-ul'))}}
  }).catch(function(err){console.warn(err);toast(TR('Fișier invalid — nu e un backup Notis'))})};
+var FN_KEYS=['notis_lang','ns_cfg','ns_theme','ns_font','ns_txc','ns_thshade','ns_bg','ns_bgcol','ns_bgprev','ns_bglines','ns_relock','ns_tabst','ns_tabstyle','ns_newssize','ns_newscats','ns_ssaver','ns_ssspd','ns_tipoff','ns_labels','ns_icos','ns_fico','ns_cardbd','ns_cardop','ns_cardcol','ns_sidemg','ns_nrowpad','ns_reclive','ns_afvis','ns_tabcol'];
+function fnList(){var a=LS.get('ns_fnbackups',[]);return Array.isArray(a)?a:[]}
+function fnSaveList(a){LS.set('ns_fnbackups',a)}
+function fnCollect(){var o={};FN_KEYS.forEach(function(k){try{var v=localStorage.getItem((PFX||'')+k);if(v!=null)o[k]=v}catch(e){}});return o}
+function fnCreate(){var now=new Date(),entry={id:bkUid(),ts:now.toISOString(),label:bkLabel(now),data:fnCollect()};var a=fnList();a.unshift(entry);if(a.length>8)a=a.slice(0,8);fnSaveList(a);renderFnList();toast(TR('Funcții salvate · ')+entry.label)}
+function fnApply(data){if(!data)return;FN_KEYS.forEach(function(k){var key=(PFX||'')+k;try{if(Object.prototype.hasOwnProperty.call(data,k)){if(data[k]==null)localStorage.removeItem(key);else localStorage.setItem(key,data[k]);if(!PFX&&typeof nspPush==='function')nspPush(k)}}catch(e){}});location.reload()}
+function fnRestore(id){var e=null;fnList().forEach(function(x){if(x.id===id)e=x});if(!e)return;if(!confirm(TR('Refaci limba, tema, fontul, vocea și deblocarea din ')+e.label+TR('? Notițele rămân.')))return;fnApply(e.data)}
+function fnDelete(id){if(!confirm(TR('Ștergi salvarea de funcții?')))return;fnSaveList(fnList().filter(function(x){return x.id!==id}));renderFnList()}
+function renderFnList(){var box=$('fnList');if(!box)return;var a=fnList();if(!a.length){box.innerHTML='<div class="bkempty">'+esc(TR('Nicio salvare de funcții încă.'))+'</div>';return}box.innerHTML='';a.forEach(function(e){var row=document.createElement('div');row.className='bkrow';var lbl=document.createElement('div');lbl.className='bklbl';lbl.textContent=e.label;row.appendChild(lbl);var acts=document.createElement('div');acts.className='bkacts';[[TR('Refă'),function(){fnRestore(e.id)}],[TR('Șterge'),function(){fnDelete(e.id)}]].forEach(function(x){var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=x[0];b.onclick=x[1];acts.appendChild(b)});row.appendChild(acts);box.appendChild(row)})}
+if($('bFnSave'))$('bFnSave').onclick=function(){fnCreate()};
 
 /* ---------- share ---------- */
 function summary(){var d=new Date(),tk=dkey(),o=tasks.filter(function(t){return live(t)&&!t.done});
