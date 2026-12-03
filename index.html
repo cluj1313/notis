@@ -2074,9 +2074,10 @@ html.vcset #cfModal{z-index:95!important}
 ::selection{background:var(--selbg)!important;color:var(--selfg)!important}
 input::selection,textarea::selection{background:var(--selbg)!important;color:var(--selfg)!important}
 textarea,input[type=text],input[type=search],input:not([type]){caret-color:var(--cyan)}
-/* v223: voice menu (Citire / Dictare / Înregistrare) is always a dark card → always light text */
-#vcMenu{color:#eef2f6}
-#vcMenu .vci:active,#vcMenu .vci.on{color:#fff}
+/* v385: voice menu is a white card, dark text */
+#vcMenu{background:#fff!important;color:#1c2430!important;border:1px solid rgba(0,0,0,.08)!important}
+#vcMenu .vci:active,#vcMenu .vci.on{color:#1565c0!important;background:rgba(21,101,192,.08)!important}
+#vcMenu .vcs{background:rgba(0,0,0,.12)!important}
 /* v223: note editor — creation date+time instead of the ✓ button (Back saves and closes) */
 #nfDone.nfdate{width:auto!important;min-width:44px;height:44px!important;padding:0 2px!important;border-radius:0!important;background:none!important;border:0!important;box-shadow:none!important;pointer-events:none;cursor:default;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:1px;color:var(--mut)!important;font-size:11px;font-weight:300;line-height:1.2;letter-spacing:.02em;text-shadow:0 0 6px rgba(var(--s2R),.9),0 0 2px rgba(var(--s2R),.9);opacity:.9}
 #nfDone.nfdate svg{display:none}
@@ -2918,7 +2919,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=385;
+window.NOTIS_SHELL=386;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
