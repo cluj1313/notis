@@ -89,6 +89,15 @@ document.addEventListener('pointermove',function(e){if(!VPHold)return;var bar=do
 function vpUp(){if(!VPHold)return;var id=VPHold,bar=document.querySelector('#notesList .nvoice[data-id="'+id+'"] .abar');VPHold=null;var n=findN(id);if(n&&bar)vpPlay(n,bar._p||0)}
 document.addEventListener('pointerup',vpUp,true);document.addEventListener('pointercancel',function(){VPHold=null},true);
 document.addEventListener('visibilitychange',function(){if(document.hidden&&VP)vpStop(true)});
+window.vpPageAct=function(a){try{if(VP)vpStop(false)}catch(_){}try{if(window.NotisNative&&NotisNative.sttStop)NotisNative.sttStop()}catch(_){}
+ if(a==='rd'){if($('noteFull')&&$('noteFull').classList.contains('show')&&typeof noteRead==='function')noteRead();else if(window.vpReadPage)vpReadPage();return}
+ if(a==='dc'){if($('noteFull')&&$('noteFull').classList.contains('show')){if(typeof dictStart==='function')dictStart();return}if(typeof fullNew==='function')fullNew();setTimeout(function(){if(typeof dictStart==='function')dictStart()},80);return}
+ if(a==='rc'){window.__recStay=!($('noteFull')&&$('noteFull').classList.contains('show'));if(typeof recOpen==='function')recOpen()}};
+window.vpPageMenu=function(anchor){var old=document.getElementById('vcMenu');if(old)old.remove();var m=document.createElement('div');m.id='vcMenu';
+ m.innerHTML='<button type="button" class="vci" data-vc="read"><span>'+esc(TR('Citire'))+'</span><span class="vico vemo" aria-hidden="true">🔊</span></button><div class="vcs"></div><button type="button" class="vci" data-vc="dict"><span>'+esc(TR('Dictare'))+'</span><span class="vico vemo" aria-hidden="true">🗣️</span></button><div class="vcs"></div><button type="button" class="vci" data-vc="rec"><span>'+esc(TR('Înregistrare'))+'</span><span class="vico vemo" aria-hidden="true">🔴</span></button>';
+ document.body.appendChild(m);var r=anchor.getBoundingClientRect();m.style.left=Math.max(8,Math.min(window.innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+'px';m.style.bottom=(window.innerHeight-r.top+8)+'px';
+ m.onclick=function(ev){var b=ev.target.closest('[data-vc]');if(!b)return;var k=b.dataset.vc;m.remove();vpPageAct(k==='read'?'rd':k==='dict'?'dc':'rc')};
+ setTimeout(function(){document.addEventListener('pointerdown',function x(e){if(!m.parentNode){document.removeEventListener('pointerdown',x,true);return}if(!e.target.closest||!e.target.closest('#vcMenu')){m.remove();document.removeEventListener('pointerdown',x,true)}},true)},0)};
 try{var _lc=lpClose;lpClose=function(){var b=$('lpBox');if(b)b.classList.remove('vpc');return _lc.apply(this,arguments)}}catch(_){}
 if(typeof DEMO!=='undefined'&&DEMO&&typeof notes!=='undefined'&&!notes.some(function(n){return n.id==='vpdemo'})){var now=new Date().toISOString(),tb=typeof findNT==='function'&&findNT(noteTab),tab=tb&&!tb.kind?noteTab:'d';
  var tx=TR('Dictare')+'\n'+TR('Prima linie este titlul.')+'\n'+TR('Încă un rând din textul dictat.');

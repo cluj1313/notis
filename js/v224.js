@@ -26,9 +26,9 @@ function sepPal(li){var n=findN(li.dataset.id);if(!n)return;menu(li,sepPalHtml(n
 $('lpMenu').addEventListener('click',function(e){var c=lpCur;if(!c||!c.spx||lpJust)return;var b=e.target.closest('button');if(!b)return;e.stopPropagation();e.preventDefault();
  var li=c.li,id=li&&li.dataset&&li.dataset.id,n=id&&findN(id),a=b.dataset.spx;
  if(c.spx==='sepc'){if(!n){lpClose();return}if(b.classList.contains('nsplus')){var ix=b.parentNode.querySelector('.nshex');if(ix)ix.click();return}var col=b.dataset.spc;if(col==null)return;if(col)n.color=col;else delete n.color;n.updatedAt=new Date().toISOString();saveNotes();renderNotes();return}
- if(a==='mic'){micMenu(li);return}
+ if(a==='mic'){lpClose();if(window.vpPageMenu)vpPageMenu(li);return}
  lpClose();
- if(a==='newn'){fullNew();return}if(a==='news'){sepNew();return}if(a==='rd'){if(window.vpReadPage)vpReadPage();return}if(a==='dc'){if(window.vpStart)vpStart('dict');return}if(a==='rc'){if(window.vpStart)vpStart('rec');return}if(!n)return;
+ if(a==='newn'){fullNew();return}if(a==='news'){sepNew();return}if(a==='rd'||a==='dc'||a==='rc'){if(window.vpPageAct)vpPageAct(a,li);return}if(!n)return;
  if(a==='ren'){jvPrompt(TR('Redenumește'),String(n.text||'').trim(),function(v){v=String(v||'').trim();if(!v)return;n.text=v;n.updatedAt=new Date().toISOString();saveNotes();renderNotes()});return}
  if(a==='col'){var l2=q('#notesList .nsep[data-id="'+id+'"]');if(l2)sepPal(l2);return}
  if(a==='mv'){toast(TR('Ține apăsat și trage'));return}
