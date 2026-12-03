@@ -10,6 +10,9 @@ function BI(a,svg,lab){return '<button data-spx="'+a+'">'+svg+'<span>'+esc(lab)+
 var IC_NOTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h8l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>';
 var IC_SEP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h6M15 12h6"/><rect x="9" y="9" width="6" height="6" rx="3"/></svg>';
 var IC_MIC='<span class="vpmic" aria-hidden="true">🎙️</span>';
+var IC_READ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10v4h3l4 3V7L7 10H4z"/><path d="M15.5 9a3.5 3.5 0 0 1 0 6M18 7a6.5 6.5 0 0 1 0 10"/></svg>';
+var IC_REC='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5" fill="#e5484d"/></svg>';
+function micMenu(li){menu(li,'<div class="lph">'+esc(TR('Microfon'))+'</div>'+BI('rd',IC_READ,TR('Citește'))+BI('dc',IC_MIC,TR('Dictează'))+BI('rc',IC_REC,TR('Înregistrează')),'fab')}
 /* + → Notiță / Separator / Microfon (only on plain note tabs; other tab kinds keep their own +) */
 $('noteFab').addEventListener('click',function(e){if(!plainTab()||(typeof selOn==='function'&&selOn()))return;e.stopImmediatePropagation();e.preventDefault();
  menu(this,'<div class="lph">'+esc(TR('Adaugă'))+'</div>'+BI('newn',IC_NOTE,TR('Notiță'))+BI('news',IC_SEP,TR('Separator'))+BI('mic',IC_MIC,TR('Microfon')),'fab')},true);
@@ -23,8 +26,9 @@ function sepPal(li){var n=findN(li.dataset.id);if(!n)return;menu(li,sepPalHtml(n
 $('lpMenu').addEventListener('click',function(e){var c=lpCur;if(!c||!c.spx||lpJust)return;var b=e.target.closest('button');if(!b)return;e.stopPropagation();e.preventDefault();
  var li=c.li,id=li&&li.dataset&&li.dataset.id,n=id&&findN(id),a=b.dataset.spx;
  if(c.spx==='sepc'){if(!n){lpClose();return}if(b.classList.contains('nsplus')){var ix=b.parentNode.querySelector('.nshex');if(ix)ix.click();return}var col=b.dataset.spc;if(col==null)return;if(col)n.color=col;else delete n.color;n.updatedAt=new Date().toISOString();saveNotes();renderNotes();return}
+ if(a==='mic'){micMenu(li);return}
  lpClose();
- if(a==='newn'){fullNew();return}if(a==='news'){sepNew();return}if(a==='mic'){if(window.vpStart)vpStart();return}if(!n)return;
+ if(a==='newn'){fullNew();return}if(a==='news'){sepNew();return}if(a==='rd'){if(window.vpReadPage)vpReadPage();return}if(a==='dc'){if(window.vpStart)vpStart('dict');return}if(a==='rc'){if(window.vpStart)vpStart('rec');return}if(!n)return;
  if(a==='ren'){jvPrompt(TR('Redenumește'),String(n.text||'').trim(),function(v){v=String(v||'').trim();if(!v)return;n.text=v;n.updatedAt=new Date().toISOString();saveNotes();renderNotes()});return}
  if(a==='col'){var l2=q('#notesList .nsep[data-id="'+id+'"]');if(l2)sepPal(l2);return}
  if(a==='mv'){toast(TR('Ține apăsat și trage'));return}

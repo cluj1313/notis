@@ -43,8 +43,19 @@ function vpStop(keep){var V=VP;if(!V)return;clearInterval(V.iv);var mode=V.mode,
  vpSttStop();VP=null;vpClear();if(keep)vpSaveDict(tx)}
 function vpMode(mode){if(!VP||VP.mode===mode)return;if(VP.mode==='rec')vpTakeRec(false,function(){});VP.mode=mode;VP.t0=Date.now();VP.heard=Date.now();var el=$('vpLive');if(el)el.dataset.mode='';vpMount();if(mode==='rec'){vpStt();vpRecStart()}else vpStt()}
 function vpTick(){if(!VP||!VP.on)return;var s=VP.t0?(Date.now()-VP.t0)/1000:0;vpPaint();if(s>=600){vpStop(true);return}if(VP.mode!=='rec'&&Date.now()-(VP.heard||0)>30000)vpStop(true)}
-window.vpStart=function(){try{if(typeof dict!=='undefined'&&dict.on&&typeof dictStop==='function')dictStop()}catch(_){}try{if(typeof QR!=='undefined'&&QR&&typeof qrStop==='function')qrStop(true)}catch(_){}try{if(typeof auStop==='function')auStop()}catch(_){}
- if(VP){vpStop(true);return}VP={mode:'dict',on:1,tx:'',t0:Date.now(),heard:Date.now(),stx:0};vpMount();vpStt();clearInterval(VP.iv);VP.iv=setInterval(vpTick,250);toast(TR('Vorbește acum…'))};
+window.vpStart=function(mode){try{if(typeof dict!=='undefined'&&dict.on&&typeof dictStop==='function')dictStop()}catch(_){}try{if(typeof stopSpeaking==='function')stopSpeaking()}catch(_){}try{if(typeof QR!=='undefined'&&QR&&typeof qrStop==='function')qrStop(true)}catch(_){}try{if(typeof auStop==='function')auStop()}catch(_){}
+ if(VP){vpStop(true);return}mode=mode==='rec'?'rec':'dict';VP={mode:mode,on:1,tx:'',t0:Date.now(),heard:Date.now(),stx:0};vpMount();if(mode==='rec'){vpStt();vpRecStart()}else vpStt();clearInterval(VP.iv);VP.iv=setInterval(vpTick,250);toast(TR('Vorbește acum…'))};
+window.vpReadPage=function(){if(typeof speaking!=='undefined'&&speaking&&speakKey==='notepage'){stopSpeaking();return}if(VP)vpStop(false);
+ var rows=document.querySelectorAll('#notesList > li'),segs=[],tab=typeof findNT==='function'?findNT(noteTab):null;
+ if(tab&&tab.name)segs.push(prepSeg(null,String(tab.name)));
+ rows.forEach(function(li){if(li.id==='vpLive')return;
+  if(li.classList.contains('nsep')){var p=li.querySelector('.sepp'),tx=p?p.textContent.trim():'';if(tx)segs.push(prepSeg(p,tx));return}
+  if(li.classList.contains('nfo')){var nm=li.querySelector('.t');if(nm&&nm.textContent.trim())segs.push(prepSeg(nm,nm.textContent.trim()));return}
+  var id=li.getAttribute('data-id'),n=id&&typeof findN==='function'?findN(id):null;if(!n||(n.lock&&!n._key))return;var text='';
+  if(n.type==='check'){var items=(n.items||[]).filter(function(x){return String(x.text||'').trim()});text=(n.title?String(n.title).trim()+'. ':'')+items.map(function(x){return String(x.text).trim()}).join('. ')}
+  else text=String(n.text||'').trim();
+  if(!text)return;if(text.length>700)text=text.slice(0,700);segs.push(prepSeg(li,text))});
+ if(segs.length<2&&!(rows.length)){toast(TR('Lista e goală.'));return}if(!segs.length){toast(TR('Lista e goală.'));return}speak(segs,'notepage')};
 var _rn=renderNotes;renderNotes=function(){var r=_rn.apply(this,arguments);if(VP)vpMount();return r};
 function ask(txt,yes){var m=$('cfModal'),cf=m.querySelector('.cftxt'),t0=cf.textContent,ok=$('cfOk'),no=$('cfNo'),o0=ok.textContent,n0=no.textContent;cf.textContent=txt;ok.textContent=TR('Da');no.textContent=TR('Nu');var back=function(){cf.textContent=t0;ok.textContent=o0;no.textContent=n0};ok.onclick=function(){jvClose('cfModal');back();yes()};no.onclick=function(){jvClose('cfModal');back()};m.classList.add('show')}
 function vpTrash(n,txt){ask(txt,function(){n.del=new Date().toISOString();n.delTab=n.tab;if(VPA&&VPA.id===n.id)vpAStop();saveNotes();renderNotes();toast(TR('Mutată în coș'))})}
