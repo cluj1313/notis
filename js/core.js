@@ -689,7 +689,7 @@ function speakBrowser(segs,gen,mx){
  if(!mx&&voicesReady&&!langVoices.length&&(NTTS||allVoices.length)){voiceMissing();return Promise.resolve()}
  var p=Promise.resolve();segs.forEach(function(s){p=p.then(function(){if(gen===kGen)return speakBrowserSeg(s,gen)})});return p}
 
-function stopSpeaking(){var hold=speakKey==='note'&&rdSaved&&rdSaved.parts&&rdSaved.i<rdSaved.parts.length;kGen++;try{TTS.flush()}catch(_){}sources.forEach(function(s){try{s.stop()}catch(e){}});sources=[];
+function stopSpeaking(){var hold=speakKey==='note'&&rdSaved&&rdSaved.parts&&rdSaved.i<rdSaved.parts.length;if(hold)try{rdCapture()}catch(_){}kGen++;try{TTS.flush()}catch(_){}sources.forEach(function(s){try{s.stop()}catch(e){}});sources=[];
  if(window.speechSynthesis)speechSynthesis.cancel();if(NTTS)try{NTTS.ttsStop();ttsCb={}}catch(_){}if(hold)rdSaved.paused=true;try{nrMarkStop()}catch(_){}try{rdSpotStop()}catch(_){}clearActive();speaking=false;speakKey=null;updEq();try{rdPaint()}catch(_){}}
 /* v138: per-segment language detection (offline heuristic) for read-aloud */
 var LD_SW={ro:'și si în in este sunt să sa nu cu pe la de care pentru mai dar sau ce un o ale lui am ai au fost acest această aceasta fi poate doar foarte unde când cand trebuie face',
@@ -764,11 +764,11 @@ function rdPieces(text){var out=[],n=text.length,i=0,para=0;
  function add(a,b){var raw=text.slice(a,b),s=raw.replace(/\s+/g,' ').trim();if(!s)return;var lead=raw.search(/\S/);if(lead<0)return;var tail=raw.length-raw.replace(/\s+$/,'').length;out.push({a:a+lead,b:a+raw.length-tail,text:s,para:para})}
  while(i<n){var jumped=false;while(i<n&&/\s/.test(text.charAt(i))){if(text.charAt(i)==='\n'&&text.charAt(i+1)==='\n'){para++;jumped=true}i++}if(i>=n)break;if(jumped&&out.length){}
   var start=i,blank=text.indexOf('\n\n',i),end=blank<0?n:blank;
-  if(end-start<=420){add(start,end);i=end;continue}
+  if(end-start<=240){add(start,end);i=end;continue}
   var j=start;while(j<end){while(j<end&&/\s/.test(text.charAt(j)))j++;if(j>=end)break;var k=j,cut=0;
-   for(;k<end;k++){var ch=text.charAt(k);if(/[.!?…]/.test(ch)){var bit=text.slice(Math.max(j,k-16),k+1).trim().split(/\s+/).pop()||'';if(!rdAbbr(bit)&&(k+1>=end||/\s/.test(text.charAt(k+1)))){if(k+1-j>=280||k+1>=end){cut=k+1;break}}}
-    if(k-j>=380){var sp=text.lastIndexOf(' ',k);cut=sp>j+30?sp:k;break}}
-   if(cut<=j)cut=Math.min(end,j+380);add(j,cut);j=cut}i=end}
+   for(;k<end;k++){var ch=text.charAt(k);if(/[.!?…]/.test(ch)){var bit=text.slice(Math.max(j,k-16),k+1).trim().split(/\s+/).pop()||'';if(!rdAbbr(bit)&&(k+1>=end||/\s/.test(text.charAt(k+1)))){if(k+1-j>=90||k+1>=end){cut=k+1;break}}}
+    if(k-j>=220){var sp=text.lastIndexOf(' ',k);cut=sp>j+30?sp:k;break}}
+   if(cut<=j)cut=Math.min(end,j+220);add(j,cut);j=cut}i=end}
  return out}
 function rdBuild(segs){var parts=[],basePara=0;segs.forEach(function(seg){var pcs=rdPieces(seg.text||''),base=seg.a||0,max=0;pcs.forEach(function(pc){if(pc.para>max)max=pc.para;parts.push({text:pc.text,ta:seg.ta||null,a:base+pc.a,b:base+pc.b,para:basePara+pc.para})});basePara+=max+1});return parts}
 function rdRate(){var r=+cfg.readRate;return r>=0.6&&r<=1.8?r:1}
@@ -795,13 +795,25 @@ function rdArm(gen,i){if(gen!==kGen||!rdSaved)return;var parts=rdSaved.parts;if(
  u.onend=function(){if(gen!==kGen)return;rdSaved.fail=0;if(i+1>=parts.length)rdDone(gen);else if(!rdSaved.armed[i+1])rdArm(gen,i+1)};
  u.onerror=function(ev){if(gen!==kGen)return;var err=ev&&ev.error;if(err==='interrupted'||err==='canceled')return;rdSaved.armed[i]=0;rdSaved.fail=(rdSaved.fail||0)+1;if(rdSaved.fail>=3){rdSaved.i=i;stopSpeaking();return}rdSaved.i=i+1;rdArm(gen,i+1)};
  try{speechSynthesis.speak(u)}catch(_){rdSaved.armed[i]=0;rdSaved.fail=(rdSaved.fail||0)+1;if(rdSaved.fail>=3)rdDone(gen);else rdArm(gen,i+1)}}
-function rdNative(gen,i){if(gen!==kGen||!rdSaved)return;var parts=rdSaved.parts;if(i>=parts.length){rdDone(gen);return}rdSaved.i=i;var p=parts[i];rdSaved.word='';rdShow(p);var id='r'+(++ttsN),done=false;
- function go(ok){if(done||gen!==kGen)return;done=true;clearTimeout(tm);delete ttsCb[id];if(!ok){rdSaved.fail=(rdSaved.fail||0)+1;if(rdSaved.fail>=3){stopSpeaking();return}}else rdSaved.fail=0;rdNative(gen,i+1)}
- ttsCb[id]={onstart:function(){ttsLd(false)},onboundary:function(e){if(gen===kGen)rdWord(p,e.charIndex||0)},onend:function(){go(true)},onerror:function(){go(false)}};
- var tm=setTimeout(function(){go(true)},Math.min(90000,4000+p.text.length*120/(rdSaved.rate||1)));
- if(!NTTS.ttsSpeak(p.text,rdSaved.voiceName||'',rdSaved.lang,rdSaved.rate,rdSaved.pitch,id))go(false)}
-function rdRun(i){if(!rdSaved||!rdSaved.parts||!rdSaved.parts.length)return;if(i<0)i=0;if(i>=rdSaved.parts.length)i=rdSaved.parts.length-1;stopSpeaking();var gen=++kGen;rdSaved.paused=false;rdSaved.fail=0;rdSaved.armed={};rdSaved.i=i;rdSaved.rate=rdRate();speaking=true;speakKey='note';ttsWait=true;updEq();unlockAudio();setStatus(TR('Vorbesc…'));ttsLd(false);var sb=$('nfStopRead');if(sb)sb.classList.add('on');try{nrMark(rdSaved.anchor,rdSaved.anchorAt)}catch(_){}rdPaint();if(NTTS||!window.speechSynthesis){if(!NTTS){toast(TR('Sinteza vocală nu e disponibilă'));rdDone(gen);return}rdNative(gen,i)}else rdArm(gen,i)}
-function rdStart(segs,anchor,at){var parts=rdBuild(segs);if(!parts.length){toast(TR('Notița e goală'));return}var lang=nrLang||NL;rdSaved={nid:fullId||'',parts:parts,i:0,paused:false,fail:0,armed:{},rate:rdRate(),pitch:curPitch(),voice:!nrLang&&roVoice&&!roVoice.nat?roVoice:null,voiceName:!nrLang&&roVoice?roVoice.name:'',lang:lang,tag:TTS_TAG[lang]||lang||ttsTag(),anchor:anchor,anchorAt:at||0,word:''};rdRun(0)}
+function rdChoices(){var a=[],seen={};vMenuL().forEach(function(v){a.push({id:v.id,label:vlName(v),neural:v});seen[v.id]=1});(langVoices||[]).slice().sort(function(x,y){return maleScore(y)-maleScore(x)}).forEach(function(v){var id='phone:'+v.name;if(seen[id])return;seen[id]=1;a.push({id:id,label:v.name+(maleScore(v)>0?' ♂':''),phone:v})});if(!a.length)a.push({id:'phone',label:TR('Vocea telefonului'),phone:roVoice});return a}
+function rdPick(){var all=rdChoices(),id=nrLang||cfg.readVoice||'',hit=id?all.filter(function(c){return c.id===id})[0]:null;if(hit)return hit;var n=all.filter(function(c){return c.neural})[0];if(n)return n;var m=all.filter(function(c){return c.phone&&maleScore(c.phone)>0})[0];return m||all[0]}
+function rdApply(s){var c=rdPick();s.pick=c;s.neural=c.neural||null;s.phone=c.phone||null;s.voiceName=c.phone?c.phone.name:(!c.neural&&roVoice?roVoice.name:'');s.voice=c.phone&&!c.phone.nat?c.phone:null;s.lang=(c.neural&&c.neural.lang)||(c.phone&&c.phone.lang)||NL;s.tag=TTS_TAG[ldBase(s.lang)]||s.lang||ttsTag();s.pitch=c.neural?1:(cfg.pitch!=null?+cfg.pitch:1);return s}
+function rdCapture(){if(!rdSaved||!rdSaved.parts)return;var i=rdSaved.i||0,p=rdSaved.parts[i];if(!p)return;var ch=rdSaved.liveCh||0;if(!(ch>1)&&rdSaved.t0){var spoken=rdSaved.spoken||p.text,frac;if(rdSaved.durMs>400)frac=Math.min(0.92,(Date.now()-rdSaved.t0)/rdSaved.durMs);else frac=Math.min(0.92,(Date.now()-rdSaved.t0)/1000*12*(rdSaved.rate||1)/Math.max(12,spoken.length));ch=Math.floor(frac*spoken.length)+(rdSaved.skip||0)}while(ch>0&&ch<p.text.length&&/\S/.test(p.text.charAt(ch-1))&&/\S/.test(p.text.charAt(ch)))ch--;if(ch>1&&ch<p.text.length-1){rdSaved.ch=ch;rdSaved.chFor=i}}
+function rdUtter(i){var p=rdSaved.parts[i];if(!p)return '';var ch=rdSaved.chFor===i&&rdSaved.ch>0?rdSaved.ch:0;rdSaved.ch=0;rdSaved.chFor=null;var text=ch?p.text.slice(ch).replace(/^\s+/,''):p.text;rdSaved.skip=p.text.length-text.length;rdSaved.spoken=text;if(!rdSaved.neural)text=text.replace(/,\s+/g,',\n').replace(/([.!?…])\s+/g,'$1\n');return text}
+function rdNeural(gen,i){if(gen!==kGen||!rdSaved)return;var parts=rdSaved.parts,v=rdSaved.neural;if(i>=parts.length){rdDone(gen);return}if(!v){rdNative(gen,i);return}rdSaved.i=i;var text=rdUtter(i);if(!text){rdNeural(gen,i+1);return}rdSaved.word='';rdShow(parts[i]);
+ function play(r){if(gen!==kGen||!r||!r.pcm)return;unlockAudio();if(!actx)return;var pcm=TTS.fx?TTS.fx(r.pcm,r.sr,1,+cfg.tone||1):r.pcm,buf=actx.createBuffer(1,pcm.length,r.sr);if(buf.copyToChannel)buf.copyToChannel(pcm,0);else buf.getChannelData(0).set(pcm);var src=actx.createBufferSource();src.buffer=buf;src.connect(actx.destination);sources.push(src);rdSaved.t0=Date.now();rdSaved.durMs=pcm.length/r.sr*1000;ttsLd(false);src.onended=function(){if(gen!==kGen)return;rdSaved.fail=0;rdSaved.liveCh=0;rdNeural(gen,i+1)};src.start(Math.max(actx.currentTime+.02,0));if(i+1<parts.length&&!rdSaved.syn[i+1])rdSaved.syn[i+1]=TTS.synth(v.id,parts[i+1].text,{speed:(cfg.rate||1.25)*(rdRate()||1)})}
+ var speed=(cfg.rate||1.25)*(rdRate()||1);var job=rdSaved.syn[i]||TTS.init(v.engine).then(function(){return TTS.synth(v.id,text,{speed:speed})});rdSaved.syn[i]=job;
+ job.then(function(r){if(gen!==kGen)return;play(r)}).catch(function(){if(gen!==kGen||!rdSaved)return;rdSaved.fail=(rdSaved.fail||0)+1;if(rdSaved.fail>=2){rdSaved.neural=null;rdNative(gen,i);return}rdNeural(gen,i+1)})}
+function rdNative(gen,i){if(gen!==kGen||!rdSaved)return;var parts=rdSaved.parts;if(i>=parts.length){rdDone(gen);return}rdSaved.i=i;var p=parts[i],text=rdUtter(i);if(!text){rdNative(gen,i+1);return}rdSaved.word='';rdSaved.liveCh=0;rdShow(p);var id='r'+(++ttsN),done=false,started=false;
+ function go(ok){if(done||gen!==kGen)return;done=true;clearTimeout(tm);delete ttsCb[id];if(!ok){rdSaved.fail=(rdSaved.fail||0)+1;if(rdSaved.fail>=3){rdSaved.i=i;stopSpeaking();return}}else rdSaved.fail=0;rdNative(gen,i+1)}
+ ttsCb[id]={onstart:function(){started=true;ttsLd(false);rdSaved.t0=Date.now();rdSaved.durMs=Math.max(800,text.length*70/(rdSaved.rate||1))},onboundary:function(e){if(gen!==kGen)return;rdSaved.liveCh=(rdSaved.skip||0)+(e.charIndex||0);rdWord(p,e.charIndex||0)},onend:function(){go(true)},onerror:function(){go(false)}};
+ var tm=setTimeout(function(){if(!started)go(false)},8000);
+ var rate=rdSaved.rate,pitch=rdSaved.pitch,voice=rdSaved.voiceName||'';
+ if(NTTS){if(!NTTS.ttsSpeak(text,voice,rdSaved.lang,rate,pitch,id))go(false);return}
+ if(!window.speechSynthesis){go(false);return}var u=new SpeechSynthesisUtterance(text);u.lang=rdSaved.tag;if(rdSaved.voice){u.voice=rdSaved.voice;u.lang=rdSaved.voice.lang||rdSaved.tag}else if(rdSaved.phone){try{var ov=speechSynthesis.getVoices().filter(function(x){return x.name===rdSaved.phone.name});if(ov[0])u.voice=ov[0]}catch(_){}}u.rate=rate;u.pitch=pitch;
+ u.onstart=ttsCb[id].onstart;u.onboundary=function(e){if(gen===kGen&&(!e.name||e.name==='word'))ttsCb[id].onboundary(e)};u.onend=function(){go(true)};u.onerror=function(ev){var err=ev&&ev.error;if(err==='interrupted'||err==='canceled')return;go(false)};try{speechSynthesis.speak(u)}catch(_){go(false)}}
+function rdRun(i){if(!rdSaved||!rdSaved.parts||!rdSaved.parts.length)return;if(i<0)i=0;if(i>=rdSaved.parts.length)i=rdSaved.parts.length-1;if(speaking&&speakKey==='note')rdCapture();var keepCh=rdSaved.ch,keepFor=rdSaved.chFor;stopSpeaking();var gen=++kGen;rdApply(rdSaved);rdSaved.paused=false;rdSaved.fail=0;rdSaved.armed={};rdSaved.syn={};rdSaved.i=i;rdSaved.ch=keepCh;rdSaved.chFor=keepFor;rdSaved.rate=rdRate();speaking=true;speakKey='note';ttsWait=true;updEq();unlockAudio();setStatus(TR('Vorbesc…'));ttsLd(false);var sb=$('nfStopRead');if(sb)sb.classList.add('on');try{nrMark(rdSaved.anchor,rdSaved.anchorAt)}catch(_){}rdPaint();if(rdSaved.neural)rdNeural(gen,i);else rdNative(gen,i)}
+function rdStart(segs,anchor,at){var parts=rdBuild(segs);if(!parts.length){toast(TR('Notița e goală'));return}rdSaved=rdApply({nid:fullId||'',parts:parts,i:0,paused:false,fail:0,armed:{},syn:{},rate:rdRate(),anchor:anchor,anchorAt:at||0,word:'',ch:0});rdRun(0)}
 var rdSaved=null;
 function speak(segs,key){
  stopSpeaking();var gen=++kGen;speaking=true;speakKey=key||null;ttsWait=true;updEq();unlockAudio();
@@ -2051,8 +2063,10 @@ function nrCode(){var v=nrLang&&TTS.voice(nrLang);return v?String(v.lang).toUppe
 function nrLMClose(){var m=$('nrLM');if(m)m.remove();document.removeEventListener('pointerdown',nrLMOut,true)}
 function nrLMOut(ev){var m=$('nrLM');if(m&&!m.contains(ev.target)){ev.stopPropagation();nrLMClose()}}
 var nrLMMore=0,nrVlQv='',nrLMAnchor=null;
-function nrLMHtml(){var h='<button type="button" class="nrli'+(nrLang?'':' on')+'" data-v="">'+esc(TR('Automat'))+'</button>';
- vMenuL().forEach(function(v){h+='<button type="button" class="nrli'+(nrLang===v.id?' on':'')+'" data-v="'+v.id+'">'+esc(vlName(v))+'</button>'});
+function nrLMHtml(){var h='<button type="button" class="nrli'+(!nrLang&&!cfg.readVoice?' on':'')+'" data-v="">'+esc(TR('Automat'))+'</button>';
+ vMenuL().forEach(function(v){h+='<button type="button" class="nrli'+((nrLang||cfg.readVoice)===v.id?' on':'')+'" data-v="'+v.id+'">'+esc(vlName(v))+'</button>'});
+ (langVoices||[]).slice().sort(function(a,b){return maleScore(b)-maleScore(a)}).forEach(function(v){var id='phone:'+v.name;h+='<button type="button" class="nrli'+((nrLang||cfg.readVoice)===id?' on':'')+'" data-v="'+esc(id)+'">'+esc(v.name+(maleScore(v)>0?' ♂':''))+'</button>'});
+ if(!vMenuL().length&&!(langVoices||[]).some(function(v){return maleScore(v)>0}))h+='<button type="button" class="nrli" data-nr="inst">'+esc(TR('Instalează o voce'))+'</button>';
  h+='<hr class="nrsep"><button type="button" class="nrli nrmoreb" data-nr="more">'+esc(TR('Voci de citire'))+'</button>';
  if(nrLMMore){var q=(nrVlQv||'').trim().toLowerCase(),all=TTS.ALL.slice();all.sort(function(a,b){return vlName(a).localeCompare(vlName(b))});
   if(q)all=all.filter(function(v){return (vlName(v)+' '+(v.lang||'')+' '+(v.id||'')).toLowerCase().indexOf(q)>=0});
@@ -2065,7 +2079,7 @@ function nrLMPaint(){var m=$('nrLM');if(!m)return;var q=$('nrVlQ');if(q)nrVlQv=q
 function nrLMOpen(anchor){nrLMClose();nrLMMore=0;nrVlQv='';var b=anchor&&anchor.getClientRects&&anchor.getClientRects().length?anchor:($('nfMic')&&$('nfMic').getClientRects().length?$('nfMic'):$('nfRead'));if(!b)return;nrLMAnchor=b;
  var m=document.createElement('div');m.id='nrLM';m.className='card';m.setAttribute('role','menu');m.innerHTML=nrLMHtml();document.body.appendChild(m);nrLMPlace(m,b);
  setTimeout(function(){document.addEventListener('pointerdown',nrLMOut,true)},0)}
-document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('#nrLM .nrli');if(!t)return;if(t.getAttribute('data-nr')==='more'){nrLMMore=!nrLMMore;nrLMPaint();return}var id=t.getAttribute('data-v')||null;nrLang=id;nrLMClose();if(speaking&&speakKey==='note')stopSpeaking();noteRead('cursor')});
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('#nrLM .nrli');if(!t)return;if(t.getAttribute('data-nr')==='more'){nrLMMore=!nrLMMore;nrLMPaint();return}if(t.getAttribute('data-nr')==='inst'){nrLMClose();installVoice();return}var id=t.getAttribute('data-v')||null;nrLang=id||null;cfg.readVoice=id||'';try{LS.set('ns_cfg',cfg)}catch(_){}nrLMClose();if(speaking&&speakKey==='note')stopSpeaking();noteRead('cursor')});
 (function(){var b=$('nfRead'),T=0,sx=0,sy=0,fired=false;if(!b)return;
  b.addEventListener('pointerdown',function(e){fired=false;sx=e.clientX;sy=e.clientY;clearTimeout(T);T=setTimeout(function(){fired=true;try{navigator.vibrate&&navigator.vibrate(20)}catch(_){}nrLMOpen()},450)});
  b.addEventListener('pointermove',function(e){if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)clearTimeout(T)});
@@ -3389,8 +3403,9 @@ document.addEventListener('click',function(e){if(e.target&&e.target.id==='ndDone
  function openVc(anchor){closeVc();var m=document.createElement('div');m.id='vcMenu';
   var reading=speaking&&speakKey==='note',paused=rdSaved&&rdSaved.paused&&rdSaved.nid===(fullId||'');
   function spd(){return '<div class="vci" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>'+esc(TR('Viteză'))+'</span><span style="display:flex;align-items:center;gap:6px"><button type="button" data-vc="slower">−</button><span id="rdRateLbl">'+rdRateTxt()+'</span><button type="button" data-vc="faster">+</button></span></div>'}
+  var voiceBtn='<div class="vcs"></div><button type="button" class="vci" data-vc="voice"><span>'+esc(TR('Voce'))+': '+esc(rdPick().label)+'</span></button>';
   var h=reading?'<button type="button" class="vci" data-vc="stop"><span>'+esc(TR('Oprește'))+'</span><span class="vico vemo" aria-hidden="true">⏹</span></button>':(paused?'<button type="button" class="vci" data-vc="resume"><span>'+esc(TR('Reia'))+'</span><span class="vico vemo" aria-hidden="true">🔊</span></button><div class="vcs"></div><button type="button" class="vci" data-vc="para"><span>'+esc(TR('Reia paragraful'))+'</span></button><div class="vcs"></div><button type="button" class="vci" data-vc="cursor"><span>'+esc(TR('De la cursor'))+'</span></button>':'<button type="button" class="vci" data-vc="read"><span>'+esc(TR('Citire'))+'</span><span class="vico vemo" aria-hidden="true">🔊</span></button>');
-  h+='<div class="vcs"></div>'+spd();
+  h+='<div class="vcs"></div>'+spd()+voiceBtn;
   h+='<div class="vcs"></div><button type="button" class="vci" data-vc="dict"><span>'+esc(TR('Dictare'))+'</span><span class="vico vemo" aria-hidden="true">🗣️</span></button>';
   h+='<div class="vcs"></div><button type="button" class="vci" data-vc="rec"><span>'+esc(TR('Înregistrare'))+'</span><span class="vico vemo" aria-hidden="true">🔴</span></button>';
   m.innerHTML=h;document.body.appendChild(m);
@@ -3398,6 +3413,7 @@ document.addEventListener('click',function(e){if(e.target&&e.target.id==='ndDone
   m.style.bottom=(window.innerHeight-r.top+8)+'px';
   m.onclick=function(ev){var b=ev.target.closest('[data-vc]');if(!b)return;var k=b.dataset.vc;
    if(k==='slower'||k==='faster'){ev.preventDefault();rdBump(k==='faster'?1:-1);var lab=document.getElementById('rdRateLbl');if(lab)lab.textContent=rdRateTxt();return}
+   if(k==='voice'){ev.preventDefault();var all=rdChoices(),cur=rdPick(),at=0,n;all.forEach(function(c,ix){if(c.id===cur.id)at=ix});n=all[(at+1)%all.length];nrLang=n.id==='phone'?null:n.id;cfg.readVoice=n.id==='phone'?'':n.id;try{LS.set('ns_cfg',cfg)}catch(_){}if(speaking&&speakKey==='note'&&rdSaved){rdSaved.ch=0;rdSaved.chFor=null;rdRun(rdSaved.i)}else{var lab2=b.querySelector('span');if(lab2)lab2.textContent=TR('Voce')+': '+rdPick().label}return}
    closeVc();
    if(k==='stop'){stopSpeaking();return}
    if(k==='resume'){noteRead('resume');return}
