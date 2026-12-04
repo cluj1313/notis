@@ -1762,5 +1762,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "Ти у Різне › Клієнти › 2026. Рівнів можна створювати скільки завгодно: відкрий папку і торкнись кнопки папки вгорі. 📌 Закріпити: натисни й утримуй нотатку, потім торкнись 📌 у верхній панелі.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "Можна заблокувати будь-яку папку: торкнись ⋮ → 🔒 Заблокувати → вибери PIN із 4 цифр. Після виходу папка знову блокується.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Натисни й утримуй нотатку, потім торкнись 📌 у верхній панелі, щоб вона завжди була вгорі.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Натисни й утримуй нотатку, відпусти, потім знову натисни, утримуй і перетягни на інше місце. В іншу вкладку чи папку: ⋮ → Перемістити."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Натисни й утримуй нотатку, відпусти, потім знову натисни, утримуй і перетягни на інше місце. В іншу вкладку чи папку: ⋮ → Перемістити.",
+"Reia": "Продовжити",
+"Reia paragraful": "Продовжити абзац",
+"De la cursor": "Від курсора"
 };

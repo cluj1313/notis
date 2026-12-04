@@ -1762,5 +1762,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "Ты во вкладке Разное › Клиенты › 2026. Уровней можно создавать сколько угодно: открой папку и коснись кнопки папки вверху. 📌 Закрепить: нажми и удерживай заметку, затем коснись 📌 в верхней панели.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "Можно заблокировать любую папку: коснись ⋮ → 🔒 Заблокировать → выбери PIN из 4 цифр. При выходе папка снова блокируется.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Нажми и удерживай заметку, затем коснись 📌 в верхней панели, чтобы она всегда оставалась сверху.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Нажми и удерживай заметку, отпусти, затем снова нажми, удерживай и перетащи на другое место. В другую вкладку или папку: ⋮ → Переместить."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Нажми и удерживай заметку, отпусти, затем снова нажми, удерживай и перетащи на другое место. В другую вкладку или папку: ⋮ → Переместить.",
+"Reia": "Продолжить",
+"Reia paragraful": "Продолжить абзац",
+"De la cursor": "С курсора"
 };

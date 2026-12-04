@@ -1764,5 +1764,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "Si v Rôzne › Klienti › 2026. Úrovní môžeš robiť koľko chceš: vstúp do priečinka a klepni na tlačidlo priečinka hore. 📌 Pripnúť: podrž poznámku a klepni na 📌 v hornom paneli.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "Zamknúť môžeš ľubovoľný priečinok: klepni na ⋮ → 🔒 Zamknúť → vyber 4-miestny PIN. Pri odchode sa priečinok znova zamkne.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Podrž poznámku a klepni na 📌 v hornom paneli, aby zostala vždy hore.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Podrž poznámku, pusti, potom ju znova podrž a presuň na iné miesto. Do inej karty alebo priečinka: ⋮ → Presunúť."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Podrž poznámku, pusti, potom ju znova podrž a presuň na iné miesto. Do inej karty alebo priečinka: ⋮ → Presunúť.",
+"Reia": "Pokračovať",
+"Reia paragraful": "Pokračovať v odseku",
+"De la cursor": "Od kurzora"
 };

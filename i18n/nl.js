@@ -1764,5 +1764,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "Je bent in Diversen › Klanten › 2026. Je kunt zoveel niveaus maken als je wilt: open een map en tik bovenaan op de mapknop. 📌 Vastzetten: houd een notitie ingedrukt en tik op 📌 in de bovenbalk.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "Je kunt elke map vergrendelen: tik op ⋮ → 🔒 Vergrendelen → kies een pincode van 4 cijfers. Bij het verlaten wordt de map weer vergrendeld.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Houd een notitie ingedrukt en tik op 📌 in de bovenbalk zodat hij altijd bovenaan blijft.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Houd een notitie ingedrukt, laat los, houd opnieuw ingedrukt en sleep hem naar een andere plek. Naar een ander tabblad of een andere map: ⋮ → Verplaatsen."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Houd een notitie ingedrukt, laat los, houd opnieuw ingedrukt en sleep hem naar een andere plek. Naar een ander tabblad of een andere map: ⋮ → Verplaatsen.",
+"Reia": "Hervatten",
+"Reia paragraful": "Alinea hervatten",
+"De la cursor": "Vanaf de cursor"
 };

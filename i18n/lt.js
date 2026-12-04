@@ -1762,5 +1762,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "Esi skiltyje Įvairūs › Klientai › 2026. Lygių gali kurti kiek nori: atidaryk aplanką ir viršuje palieski aplanko mygtuką. 📌 Prisegti: ilgai spausk užrašą, tada viršutinėje juostoje palieski 📌.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "Gali užrakinti bet kurį aplanką: palieskite ⋮ → 🔒 Užrakinti → pasirinkite 4 skaitmenų PIN. Išėjus aplankas vėl užrakinamas.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Ilgai spausk užrašą, tada viršutinėje juostoje palieski 📌, kad jis visada liktų viršuje.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Ilgai spausk užrašą, atleisk, vėl ilgai spausk ir nuvilk į kitą vietą. Į kitą skirtuką ar aplanką: ⋮ → Perkelti."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Ilgai spausk užrašą, atleisk, vėl ilgai spausk ir nuvilk į kitą vietą. Į kitą skirtuką ar aplanką: ⋮ → Perkelti.",
+"Reia": "Tęsti",
+"Reia paragraful": "Tęsti pastraipą",
+"De la cursor": "Nuo žymeklio"
 };

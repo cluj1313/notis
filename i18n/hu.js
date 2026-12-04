@@ -1763,5 +1763,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "A Vegyes › Ügyfelek › 2026 mappában vagy. Annyi szintet hozhatsz létre, amennyit akarsz: lépj be egy mappába, és érintsd meg fent a mappa gombot. 📌 Kitűzés: nyomd hosszan a jegyzetet, majd érintsd meg a 📌 gombot a felső sávban.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "Bármelyik mappát zárolhatod: érintsd meg a ⋮ gombot → 🔒 Zárolás → válassz egy 4 számjegyű PIN-kódot. Kilépéskor a mappa újra zárolódik.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Nyomd hosszan a jegyzetet, majd érintsd meg a 📌 gombot a felső sávban, hogy mindig felül maradjon.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Nyomd hosszan a jegyzetet, engedd el, nyomd újra hosszan, és húzd másik helyre. Másik lapra vagy mappába: ⋮ → Áthelyezés."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Nyomd hosszan a jegyzetet, engedd el, nyomd újra hosszan, és húzd másik helyre. Másik lapra vagy mappába: ⋮ → Áthelyezés.",
+"Reia": "Folytatás",
+"Reia paragraful": "Bekezdés folytatása",
+"De la cursor": "A kurzortól"
 };

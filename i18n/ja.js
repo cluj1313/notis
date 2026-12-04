@@ -1762,5 +1762,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "今は その他 › クライアント › 2026 にいます。階層はいくつでも作れます：フォルダを開いて上のフォルダボタンをタップします。📌 ピン留め：ノートを長押しして、上のバーの📌をタップします。",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "どのフォルダもロックできます：⋮をタップ → 🔒ロック → 4桁のPINを選びます。終了するとフォルダは再びロックされます。",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "ノートを長押しして、上のバーの📌をタップすると、常に一番上に表示されます。",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "ノートを長押しして離し、もう一度長押ししてから別の位置へドラッグします。別のタブやフォルダへは：⋮ → 移動。"
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "ノートを長押しして離し、もう一度長押ししてから別の位置へドラッグします。別のタブやフォルダへは：⋮ → 移動。",
+"Reia": "再開",
+"Reia paragraful": "段落から再開",
+"De la cursor": "カーソルから"
 };

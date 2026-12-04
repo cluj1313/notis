@@ -1762,5 +1762,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "شما در متفرقه › مشتریان › 2026 هستید. می‌توانید هر تعداد سطح بسازید: وارد پوشه شوید و دکمهٔ پوشه را در بالا لمس کنید. 📌 سنجاق: یادداشتی را نگه دارید و در نوار بالا 📌 را لمس کنید.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "هر پوشه‌ای را می‌توانید قفل کنید: ⋮ را لمس کنید ← 🔒 قفل ← پین ۴ رقمی انتخاب کنید. هنگام خروج، پوشه دوباره قفل می‌شود.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "یادداشتی را نگه دارید و در نوار بالا 📌 را لمس کنید تا همیشه بالا بماند.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "یادداشتی را نگه دارید، رها کنید، دوباره نگه دارید و به جای دیگری بکشید. برای برگه یا پوشهٔ دیگر: ⋮ ← انتقال."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "یادداشتی را نگه دارید، رها کنید، دوباره نگه دارید و به جای دیگری بکشید. برای برگه یا پوشهٔ دیگر: ⋮ ← انتقال.",
+"Reia": "ادامه",
+"Reia paragraful": "ادامه بند",
+"De la cursor": "از مکان‌نما"
 };

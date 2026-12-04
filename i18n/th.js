@@ -1762,5 +1762,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "คุณอยู่ที่ อื่น ๆ › ลูกค้า › 2026 ทำกี่ระดับก็ได้: เปิดโฟลเดอร์แล้วแตะปุ่มโฟลเดอร์ด้านบน 📌 ปักหมุด: กดโน้ตค้างไว้ แล้วแตะ 📌 ที่แถบด้านบน",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "คุณล็อกโฟลเดอร์ใดก็ได้: แตะ ⋮ → 🔒 ล็อก → เลือก PIN 4 หลัก เมื่อออก โฟลเดอร์จะล็อกอีกครั้ง",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "กดโน้ตค้างไว้ แล้วแตะ 📌 ที่แถบด้านบนเพื่อให้อยู่บนสุดเสมอ",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "กดโน้ตค้างไว้แล้วปล่อย จากนั้นกดค้างอีกครั้งแล้วลากไปยังตำแหน่งอื่น หากต้องการย้ายไปแท็บหรือโฟลเดอร์อื่น: ⋮ → ย้าย"
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "กดโน้ตค้างไว้แล้วปล่อย จากนั้นกดค้างอีกครั้งแล้วลากไปยังตำแหน่งอื่น หากต้องการย้ายไปแท็บหรือโฟลเดอร์อื่น: ⋮ → ย้าย",
+"Reia": "เล่นต่อ",
+"Reia paragraful": "เล่นต่อจากย่อหน้า",
+"De la cursor": "จากเคอร์เซอร์"
 };

@@ -1764,5 +1764,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "Du bist in Sonstiges › Kunden › 2026. Du kannst beliebig viele Ebenen anlegen: Ordner öffnen und oben auf die Ordner-Schaltfläche tippen. 📌 Anheften: Notiz gedrückt halten und oben in der Leiste auf 📌 tippen.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "Du kannst jeden Ordner sperren: tippe auf ⋮ → 🔒 Sperren → wähle eine 4-stellige PIN. Beim Verlassen wird der Ordner wieder gesperrt.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Halte eine Notiz gedrückt und tippe oben in der Leiste auf 📌, damit sie immer oben bleibt.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Halte eine Notiz gedrückt, lass los, halte sie erneut gedrückt und ziehe sie an eine andere Stelle. In einen anderen Tab oder Ordner: ⋮ → Verschieben."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Halte eine Notiz gedrückt, lass los, halte sie erneut gedrückt und ziehe sie an eine andere Stelle. In einen anderen Tab oder Ordner: ⋮ → Verschieben.",
+"Reia": "Fortsetzen",
+"Reia paragraful": "Absatz fortsetzen",
+"De la cursor": "Ab Cursor"
 };

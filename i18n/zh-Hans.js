@@ -1762,5 +1762,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "你在 杂项 › 客户 › 2026。层级数量不限：打开文件夹，点按顶部的文件夹按钮。📌 置顶：长按一条笔记，然后点按顶部栏的 📌。",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "可以锁定任何文件夹：点按 ⋮ → 🔒 锁定 → 选择 4 位 PIN。退出时文件夹会再次锁定。",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "长按一条笔记，然后点按顶部栏的 📌，让它始终保持在最上面。",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "长按一条笔记后松开，再次长按并拖到其他位置。要移到其他标签页或文件夹：⋮ → 移动。"
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "长按一条笔记后松开，再次长按并拖到其他位置。要移到其他标签页或文件夹：⋮ → 移动。",
+"Reia": "继续",
+"Reia paragraful": "从本段继续",
+"De la cursor": "从光标处"
 };

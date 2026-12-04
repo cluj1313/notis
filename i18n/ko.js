@@ -1762,5 +1762,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "기타 › 고객 › 2026에 있습니다. 단계는 원하는 만큼 만들 수 있습니다: 폴더를 열고 위쪽 폴더 버튼을 누르세요. 📌 고정: 메모를 길게 누른 뒤 상단 바의 📌을 누르세요.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "어떤 폴더든 잠글 수 있습니다: ⋮을 누르고 → 🔒 잠금 → 4자리 PIN을 선택하세요. 나가면 폴더가 다시 잠깁니다.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "메모를 길게 누른 뒤 상단 바의 📌을 누르면 항상 맨 위에 유지됩니다.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "메모를 길게 눌렀다 놓은 뒤, 다시 길게 눌러 다른 위치로 끌어 옮기세요. 다른 탭이나 폴더로: ⋮ → 이동."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "메모를 길게 눌렀다 놓은 뒤, 다시 길게 눌러 다른 위치로 끌어 옮기세요. 다른 탭이나 폴더로: ⋮ → 이동.",
+"Reia": "이어 읽기",
+"Reia paragraful": "문단부터 이어 읽기",
+"De la cursor": "커서부터"
 };

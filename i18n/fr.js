@@ -1764,5 +1764,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "Tu es dans Divers › Clients › 2026. Tu peux créer autant de niveaux que tu veux : ouvre un dossier et touche le bouton dossier en haut. 📌 Épingler : appuie longuement sur une note, puis touche 📌 dans la barre du haut.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "Tu peux verrouiller n'importe quel dossier : touche ⋮ → 🔒 Verrouiller → choisis un code PIN à 4 chiffres. À la sortie, le dossier se reverrouille.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Appuie longuement sur une note, puis touche 📌 dans la barre du haut pour qu'elle reste toujours en haut.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Appuie longuement sur une note, relâche, appuie de nouveau longuement et fais-la glisser ailleurs. Pour un autre onglet ou dossier : ⋮ → Déplacer."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Appuie longuement sur une note, relâche, appuie de nouveau longuement et fais-la glisser ailleurs. Pour un autre onglet ou dossier : ⋮ → Déplacer.",
+"Reia": "Reprendre",
+"Reia paragraful": "Reprendre le paragraphe",
+"De la cursor": "Depuis le curseur"
 };

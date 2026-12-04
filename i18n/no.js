@@ -1762,5 +1762,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "Du er i Diverse › Kunder › 2026. Du kan lage så mange nivåer du vil: åpne en mappe og trykk på mappeknappen øverst. 📌 Fest: trykk og hold på et notat, og trykk på 📌 i den øverste linjen.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "Du kan låse hvilken som helst mappe: trykk på ⋮ → 🔒 Lås → velg en PIN på 4 sifre. Når du går ut, låses mappen igjen.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Trykk og hold på et notat, og trykk på 📌 i den øverste linjen så det alltid blir øverst.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Trykk og hold på et notat, slipp, hold igjen og dra det til en annen plass. Til en annen fane eller mappe: ⋮ → Flytt."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Trykk og hold på et notat, slipp, hold igjen og dra det til en annen plass. Til en annen fane eller mappe: ⋮ → Flytt.",
+"Reia": "Fortsett",
+"Reia paragraful": "Fortsett avsnittet",
+"De la cursor": "Fra markøren"
 };

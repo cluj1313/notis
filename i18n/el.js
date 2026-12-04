@@ -1762,5 +1762,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "Είσαι στο Διάφορα › Πελάτες › 2026. Μπορείς να φτιάξεις όσα επίπεδα θέλεις: μπες σε έναν φάκελο και άγγιξε το κουμπί φακέλου επάνω. 📌 Καρφίτσωμα: πάτησε παρατεταμένα μια σημείωση και άγγιξε το 📌 στην επάνω μπάρα.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "Μπορείς να κλειδώσεις οποιονδήποτε φάκελο: άγγιξε ⋮ → 🔒 Κλείδωμα → διάλεξε PIN 4 ψηφίων. Όταν βγεις, ο φάκελος κλειδώνει ξανά.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Πάτησε παρατεταμένα μια σημείωση και άγγιξε το 📌 στην επάνω μπάρα για να μένει πάντα στην κορυφή.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Πάτησε παρατεταμένα μια σημείωση, άφησέ την, πάτησέ την ξανά παρατεταμένα και σύρε την σε άλλη θέση. Για άλλη καρτέλα ή φάκελο: ⋮ → Μετακίνηση."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Πάτησε παρατεταμένα μια σημείωση, άφησέ την, πάτησέ την ξανά παρατεταμένα και σύρε την σε άλλη θέση. Για άλλη καρτέλα ή φάκελο: ⋮ → Μετακίνηση.",
+"Reia": "Συνέχεια",
+"Reia paragraful": "Συνέχεια παραγράφου",
+"De la cursor": "Από τον κέρσορα"
 };

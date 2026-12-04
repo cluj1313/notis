@@ -1769,5 +1769,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "You are in Misc › Clients › 2026. You can make as many levels as you like: open a folder and tap the folder button at the top. 📌 Pin: press and hold a note, then tap 📌 in the top bar.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "You can lock any folder: tap ⋮ → 🔒 Lock → choose a 4-digit PIN. When you leave, the folder locks again.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Press and hold a note, then tap 📌 in the top bar to keep it always on top.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Press and hold a note, release, then press and hold again and drag it to another position. For another tab or folder: ⋮ → Move."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Press and hold a note, release, then press and hold again and drag it to another position. For another tab or folder: ⋮ → Move.",
+"Reia": "Resume",
+"Reia paragraful": "Resume paragraph",
+"De la cursor": "From the cursor"
 };

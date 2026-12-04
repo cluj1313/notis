@@ -1763,5 +1763,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "Anda berada di Pelbagai › Pelanggan › 2026. Anda boleh membuat seberapa banyak peringkat: masuk ke folder dan ketik butang folder di atas. 📌 Sematkan: tekan lama sebuah nota, kemudian ketik 📌 pada bar atas.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "Anda boleh mengunci mana-mana folder: ketik ⋮ → 🔒 Kunci → pilih PIN 4 digit. Apabila keluar, folder dikunci semula.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Tekan lama sebuah nota, kemudian ketik 📌 pada bar atas supaya sentiasa kekal di atas.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Tekan lama sebuah nota, lepaskan, kemudian tekan lama lagi dan seret ke kedudukan lain. Untuk tab atau folder lain: ⋮ → Alih."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Tekan lama sebuah nota, lepaskan, kemudian tekan lama lagi dan seret ke kedudukan lain. Untuk tab atau folder lain: ⋮ → Alih.",
+"Reia": "Sambung",
+"Reia paragraful": "Sambung perenggan",
+"De la cursor": "Dari kursor"
 };

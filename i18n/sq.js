@@ -1762,5 +1762,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "Je te Të ndryshme › Klientët › 2026. Mund të bësh sa nivele të duash: hyr në një dosje dhe prek butonin e dosjes lart. 📌 Gozhdo: mbaje shtypur një shënim, pastaj prek 📌 në shiritin lart.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "Mund ta bësh çdo dosje: prek ⋮ → 🔒 Beje → zgjidh një PIN me 4 shifra. Kur del, dosja bllokohet përsëri.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Mbaje shtypur një shënim, pastaj prek 📌 në shiritin lart që të qëndrojë gjithmonë sipër.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Mbaje shtypur një shënim, lëshoje, pastaj mbaje shtypur sërish dhe tërhiqe në një pozicion tjetër. Për një skedë ose dosje tjetër: ⋮ → Zhvendos."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Mbaje shtypur një shënim, lëshoje, pastaj mbaje shtypur sërish dhe tërhiqe në një pozicion tjetër. Për një skedë ose dosje tjetër: ⋮ → Zhvendos.",
+"Reia": "Vazhdo",
+"Reia paragraful": "Vazhdo paragrafin",
+"De la cursor": "Nga kursori"
 };

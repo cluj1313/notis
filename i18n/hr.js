@@ -1764,5 +1764,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "U Razno › Klijenti › 2026 si. Možeš napraviti koliko god razina želiš: uđi u mapu i dodirni gumb mape gore. 📌 Prikvači: dugo pritisni bilješku, zatim dodirni 📌 u gornjoj traci.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "Možeš zaključati bilo koju mapu: dodirni ⋮ → 🔒 Zaključaj → odaberi PIN od 4 znamenke. Pri izlasku mapa se ponovno zaključa.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Dugo pritisni bilješku, zatim dodirni 📌 u gornjoj traci da uvijek ostane na vrhu.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Dugo pritisni bilješku, pusti, zatim ponovno dugo pritisni i povuci je na drugo mjesto. Za drugu karticu ili mapu: ⋮ → Premjesti."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Dugo pritisni bilješku, pusti, zatim ponovno dugo pritisni i povuci je na drugo mjesto. Za drugu karticu ili mapu: ⋮ → Premjesti.",
+"Reia": "Nastavi",
+"Reia paragraful": "Nastavi odlomak",
+"De la cursor": "Od kursora"
 };

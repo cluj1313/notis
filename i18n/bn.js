@@ -1762,5 +1762,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "আপনি বিবিধ › ক্লায়েন্ট › 2026-এ আছেন। যত খুশি স্তর বানাতে পারেন: একটি ফোল্ডারে ঢুকে উপরের ফোল্ডার বোতামে ছুঁয়ে দিন। 📌 পিন: একটি নোটে চেপে ধরে রাখুন, তারপর উপরের বারে 📌 ছুঁয়ে দিন।",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "যেকোনো ফোল্ডার লক করুন: ⋮ ছুঁয়ে দিন → 🔒 লক → ৪ সংখ্যার PIN বেছে নিন। বের হলে ফোল্ডার আবার লক হয়ে যায়।",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "একটি নোটে চেপে ধরে রাখুন, তারপর উপরের বারে 📌 ছুঁয়ে দিন, যাতে সেটি সবসময় উপরে থাকে।",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "একটি নোটে চেপে ধরে রাখুন, ছেড়ে দিন, তারপর আবার চেপে ধরে অন্য জায়গায় টেনে নিন। অন্য ট্যাব বা ফোল্ডারে: ⋮ → সরান।"
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "একটি নোটে চেপে ধরে রাখুন, ছেড়ে দিন, তারপর আবার চেপে ধরে অন্য জায়গায় টেনে নিন। অন্য ট্যাব বা ফোল্ডারে: ⋮ → সরান।",
+"Reia": "চালিয়ে যান",
+"Reia paragraful": "অনুচ্ছেদ থেকে",
+"De la cursor": "কার্সর থেকে"
 };

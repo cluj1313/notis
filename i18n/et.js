@@ -1764,5 +1764,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "Oled Muu › Kliendid › 2026. Tasemeid võib teha kui tahes palju: ava kaust ja puuduta ülal kausta nuppu. 📌 Kinnita: vajuta märkmele pikalt ja puuduta ülaribal 📌.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "Võid lukustada mis tahes kausta: puuduta ⋮ → 🔒 Lukusta → vali 4-kohaline PIN. Väljumisel lukustub kaust uuesti.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Vajuta märkmele pikalt ja puuduta ülaribal 📌, et see püsiks alati üleval.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Vajuta märkmele pikalt, lase lahti, vajuta uuesti pikalt ja lohista see teise kohta. Teise vahekaardi või kausta jaoks: ⋮ → Teisalda."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Vajuta märkmele pikalt, lase lahti, vajuta uuesti pikalt ja lohista see teise kohta. Teise vahekaardi või kausta jaoks: ⋮ → Teisalda.",
+"Reia": "Jätka",
+"Reia paragraful": "Jätka lõiku",
+"De la cursor": "Kursorist"
 };

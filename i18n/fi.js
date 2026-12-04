@@ -1763,5 +1763,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "Olet kohdassa Sekalaista › Asiakkaat › 2026. Tasoja voi tehdä niin monta kuin haluat: avaa kansio ja napauta ylhäällä olevaa kansiopainiketta. 📌 Kiinnitä: paina muistiinpanoa pitkään ja napauta ylärivin 📌.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "Voit lukita minkä tahansa kansion: napauta ⋮ → 🔒 Lukitse → valitse nelinumeroinen PIN. Kun poistut, kansio lukittuu uudelleen.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Paina muistiinpanoa pitkään ja napauta ylärivin 📌, niin se pysyy aina ylhäällä.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Paina muistiinpanoa pitkään, päästä irti, paina uudelleen pitkään ja vedä se toiseen kohtaan. Toiseen välilehteen tai kansioon: ⋮ → Siirrä."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Paina muistiinpanoa pitkään, päästä irti, paina uudelleen pitkään ja vedä se toiseen kohtaan. Toiseen välilehteen tai kansioon: ⋮ → Siirrä.",
+"Reia": "Jatka",
+"Reia paragraful": "Jatka kappaleesta",
+"De la cursor": "Kursorista"
 };

@@ -1762,5 +1762,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "आप विविध › ग्राहक › 2026 में हैं। आप जितने चाहें उतने स्तर बना सकते हैं: फ़ोल्डर खोलें और ऊपर फ़ोल्डर बटन को छुएँ। 📌 पिन: किसी नोट को दबाए रखें, फिर ऊपर की बार में 📌 को छुएँ।",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "आप किसी भी फ़ोल्डर को लॉक कर सकते हैं: ⋮ को छुएँ → 🔒 लॉक → 4 अंकों का PIN चुनें। बाहर निकलने पर फ़ोल्डर फिर से लॉक हो जाता है।",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "किसी नोट को दबाए रखें, फिर ऊपर की बार में 📌 को छुएँ ताकि वह हमेशा ऊपर रहे।",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "किसी नोट को दबाए रखें, छोड़ें, फिर दोबारा दबाए रखें और उसे दूसरी जगह खींचें। दूसरे टैब या फ़ोल्डर के लिए: ⋮ → ले जाएँ।"
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "किसी नोट को दबाए रखें, छोड़ें, फिर दोबारा दबाए रखें और उसे दूसरी जगह खींचें। दूसरे टैब या फ़ोल्डर के लिए: ⋮ → ले जाएँ।",
+"Reia": "जारी रखें",
+"Reia paragraful": "अनुच्छेद से जारी रखें",
+"De la cursor": "कर्सर से"
 };

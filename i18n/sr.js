@@ -1762,5 +1762,8 @@ NOTIS_I18N={
 "Ești în Diverse › Clienți › 2026. Poți face oricâte niveluri: intră într-un folder și atinge butonul de folder de sus. 📌 Fixează: ține apăsat pe o notiță, apoi atinge 📌 din bara de sus.": "Налазиш се у Разно › Клијенти › 2026. Можеш да направиш колико хоћеш нивоа: уђи у фасциклу и додирни дугме фасцикле горе. 📌 Закачи: дуго притисни белешку, па додирни 📌 у горњој траци.",
 "Blochezi orice folder: atinge ⋮ → 🔒 Blochează → alegi un PIN de 4 cifre. La ieșire, folderul se blochează din nou.": "Можеш да закључаш било коју фасциклу: додирни ⋮ → 🔒 Закључај → изабери ПИН од 4 цифре. При изласку фасцикла се поново закључава.",
 "Ține apăsat pe o notiță, apoi atinge 📌 în bara de sus ca să rămână mereu sus.": "Дуго притисни белешку, па додирни 📌 у горњој траци да увек остане на врху.",
-"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Дуго притисни белешку, пусти, па поново дуго притисни и повуци је на друго место. За другу картицу или фасциклу: ⋮ → Премести."
+"Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Дуго притисни белешку, пусти, па поново дуго притисни и повуци је на друго место. За другу картицу или фасциклу: ⋮ → Премести.",
+"Reia": "Настави",
+"Reia paragraful": "Настави пасус",
+"De la cursor": "Од курсора"
 };
