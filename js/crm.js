@@ -45,7 +45,15 @@ function ink(col){var th=document.documentElement.getAttribute('data-theme')||''
 function scv(c){return '--sc:'+esc(c)+';--sk:'+esc(ink(c))}
 try{new MutationObserver(function(){INK={};rr()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(_){}
 function tyFit(g){if(!g)return;var f=function(){g.classList.remove('noico','tight');var ov=function(){return [].some.call(g.children,function(b){return b.scrollWidth>b.clientWidth+1})};if(ov())g.classList.add('tight');if(ov())g.classList.add('noico')};f();requestAnimationFrame(f)}
-function hxH(c,s,tel,x){return '<div class="crhx'+(x||'')+'" style="'+scv(s.c)+'"><i class="crsd" title="'+esc(stName(s))+'"></i><span class="crnm ux">'+esc(c.name||'—')+'</span>'+(tel?'<span class="crlk crnt" data-k="p" data-v="'+esc(tel)+'">'+esc(tel)+'</span>':'')+'</div>'}
+function crIni(name){var n=String(name||'').trim();if(!n)return '+';var p=n.split(/\s+/).filter(Boolean),a=(p[0]||'').charAt(0),b=p.length>1?p[1].charAt(0):'';return (a+b).toUpperCase()}
+function hxH(c,s,tel,x){var av=c.av?'<button type="button" class="crav has" data-av="'+esc(c.id)+'" data-ph="'+esc(c.av)+'" aria-label="'+esc(TR('Poză'))+'"><img alt=""></button>':'<button type="button" class="crav" data-av="'+esc(c.id||'')+'" aria-label="'+esc(TR('Poză'))+'">'+esc(crIni(c.name))+'</button>';return '<div class="crhx'+(x||'')+'" style="'+scv(s.c)+'">'+av+'<span class="crnm ux">'+esc(c.name||'—')+'</span>'+(tel?'<span class="crlk crnt" data-k="p" data-v="'+esc(tel)+'">'+esc(tel)+'</span>':'')+'</div>'}
+var crAvU={};
+function crBy(id){var c=C.list.filter(function(x){return x.id===id})[0];if(c)return c;if(crmShow&&crmShow.id===id)return crmShow;return null}
+function crAvPaint(root){var box=root||document;box.querySelectorAll('.crav[data-ph]').forEach(function(el){var id=el.dataset.ph,im=el.querySelector('img');if(!im)return;if(crAvU[id]){im.src=crAvU[id];return}if(im.dataset.ld)return;im.dataset.ld='1';phGet(id).then(function(r){if(!r||!r.buf||!el.isConnected)return;var u=URL.createObjectURL(new Blob([r.buf],{type:r.mt||'image/jpeg'}));crAvU[id]=u;im.src=u}).catch(function(){})})}
+function crAvPick(id){if(!id)return;var inp=document.getElementById('crAvIn');if(!inp){inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.id='crAvIn';inp.style.cssText='position:fixed;left:-999px;width:1px;height:1px;opacity:0';document.body.appendChild(inp);inp.addEventListener('change',function(){var f=inp.files&&inp.files[0],cid=inp._cid;inp.value='';if(!f||!cid)return;phCompress(f).then(function(b){return b.arrayBuffer()}).then(function(buf){var rid='crav-'+cid;return phPut({id:rid,note:'crm:'+cid,ts:Date.now(),buf:buf,mt:'image/jpeg'}).then(function(){return rid})}).then(function(rid){var c=C.list.filter(function(x){return x.id===cid})[0];if(c)c.av=rid;if(crmShow&&crmShow.id===cid)crmShow.av=rid;if(c)save();try{URL.revokeObjectURL(crAvU[rid])}catch(_){}delete crAvU[rid];rr();if(crmShow&&$('crmSheet')&&$('crmSheet').classList.contains('show'))shRefresh()}).catch(function(){toast(TR('Nu am putut adăuga poza'))})})}inp._cid=id;inp.click()}
+function crAvBig(id){var c=crBy(id),rid=c&&c.av;if(!rid){crAvPick(id);return}phGet(rid).then(function(r){if(!r||!r.buf){crAvPick(id);return}var u=URL.createObjectURL(new Blob([r.buf],{type:r.mt||'image/jpeg'}));phView(u,[u])}).catch(function(){crAvPick(id)})}
+function crAvTap(id,has){if(window.__crAvHold===id){window.__crAvHold='';return}if(has)crAvBig(id);else crAvPick(id)}
+(function(){var T=0,id='';document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.crav');if(!b)return;id=b.dataset.av||'';clearTimeout(T);T=setTimeout(function(){T=0;window.__crAvHold=id;try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}},600)},true);document.addEventListener('pointerup',function(){clearTimeout(T)},true);document.addEventListener('pointermove',function(e){if(Math.abs(e.movementX)+Math.abs(e.movementY)>8)clearTimeout(T)},true)})();
 function telH(v,cls){return '<span class="crlk '+(cls||'')+'" data-k="p" data-v="'+esc(v)+'">📞 '+esc(v)+'</span>'}
 /* v146: search in the phone agenda (Android) without importing; nothing is stored until a contact is tapped */
 var AG={q:'',L:null,perm:'',t:0};
@@ -83,6 +91,7 @@ function render(){var AFM=window.afMode?afMode('crm'):'both';if(AFM!=='both')C.s
   if(EXP!==c.id){h+='<div class="crc crn'+(o?' crov':'')+'" data-id="'+esc(c.id)+'" style="'+scv(s.c)+'">'+hxH(c,s,c.tel[0]&&shown(p,'tel')?c.tel[0]:'')+(o?'<i class="crdot"></i>':'')+'</div>';return}
   h+='<div class="crc crexp" data-id="'+esc(c.id)+'" style="'+scv(s.c)+'">'+hxH(c,s,c.tel[0]&&shown(p,'tel')?c.tel[0]:'')+'<div class="crr"><span class="crchip ux" style="'+scv(s.c)+'">'+esc(stName(s))+'</span><span class="crmut">'+(l?esc(TR('ultim'))+': '+fT(l):'')+'</span></div>'+(ra?'<div class="crr"><span class="crmut ux">'+esc(c.firm&&shown(p,'firm')?c.firm:city(c))+'</span><span class="'+(o?'crred':'crmut')+'">'+(o?'<i class="crdot"></i>':'')+'⏰ '+esc(fTH(ra))+'</span></div>':'')+'</div>'})}
  h+=agH();
+ setTimeout(function(){crAvPaint()},0);
  return h+(window.afSel?afSel('crm'):'')+'</div></div>'}
 window.crmRender=render;
 window.__crm={get:function(){return C},set:function(d){C=norm(d);save();rr()},norm:norm,csv:csv,unl:unl,reload:function(){C=load()},vis:vis,ask:dial,ret:back,pending:function(){return pend},contacts:function(a){impShow(a)},tabs:function(){return noteTabs},ag:function(){return AG},agRun:agRun,go:function(){var t=noteTabs.filter(function(x){return x.kind==='crm'})[0];if(typeof notesOpen==='function')notesOpen();noteTab=t.id;try{nFolder=''}catch(_){}renderNotes()},st:function(){return {unl:unl,pend:pend}}};
@@ -117,7 +126,7 @@ function clientOpen(c,isNew){fixC(c);OPN.w=0;OPN.h=0;crmShow=fixC(JSON.parse(JSO
 function shRefresh(){if(crmShow&&$('crmSheet')&&$('crmSheet').classList.contains('show'))shRender()}
 function fldIn(lbl,k,v,ty){return '<label class="crf"><span>'+esc(lbl)+'</span><input class="ux" data-f="'+esc(k)+'" type="'+(ty||'text')+'" value="'+esc(v||'')+'" autocomplete="off" data-lpignore="true"'+(ty==='tel'?' inputmode="tel"':'')+'></label>'}
 function shRender(){var c=crmShow,p=c.grp,s=stOf(c.st),h='';
- var T=shown(p,'tel')?c.tel.filter(Boolean):[];h+=hxH({name:c.name||TR('Client nou')},s,T[0]||'',' crhd crhs')+'<div class="crr crr1s"><span class="crchip crchs ux" style="'+scv(s.c)+'">'+esc(stName(s))+'</span></div>';
+ var T=shown(p,'tel')?c.tel.filter(Boolean):[];h+=hxH(c,s,T[0]||'',' crhd crhs')+'<div class="crr crr1s"><span class="crchip crchs ux" style="'+scv(s.c)+'">'+esc(stName(s))+'</span></div>';
  T.slice(1).forEach(function(t){h+='<div class="crr crr1">'+telH(t,'crtel')+'</div>'});
  h+='<hr class="crhr">';if(c.addr&&shown(p,'addr'))h+='<div class="crln"><span class="crlk" data-k="a" data-v="'+esc(c.addr)+'">📍 '+esc(c.addr)+'</span></div><hr class="crhr">';
  h+=workH(c);
@@ -134,7 +143,7 @@ function shRender(){var c=crmShow,p=c.grp,s=stOf(c.st),h='';
  h+='</div>';
  var r=c.rem||{};h+='<div class="crsec"><label class="crrow"><span>⏰ '+esc(TR('Reamintire'))+'</span><input type="checkbox" data-rem="on"'+(r.on?' checked':'')+'></label><div class="crr2"><input type="date" data-rem="d" value="'+esc(r.d||dkey(new Date(Date.now()+864e5)))+'"><input type="time" data-rem="hm" value="'+esc(r.hm||'10:00')+'"></div>'+(r.on&&over(c)?'<div class="crred"><i class="crdot"></i>'+esc(TR('Reamintire depășită'))+'</div>':'')+'</div>';
  h+='<div class="crbtns"><button type="button" class="btn" data-c="share">'+SH_SVG+' Share</button>'+(c._new?'':'<button type="button" class="btn dngb" data-c="del">'+esc(TR('Șterge'))+'</button>')+'<button type="button" class="btn" data-c="cancel">'+esc(TR('Anulează'))+'</button><button type="button" class="btn crok" data-c="save">'+esc(TR('Salvează'))+'</button></div>';
- var el=sheet(h,'crcl');}
+ var el=sheet(h,'crcl');setTimeout(function(){crAvPaint($('crmSheet'))},0);}
 function wk(d){var x=new Date(d+'T12:00:00');x.setDate(x.getDate()-((x.getDay()+6)%7));return dkey(x)}
 function money(n){var v=Math.round(n*100)/100;try{return v.toLocaleString(NL,{maximumFractionDigits:2})}catch(_){return String(v)}}
 function cur(){return C.cur||TR('lei')}
@@ -168,6 +177,7 @@ function commit(c){if(!String(c.name||'').trim()&&!c.tel.length){toast(TR('Scrie
 function shareTxt(c){var p=c.grp,L=[c.name];c.tel.forEach(function(t){L.push('📞 '+t)});if(c.addr)L.push('📍 '+c.addr);if(c.email)L.push('✉ '+c.email);if(p==='firm'&&(c.firm||c.cui))L.push('🏢 '+[c.firm,c.cui?'CUI '+c.cui:''].filter(Boolean).join(' · '));L.push(TR('Stare')+': '+stName(stOf(c.st)));C.fld[p].forEach(function(f){if(c.cf[f.id])L.push(f.n+': '+c.cf[f.id])});var nx=ntTxt(c);if(nx)L.push(nx);return L.filter(Boolean).join('\n')}
 function shareStr(t,title){try{if(window.NotisNative&&NotisNative.shareText){NotisNative.shareText(t,title);return}}catch(_){}if(navigator.share){navigator.share({title:title,text:t}).catch(function(){});return}try{navigator.clipboard.writeText(t);toast(TR('Copiat'))}catch(_){}}
 document.addEventListener('click',function(e){var m=$('crmSheet');if(!m||!m.contains(e.target)||!crmShow||!m.querySelector('.crcl'))return;var c=crmShow,t=e.target;
+ var av=t.closest&&t.closest('.crav');if(av){e.preventDefault();e.stopPropagation();crAvTap(av.dataset.av,!!av.dataset.ph);return}
  if(t.closest('.crhd .crsd')&&!c._new){e.preventDefault();stepBack();return}if(t.closest('.crhd .crnm'))return;
  var l=t.closest('.crlk[data-k]');if(l){e.preventDefault();grab();lnk(C.list.filter(function(x){return x.id===c.id})[0]||null,l.dataset.k,l.dataset.v);return}
  var st=t.closest('[data-st]');if(st){grab();c.st=st.dataset.st;if(!c._new){var so=C.list.filter(function(x){return x.id===c.id})[0];if(so){so.st=c.st;save();rr()}}shRender();return}
@@ -179,7 +189,7 @@ document.addEventListener('click',function(e){var m=$('crmSheet');if(!m||!m.cont
  else if(A==='save'){grab();if(commit(c))shClose()}
  else if(A==='cancel'){shClose();rr()}
  else if(A==='share'){grab();shareStr(shareTxt(c),c.name)}
- else if(A==='del'){ask(TR('Ștergi clientul?')+'\n'+(c.name||''),function(){C.list=C.list.filter(function(x){return x.id!==c.id});save();shClose();rr();toast(TR('Client șters'))})}},true);
+ else if(A==='del'){ask(TR('Ștergi clientul?')+'\n'+(c.name||''),function(){var rid=c.av;C.list=C.list.filter(function(x){return x.id!==c.id});save();if(rid){try{phDel(rid)}catch(_){}try{URL.revokeObjectURL(crAvU[rid])}catch(_){}delete crAvU[rid]}shClose();rr();toast(TR('Client șters'))})}},true);
 /* ---- add / edit discussion; post-call note ---- */
 function discDlg(c,h,post,edit){var now=new Date(h?h.ts:Date.now()),ty=h?h.ty:'call',r=c.rem||{};
  var html='<div class="crh crbig">'+esc(post?TR('Notiță despre convorbire'):(edit?TR('Discuție'):TR('Adaugă discuție')))+' · <span class="ux">'+esc(c.name||'')+'</span></div>'+
@@ -199,6 +209,7 @@ function discDlg(c,h,post,edit){var now=new Date(h?h.ts:Date.now()),ty=h?h.ty:'c
 function sync(c){var open=crmShow&&crmShow.id===c.id&&$('crmSheet').querySelector('.crcl');if(c===crmShow&&open){if(!c._new){var s=C.list.filter(function(x){return x.id===c.id})[0];if(s){s.hist=JSON.parse(JSON.stringify(c.hist));s.rem=JSON.parse(JSON.stringify(c.rem||{}));save();rr()}}return false}save();rr();if(open){crmShow.hist=JSON.parse(JSON.stringify(c.hist));crmShow.rem=JSON.parse(JSON.stringify(c.rem||{}));shRender()}return true}
 /* ---- list clicks ---- */
 window.addEventListener('click',function(e){var v=$('spView');if(!v||!v.contains(e.target)||!e.target.closest('.crm'))return;var t=e.target;e.stopPropagation();
+ var av=t.closest&&t.closest('.crav');if(av){e.preventDefault();crAvTap(av.dataset.av,!!av.dataset.ph);return}
  var sb=t.closest('[data-cs]');if(sb){C.sub=sb.dataset.cs;F='';LS.set('ns_crm',C);rr();return}
  var l=t.closest('.crlk[data-k]');if(l){var cc=t.closest('[data-id]');lnk(cc&&C.list.filter(function(x){return x.id===cc.dataset.id})[0],l.dataset.k,l.dataset.v);return}
  var f=t.closest('[data-f]');if(f&&f.classList.contains('crch')){F=F===f.dataset.f?'':f.dataset.f;rr();return}

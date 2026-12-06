@@ -1132,6 +1132,9 @@ html[data-font] body,html[data-font] button,html[data-font] input,html[data-font
 #crmSheet .crhd .crnm{cursor:pointer}
 
 .crhx{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}
+.crm .crav,#crmSheet .crav{flex:none;width:36px;height:36px;padding:0;border-radius:50%;border:2px solid var(--sk,var(--sc));background:color-mix(in srgb,var(--sc) 32%,var(--card));color:var(--txt);font:600 12px/1 system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#crmSheet .crav{width:44px;height:44px;font-size:15px}
+.crm .crav img,#crmSheet .crav img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .crm .crhx .crsd,#crmSheet .crhx .crsd{flex:none;width:9px;height:9px;border-radius:50%;background:var(--sk,var(--sc))}
 .crm .crhx .crnm,#crmSheet .crhx .crnm{flex:1 1 auto;min-width:0;margin:0;text-align:left;font-family:'Oswald',sans-serif;font-size:18px;font-weight:300;letter-spacing:.2px;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .crm .crhx .crnt,#crmSheet .crhx .crnt{flex:none;margin:0;padding:4px 0 4px 6px;font-family:'Oswald',sans-serif;font-weight:300;font-size:17px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums;text-decoration:none;background:none;border:0;cursor:pointer}
@@ -1944,6 +1947,8 @@ button.mhnm{display:block;width:calc(100% - 16px);text-align:left;font:inherit;f
 .mhper .mhr+.mhr{margin-top:6px;padding-top:0;border:0}
 .mhper .mhv{font-size:16px}
 .mhper .mhv.r{flex:none;text-align:right}
+.mhper .mhnd{font-variant-numeric:tabular-nums;font-size:20px;min-width:1.4em}
+.mhper .mhdt{color:var(--mut);font-size:14.5px}
 .mhper .mhcks{margin:8px 0 0;padding-top:8px;border-top:1px solid rgba(var(--lnR),.12)}
 </style>
 
@@ -2236,6 +2241,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th,dt,summary,legend,caption{font-weight:400}
 </style>
 <script src="js/v231.js"></script>
 <script src="js/v278.js"></script>
+<script src="js/link.js"></script>
 
 <style id="notis-norg-css">
 /* Note titles match the tab/separator face: Oswald Light 300 (weight 400 was picking the thicker 500 cut). */
@@ -2911,7 +2917,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=425;
+window.NOTIS_SHELL=426;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}

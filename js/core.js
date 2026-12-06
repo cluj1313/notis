@@ -1911,7 +1911,7 @@ document.addEventListener('click',function(e){if(Date.now()-ndragT<400&&e.target
  function mv(e,x,y){if(lt){if(Math.abs(x-lt.x)>8||Math.abs(y-lt.y)>8){clearTimeout(lt.t);lt=null}return}if(!dr)return;if(e.cancelable)e.preventDefault();lastX=x;lastY=y;place();if(!raf)raf=requestAnimationFrame(auto)}
  function en(e){if(lt){clearTimeout(lt.t);lt=null;return}if(!dr)return;var d=dr,cancel=e&&e.type==='touchcancel';dr=null;window.__nPD=0;if(raf)cancelAnimationFrame(raf);d.el.classList.remove('nrdrg');if(d.box)d.box.classList.remove('nrdon');d.el.style.transform='';document.querySelectorAll('#notesList .nfo.fdrop').forEach(function(x){x.classList.remove('fdrop')});ndragT=Date.now();window.__nRDT=Date.now();lpJust=true;
   if(!cancel&&d.fid){var n=findN(d.el.dataset.id),f=findF(d.fid);if(n&&f&&!f.del&&(n.fd||'')!==f.id&&n.tab===f.tab){fdPlace(n,f.tab+'|'+f.id);if(!f.lk||fdOpen[f.id])fdExp[f.id]=1;saveNotes();renderNotes();toast(TR('Mutat în ')+f.name);return}}
-  if(!d.moved){if(!cancel)holdAct(d.el,1);return}saveOrder(sameFd(d.el))}
+  if(!d.moved){if(!cancel){if(window.__lnkEat){window.__lnkEat=0;return}holdAct(d.el,1)}return}saveOrder(sameFd(d.el))}
  document.addEventListener('touchstart',function(e){if(e.touches.length===1)st(e,e.touches[0].clientY)},{passive:true});
  document.addEventListener('touchmove',function(e){if(e.touches.length)mv(e,e.touches[0].clientX,e.touches[0].clientY)},{passive:false});
  document.addEventListener('touchend',en);document.addEventListener('touchcancel',en);
@@ -1961,7 +1961,7 @@ document.addEventListener('click',function(e){if(Date.now()-ndragT<400&&e.target
  function st(e,x,y){if(dr||blocked())return;var t=e.target;if(!t||!t.closest)return;var el=t.closest('#noteTabs .ntab[data-id]');if(!el||el.classList.contains('nadd1'))return;lastX=x;lt={x:x,y:y,el:el,t:setTimeout(function(){var q=lt;lt=null;if(q&&q.el.isConnected&&!blocked())begin(q.el)},450)}}
  function mv(e,x,y){if(lt){if(Math.abs(x-lt.x)>8||Math.abs(y-lt.y)>8){clearTimeout(lt.t);lt=null}return}if(!dr)return;if(e.cancelable)e.preventDefault();if(Math.abs(x-dr.sx)>10)dr.moved=1;lastX=x;place();if(!raf)raf=requestAnimationFrame(auto)}
  function en(e){var cancel=e&&e.type==='touchcancel';if(lt){clearTimeout(lt.t);lt=null;return}if(!dr)return;var d=dr;dr=null;window.__tPD=0;window.__tRDT=Date.now();if(raf)cancelAnimationFrame(raf);d.el.classList.remove('ntdrg');d.row.classList.remove('ntdon');d.el.style.transform='';lpJust=true;
-  if(!d.moved){if(!cancel){try{lpUnsel()}catch(_){}lpNTOpen(d.el)}return}
+  if(!d.moved){if(!cancel){if(window.__lnkEat){window.__lnkEat=0;return}try{lpUnsel()}catch(_){}lpNTOpen(d.el)}return}
   var ids=[].map.call(d.row.querySelectorAll('.ntab[data-id]'),function(x){return x.dataset.id}),VT=noteTabs.filter(function(t){return !t.off});
   if(ids.length&&ids.length===VT.length&&ids.join()!==VT.map(function(t){return t.id}).join()){ntApplyOrder(ids);saveNotes()}}
  document.addEventListener('touchstart',function(e){if(e.touches.length===1)st(e,e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
@@ -2150,11 +2150,7 @@ function ntPrem(){try{var q=JSON.parse(localStorage.getItem('ns_super')||'null')
 window.ntPrem=ntPrem;
 function ntPremAsk(){if(document.getElementById('buyPill'))return;var d=document.createElement('div');d.id='buyPill';d.setAttribute('role','dialog');d.style.cssText='position:fixed;left:16px;right:16px;bottom:24px;z-index:460;background:#121417;color:#fff;border-radius:18px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.35)';d.innerHTML='<p style="margin:0 0 8px">'+esc(TR('Poți folosi aplicația gratis. Dacă vrei toate funcțiile de acum și toate actualizările de acum înainte, achiziționează ONE TIME ONLY: 50 lei · 11 $ · 3 700 Ft.'))+'</p><button type="button" id="buyNo" style="border:0;border-radius:999px;padding:8px 14px;background:#fff;color:#111">'+esc(TR('Închide'))+'</button>';document.body.appendChild(d);d.querySelector('#buyNo').onclick=function(){d.remove()}}
 window.ntPremAsk=ntPremAsk;
-function ntLeave(){var d=document.getElementById('ntExit');if(d)d.remove();var has=false;try{has=!!(window.NotisNative&&NotisNative.leave)}catch(_){}
- function arm(){if(document.visibilityState==='hidden'){window.__ntExitNow=0;return}window.__ntExitNow=1;toast(TR('Apasă Back încă o dată ca să ieși'));clearTimeout(toast._t);toast._t=setTimeout(function(){var t=$('toast');if(t)t.classList.remove('show')},8000);clearTimeout(ntLeave._t);ntLeave._t=setTimeout(function(){window.__ntExitNow=0},12000)}
- if(!has){arm();return}
- setTimeout(function(){try{NotisNative.leave()}catch(_){}try{window.close()}catch(_){}},80);
- setTimeout(function(){if(document.visibilityState==='hidden')return;try{NotisNative.leave()}catch(_){}arm()},700)}
+function ntLeave(){var d=document.getElementById('ntExit');if(d)d.remove();try{if(window.NotisNative&&NotisNative.leave)NotisNative.leave()}catch(_){}}
 function ntExitAsk(){if(document.getElementById('ntExit'))return;var d=document.createElement('div');d.id='ntExit';d.innerHTML='<div class="ntxb"><p>'+esc(TR('Vrei să ieși din Notis?'))+'</p><div><button type="button" data-a="no">'+esc(TR('Nu'))+'</button><button type="button" data-a="yes">'+esc(TR('Da'))+'</button></div></div>';
  function eatNext(){function eat(ev){ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation()}document.addEventListener('click',eat,true);setTimeout(function(){document.removeEventListener('click',eat,true)},600)}
  function pick(a,e){if(e){e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation()}if(d._hit)return;d._hit=1;eatNext();if(a==='yes')ntLeave();else d.remove()}
@@ -2510,8 +2506,9 @@ if(nTrash){nTrashOpen(false);return true}
 if(nFolder){var fc=fdChain(nFolder);fdGo(fc.length>1?fc[fc.length-2].id:'');return true}
 var VT=noteTabs.filter(function(t){return !t.off}),ix=VT.findIndex(function(t){return t.id===noteTab});
 if(ix>0){if(draftId)draftFinish();noteTab=VT[0].id;saveNotes();renderNotes();ntChipShow();return true}
-if(window.__ntExitNow){window.__ntExitNow=0;return false}
-ntExitAsk();return true;
+var canLeave=false;try{canLeave=!!(window.NotisNative&&NotisNative.leave)}catch(_){}
+if(canLeave){ntExitAsk();return true}
+return false;
 }catch(e){console.warn(e);try{if($('noteFull')&&$('noteFull').classList.contains('show')){fullClose(false);return true}}catch(_){}}return false};
 window.addEventListener('popstate',function(){try{if(nIgnorePop){nIgnorePop=false;if(!($('noteFull')&&$('noteFull').classList.contains('show')))return}if($('noteFull')&&$('noteFull').classList.contains('show')){fullClose(true);return}if(selOn()){selExit(true);return}if($('phView')&&$('phView').classList.contains('show')){phViewClose(false);return}if($('drPg')&&$('drPg').classList.contains('show')){drClose(true);return}if(fdHist&&!nTrash){fdHist=false;if(nFolder){var fc=fdChain(nFolder);fdGo(fc.length>1?fc[fc.length-2].id:'')}return}}catch(e){console.warn(e);try{if($('noteFull')&&$('noteFull').classList.contains('show'))fullClose(true)}catch(_){}}});
 $('notesBack').addEventListener('click',function(){notesClose()});
@@ -2690,12 +2687,12 @@ function phAdd(files){var n=fullId&&findN(fullId);
  var list=[].slice.call(files||[]);if(!list.length)return;
  list.reduce(function(p,f,i){return p.then(function(){return phCompress(f).then(function(b){return b.arrayBuffer()}).then(function(buf){return key?phSeal(key,buf):{buf:buf}}).then(function(x){var r={id:ntUid(),note:nid,ts:Date.now()+i,buf:x.buf};if(x.iv)r.iv=x.iv;return phPut(r)}).catch(function(e){console.warn(e);toast(TR('Nu am putut adăuga poza'))})})},Promise.resolve())
   .then(function(){var m=findN(nid);if(m){m.__phPend=Math.max(0,(m.__phPend|0)-1);if(!m.__phPend)delete m.__phPend;m.updatedAt=new Date().toISOString();return phCount(m)}}).then(function(){nFlush();if(fullId===nid)phRender()})}
-function phGC(){return phAll().then(function(a){var ids={};notes.forEach(function(n){ids[n.id]=1});return Promise.all(a.filter(function(r){return !ids[r.note]&&String(r.note).indexOf('rec:')!==0&&String(r.note).indexOf('pw:')!==0&&String(r.note).indexOf('tk:')!==0}).map(function(r){return phDel(r.id)}))}).catch(function(){})}
+function phGC(){return phAll().then(function(a){var ids={};notes.forEach(function(n){ids[n.id]=1});return Promise.all(a.filter(function(r){return !ids[r.note]&&String(r.note).indexOf('rec:')!==0&&String(r.note).indexOf('pw:')!==0&&String(r.note).indexOf('tk:')!==0&&String(r.note).indexOf('crm:')!==0}).map(function(r){return phDel(r.id)}))}).catch(function(){})}
 function phAb2b64(buf){var u=new Uint8Array(buf),s='',C=0x8000;for(var i=0;i<u.length;i+=C)s+=String.fromCharCode.apply(null,u.subarray(i,i+C));return btoa(s)}
 function phB642ab(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer}
 function phDump(){return phAll().then(function(a){var ids={};notes.forEach(function(n){ids[n.id]=1});var used=0,skip=0;window.__qrSkip=0;
  var q=a.filter(function(r){return String(r.note).indexOf('rec:')===0}).sort(function(x,y){return y.ts-x.ts}),qs={};q.forEach(function(r){var b=r.buf&&r.buf.byteLength||0;if(used+b>QR_CAP){qs[r.id]=1;skip++}else used+=b});window.__qrSkip=skip;
- return a.filter(function(r){return ids[r.note]||String(r.note).indexOf('rec:')===0||String(r.note).indexOf('pw:')===0||String(r.note).indexOf('tk:')===0}).map(function(r){if(qs[r.id])return{id:r.id,note:r.note,ts:r.ts,k:r.k,mt:r.mt,dur:r.dur,noAudio:1};var o={id:r.id,note:r.note,ts:r.ts,data:phAb2b64(r.buf)};if(r.iv)o.iv=r.iv;if(r.k){o.k=r.k;o.mt=r.mt;o.dur=r.dur}return o})}).catch(function(){return []})}
+ return a.filter(function(r){return ids[r.note]||String(r.note).indexOf('rec:')===0||String(r.note).indexOf('pw:')===0||String(r.note).indexOf('tk:')===0||String(r.note).indexOf('crm:')===0}).map(function(r){if(qs[r.id])return{id:r.id,note:r.note,ts:r.ts,k:r.k,mt:r.mt,dur:r.dur,noAudio:1};var o={id:r.id,note:r.note,ts:r.ts,data:phAb2b64(r.buf)};if(r.iv)o.iv=r.iv;if(r.k){o.k=r.k;o.mt=r.mt;o.dur=r.dur}return o})}).catch(function(){return []})}
 function phLoad(list){if(!Array.isArray(list)||!list.length)return Promise.resolve(0);return Promise.all(list.map(function(o){if(!o||!o.id||!o.note||!o.data)return null;var r={id:o.id,note:o.note,ts:o.ts||Date.now(),buf:phB642ab(o.data)};if(o.iv)r.iv=o.iv;if(o.k){r.k=o.k;r.mt=o.mt;r.dur=o.dur}return phPut(r)})).then(function(){return list.length})}
 /* v156: quick record 🔴 (editor toolbar) → RECORDINGS tab (kind 'rec'). Audio stays on the device: blobs in the same IndexedDB store as note recordings (note:'rec:'+id, never garbage-collected), metadata in ns_rec (+ns_rec_bak = previous copy). Export backup carries the audio as base64 up to QR_CAP; anything above is listed as noAudio and the user is told. */
 var QR=null,qrP=null,QR_CAP=25*1048576,QR_MAX=1800;

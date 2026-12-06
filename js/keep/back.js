@@ -1,7 +1,7 @@
 /* KEEP — working Android Back handler, saved so later edits do not replace it.
    This file is NOT loaded by the app. The live copy is window.notisHandleBack in js/core.js.
    Behavior: close the top layer first; from a middle tab, one Back jumps to the first tab;
-   a second Back asks "Do you want to exit Notis?" */
+   on the first tab, Back leaves at once. If NotisNative.leave exists, Back asks first and Da calls leave(). */
 window.notisHandleBack=function(){try{var S=function(id){var e=$(id);return !!(e&&e.classList.contains('show'))},C=function(id){var e=$(id);if(e)e.click()};
 if(document.getElementById('allSheet')){document.getElementById('allSheet').remove();return true}
 if(document.getElementById('ntExit')){document.getElementById('ntExit').remove();return true}
@@ -21,6 +21,7 @@ if(nTrash){nTrashOpen(false);return true}
 if(nFolder){var fc=fdChain(nFolder);fdGo(fc.length>1?fc[fc.length-2].id:'');return true}
 var VT=noteTabs.filter(function(t){return !t.off}),ix=VT.findIndex(function(t){return t.id===noteTab});
 if(ix>0){if(draftId)draftFinish();noteTab=VT[0].id;saveNotes();renderNotes();ntChipShow();return true}
-if(window.__ntExitNow){window.__ntExitNow=0;return false}
-ntExitAsk();return true;
+var canLeave=false;try{canLeave=!!(window.NotisNative&&NotisNative.leave)}catch(_){}
+if(canLeave){ntExitAsk();return true}
+return false;
 }catch(e){console.warn(e);try{if($('noteFull')&&$('noteFull').classList.contains('show')){fullClose(false);return true}}catch(_){}}return false};
