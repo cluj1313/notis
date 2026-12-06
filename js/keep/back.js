@@ -5,6 +5,8 @@
 window.notisHandleBack=function(){try{var S=function(id){var e=$(id);return !!(e&&e.classList.contains('show'))},C=function(id){var e=$(id);if(e)e.click()};
 if(document.getElementById('allSheet')){document.getElementById('allSheet').remove();return true}
 if(document.getElementById('ntExit')){document.getElementById('ntExit').remove();return true}
+if(document.getElementById('pwBig')){try{if(window.xBigC)window.xBigC()}catch(_){}return true}
+var _ps=document.getElementById('pwSheet');if(_ps&&_ps.classList.contains('show')){try{if(window.pwShClose)window.pwShClose()}catch(_){}return true}
 if($('lpMenu')&&$('lpMenu').classList.contains('show')){lpClose();return true}
 if(S('crop')){C('cropNo');return true}
 var top=['cfModal','pinModal','alModal','alFire','prModal','voiceModal','recModal','tabModal','shModal','crmDlg','crmSheet'];
