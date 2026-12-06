@@ -2828,6 +2828,18 @@ html.jv-notes #nHistBar{
 }
 #nHistBar{height:40px!important;min-height:40px!important;max-height:40px!important}
 #noteFull .nfhist #nfMic{font-size:26px!important;flex:none!important}
+#noteFull .nfhist .nfhistpill{
+  height:30px!important;min-height:30px!important;max-height:30px!important;
+  align-self:center;padding:0 2px!important;
+}
+#noteFull .nfhist .nfhistpill #nfUndo.btn,
+#noteFull .nfhist .nfhistpill #nfRedo.btn{
+  width:28px!important;height:26px!important;
+  min-width:28px!important;max-width:28px!important;
+  min-height:26px!important;max-height:26px!important;
+  flex:0 0 28px!important;
+}
+#noteFull .nfhist .nfhistpill svg{width:18px!important;height:18px!important}
 /* Date, folder count and pin sit on the right edge. The ⋮ no longer pushes them in. */
 #notesList .note,#notesList .nfo{padding-right:2px!important}
 #notesList .note .fdots,#notesList .nfo .fdots{order:5;margin:0 0 0 auto!important;width:22px!important}
@@ -2899,7 +2911,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=418;
+window.NOTIS_SHELL=419;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
