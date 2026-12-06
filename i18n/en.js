@@ -1772,5 +1772,14 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Press and hold a note, release, then press and hold again and drag it to another position. For another tab or folder: ⋮ → Move.",
 "Reia": "Resume",
 "Reia paragraful": "Resume paragraph",
-"De la cursor": "From the cursor"
+"De la cursor": "From the cursor",
+"Vrei să ieși din Notis?": "Do you want to exit Notis?",
+"Oprește TOATE": "Turn ALL off",
+"TOATE este oprit. Ține apăsat marginea din stânga ca să-l pui la loc.": "ALL is off. Long-press the left edge to turn it back on.",
+"Pune pe ecran": "Pin to home screen",
+"Alege locul pe ecran": "Choose a spot on the home screen",
+"Widget salvat. Ține apăsat pe ecran și alege Notis · QR": "Widget saved. Long-press the home screen and choose Notis · QR",
+"Widgetul de QR vine cu următoarea actualizare a aplicației.": "The QR widget arrives with the next app update.",
+"Codul e prea lung pentru widget": "This code is too long for the widget",
+"Poți folosi aplicația gratis. Dacă vrei toate funcțiile de acum și toate actualizările de acum înainte, achiziționează ONE TIME ONLY: 50 lei · 11 $ · 3 700 Ft.": "You can use the app for free. If you want every feature from now on, and every future update, buy ONE TIME ONLY: 50 lei · 11 $ · 3,700 Ft."
 };
