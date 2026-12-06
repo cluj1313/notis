@@ -1879,7 +1879,7 @@ label.chk.alsil{display:flex!important;flex-direction:row-reverse;align-items:ce
 <style>/* v187: Medicamente categorii + Glicemie (js/glicemie.js) */
 .ngwrap{font-weight:300}.ngwrap b,.ngwrap strong,.ngwrap th{font-weight:300}
 
-.ngpills,.ngsub,.ngper{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;flex-wrap:wrap}.ngpills::-webkit-scrollbar,.ngper::-webkit-scrollbar{display:none}
+.ngpills,.ngsub,.ngper{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;flex-wrap:wrap;flex-shrink:0;min-height:40px}.ngpills::-webkit-scrollbar,.ngper::-webkit-scrollbar{display:none}
 .ngpill{flex:0 0 auto;background:transparent;color:var(--txt);border:1px solid rgba(var(--lnR),.3);border-radius:999px;padding:5px 13px;font:inherit;font-size:14px;font-weight:300;white-space:nowrap;cursor:pointer}
 .ngpill.on{border-color:var(--cyan);color:var(--cyan);background:color-mix(in srgb,var(--cyan) 12%,transparent)}
 .ngsub{justify-content:center}.ngsec{scroll-margin-top:8px}.ngsecT{font-size:13px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin:12px 4px 4px}
@@ -2931,7 +2931,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=432;
+window.NOTIS_SHELL=433;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}

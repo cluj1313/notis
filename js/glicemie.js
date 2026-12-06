@@ -142,5 +142,6 @@ function wrap(){var c=window.spCollect,a=window.spApply;if(!c){setTimeout(wrap,3
  window.spApply=function(d){var r=a&&a.apply(this,arguments);try{if(d&&d.ns_medcat&&typeof d.ns_medcat==='object')LSS('ns_medcat',d.ns_medcat);if(d&&d.ns_glic&&typeof d.ns_glic==='object'&&d.ns_glic.d)LSS('ns_glic',d.ns_glic);C=catLoad();G=gLoad()}catch(_){}return r}}
 wrap();
 window.NSG={ok:1,render:render,cl:cl,pc:pc,giC:giC,csv:csv,html:html,months:months,days:days,chart:chart,fmt:fmt,key:key,GI:GI,COLS:COLS,state:function(){return{C:C,G:G,OPEN:OPEN,PER:PER}},reload:function(){C=catLoad();G=gLoad()}};
+try{if(typeof kindOf==='function'&&kindOf()==='med'&&typeof spRender==='function'&&!document.querySelector('#spView .ngpills'))spRender()}catch(_){}
 (function(){var prev=window.secApply;window.secApply=function(c){if(c&&c.op==='gv'){try{G=gLoad();var day=c.day||key(today()),i=+c.i;if(i<0||i>6)return false;var a=vals(day),nv=c.clr||c.v==null?null:+c.v;if(nv!=null&&(isNaN(nv)||nv<1||nv>999))return false;if(a[i]===nv||(a[i]==null&&nv==null))return false;a[i]=nv;if(a.every(function(x){return x==null}))delete G.d[day];else G.d[day]=a;gSave();try{if(window.NSG){NSG.reload();if(document.querySelector('.ngwrap'))NSG.render()}}catch(_){}return true}catch(e){return false}}return prev?prev(c):false}})();
 })();
