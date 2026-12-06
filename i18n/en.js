@@ -1795,6 +1795,7 @@ NOTIS_I18N={
 "Magazine": "Stores",
 "Codurile de magazin stau în seif, criptate pe telefon.": "Store codes live in the vault, encrypted on this phone.",
 "Atinge un magazin ca să apară codul, mare, la casă.": "Tap a store to show the code, large, at the checkout.",
+"Glisează între carduri. În dreapta apeși QR-ul sau codul de bare.": "Swipe between cards. On the right, tap the QR or the barcode.",
 "Niciun cod de magazin încă.": "No store codes yet.",
 "Adaugă magazin": "Add a store",
 "Fără cod": "No code",

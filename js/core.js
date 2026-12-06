@@ -2145,7 +2145,8 @@ function ntLeave(){var d=document.getElementById('ntExit');if(d)d.remove();var h
  setTimeout(function(){try{NotisNative.leave()}catch(_){}try{window.close()}catch(_){}},80);
  setTimeout(function(){if(document.visibilityState==='hidden')return;try{NotisNative.leave()}catch(_){}arm()},700)}
 function ntExitAsk(){if(document.getElementById('ntExit'))return;var d=document.createElement('div');d.id='ntExit';d.innerHTML='<div class="ntxb"><p>'+esc(TR('Vrei să ieși din Notis?'))+'</p><div><button type="button" data-a="no">'+esc(TR('Nu'))+'</button><button type="button" data-a="yes">'+esc(TR('Da'))+'</button></div></div>';
- function pick(a,e){if(e){e.preventDefault();e.stopPropagation()}if(d._hit)return;d._hit=1;if(a==='yes')ntLeave();else d.remove()}
+ function eatNext(){function eat(ev){ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation()}document.addEventListener('click',eat,true);setTimeout(function(){document.removeEventListener('click',eat,true)},600)}
+ function pick(a,e){if(e){e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation()}if(d._hit)return;d._hit=1;eatNext();if(a==='yes')ntLeave();else d.remove()}
  d.addEventListener('pointerup',function(e){var b=e.target.closest&&e.target.closest('[data-a]');if(!b){if(e.target===d)d.remove();return}pick(b.getAttribute('data-a'),e)},true);
  d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a]');if(!b){if(e.target===d)d.remove();return}pick(b.getAttribute('data-a'),e)});
  document.body.appendChild(d)}

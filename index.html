@@ -296,7 +296,7 @@ ul.tasks{list-style:none;margin:0;padding:0}
 .sw.sel{border-color:#fff}
 .colors input[type=color]{width:38px;height:32px;border:0;background:none;padding:0}
 .mrow{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
-.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#0d2a40;border:1px solid var(--cyan);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20;max-width:90%}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#0d2a40;border:1px solid var(--cyan);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:2147483647;max-width:90%}
 .toast.show{opacity:1}
 .citylist{margin-top:8px}
 .citylist button{display:block;width:100%;text-align:left;margin-bottom:6px;border-radius:10px}
@@ -2911,7 +2911,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=422;
+window.NOTIS_SHELL=423;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
