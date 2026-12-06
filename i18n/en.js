@@ -52,6 +52,7 @@ NOTIS_I18N={
 "Observații despre medicament": "Notes about the medicine",
 "Niciun medicament încă.": "No medicine yet.",
 "Nicio perioadă încă.": "No period yet.",
+"Fără alte detalii": "No other details",
 "Nicio zi încă.": "No day yet.",
 "Denumire medicamente": "Medicine names",
 "Perioade medicamentație": "Medication periods",
