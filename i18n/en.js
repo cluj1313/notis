@@ -1781,5 +1781,7 @@ NOTIS_I18N={
 "Widget salvat. Ține apăsat pe ecran și alege Notis · QR": "Widget saved. Long-press the home screen and choose Notis · QR",
 "Widgetul de QR vine cu următoarea actualizare a aplicației.": "The QR widget arrives with the next app update.",
 "Codul e prea lung pentru widget": "This code is too long for the widget",
-"Poți folosi aplicația gratis. Dacă vrei toate funcțiile de acum și toate actualizările de acum înainte, achiziționează ONE TIME ONLY: 50 lei · 11 $ · 3 700 Ft.": "You can use the app for free. If you want every feature from now on, and every future update, buy ONE TIME ONLY: 50 lei · 11 $ · 3,700 Ft."
+"Poți folosi aplicația gratis. Dacă vrei toate funcțiile de acum și toate actualizările de acum înainte, achiziționează ONE TIME ONLY: 50 lei · 11 $ · 3 700 Ft.": "You can use the app for free. If you want every feature from now on, and every future update, buy ONE TIME ONLY: 50 lei · 11 $ · 3,700 Ft.",
+"Adaugă tab": "Add tab",
+"Alege un tab": "Choose a tab"
 };
