@@ -19,5 +19,6 @@ if(nTrash){nTrashOpen(false);return true}
 if(nFolder){var fc=fdChain(nFolder);fdGo(fc.length>1?fc[fc.length-2].id:'');return true}
 var VT=noteTabs.filter(function(t){return !t.off}),ix=VT.findIndex(function(t){return t.id===noteTab});
 if(ix>0){if(draftId)draftFinish();noteTab=VT[0].id;saveNotes();renderNotes();ntChipShow();return true}
+if(window.__ntExitNow){window.__ntExitNow=0;return false}
 ntExitAsk();return true;
 }catch(e){console.warn(e);try{if($('noteFull')&&$('noteFull').classList.contains('show')){fullClose(false);return true}}catch(_){}}return false};

@@ -1787,5 +1787,9 @@ NOTIS_I18N={
 "NOTIȚE": "NOTES",
 "Se verifică actualizarea…": "Checking for an update…",
 "Se deschide actualizarea…": "Opening the update…",
-"Ești deja la ultima versiune": "You're already on the latest version"
+"Ești deja la ultima versiune": "You're already on the latest version",
+"Apasă Back încă o dată ca să ieși": "Press Back once more to exit",
+"Testează vocea": "Test the voice",
+"Așa sună vocea de citire.": "This is how the reading voice sounds.",
+"Setări voce": "Voice settings"
 };
