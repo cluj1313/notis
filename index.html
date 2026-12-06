@@ -1954,13 +1954,13 @@ button.mhnm{display:block;width:calc(100% - 16px);text-align:left;font:inherit;f
 <style id="v430css">
 .mhist .mhpers{padding:8px 8px 4px}
 .mhone{margin:0 0 6px}
-.mhrow{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:8px 12px;box-sizing:border-box;border:0;border-radius:12px;background:#1a2430;color:#f7f4ee;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mhrow{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:8px 12px;box-sizing:border-box;border:0;border-radius:12px;background:#1a2430;color:#f7f4ee;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:"Oswald",sans-serif;font-weight:300}
 .mhrow.on{background:#243246}
-.mhrow .mhn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:500!important;color:#f7f4ee!important;-webkit-text-fill-color:#f7f4ee!important}
-.mhrow .mhdt{flex:none;font-size:13px;font-weight:500!important;color:#d5dde6!important;-webkit-text-fill-color:#d5dde6!important;white-space:nowrap}
-.mhrow .mhnd{flex:none;min-width:1.5em;text-align:right;font-size:18px;font-weight:600!important;font-variant-numeric:tabular-nums;color:#fff!important;-webkit-text-fill-color:#fff!important}
-.mhdet{margin:4px 0 2px;padding:8px 12px;border-radius:10px;background:#243246;color:#f7f4ee!important;-webkit-text-fill-color:#f7f4ee!important}
-.mhdet .mhl2{margin:0 0 4px;font-size:14px;font-weight:400!important;line-height:1.35;color:#f7f4ee!important;-webkit-text-fill-color:#f7f4ee!important}
+.mhrow .mhn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:"Oswald",sans-serif;font-size:16px;font-weight:300!important;color:#f7f4ee!important;-webkit-text-fill-color:#f7f4ee!important}
+.mhrow .mhdt{flex:none;font-family:"Oswald",sans-serif;font-size:13px;font-weight:300!important;color:#d5dde6!important;-webkit-text-fill-color:#d5dde6!important;white-space:nowrap}
+.mhrow .mhnd{flex:none;min-width:1.5em;text-align:right;font-family:"Oswald",sans-serif;font-size:18px;font-weight:300!important;font-variant-numeric:tabular-nums;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.mhdet{margin:4px 0 2px;padding:8px 12px;border-radius:10px;background:#243246;color:#f7f4ee!important;-webkit-text-fill-color:#f7f4ee!important;font-family:"Oswald",sans-serif;font-weight:300}
+.mhdet .mhl2{margin:0 0 4px;font-family:"Oswald",sans-serif;font-size:14px;font-weight:300!important;line-height:1.35;color:#f7f4ee!important;-webkit-text-fill-color:#f7f4ee!important}
 .mhdet .mhl2:last-child{margin-bottom:0}
 #notesPg.tsC #spView .mhrow :is(.mhn,.mhdt,.mhnd),#notesPg.tsC #spView .mhdet,#notesPg.tsC #spView .mhdet .mhl2{color:#f7f4ee!important;-webkit-text-fill-color:#f7f4ee!important}
 #notesPg.tsC #spView .mhrow .mhdt{color:#d5dde6!important;-webkit-text-fill-color:#d5dde6!important}
@@ -2931,7 +2931,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=431;
+window.NOTIS_SHELL=432;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
