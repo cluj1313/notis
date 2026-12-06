@@ -472,6 +472,7 @@ NOTIS_I18N={
 "Gros": "Thick",
 "Radieră": "Eraser",
 "Setări": "Settings",
+"Setările se deschid numai dacă atingi NOTIS sau icoana.": "Settings open only if you tap NOTIS or the icon.",
 "Se încarcă…": "Loading…",
 "Adaugă": "Add",
 "Cumpărături": "Shopping",

@@ -3001,10 +3001,18 @@ notesOpen();setTimeout(function(){try{ntChipShow()}catch(_){}},0);
 function nOpenSave(){try{var nf=$('noteFull');if(!nf||!nf.classList.contains('show')||!fullId)return;var ta=$('nfText');localStorage.setItem('ns_open',JSON.stringify({id:fullId,top:nf.scrollTop|0,ct:ta?ta.scrollTop|0:0,c:ta?ta.selectionStart|0:0}))}catch(_){}}
 function nOpenBack(){var o;try{o=JSON.parse(localStorage.getItem('ns_open')||'null')}catch(_){return}if(!o||!o.id||$('noteFull').classList.contains('show'))return;var n=findN(o.id);if(!n||n.del){try{localStorage.removeItem('ns_open')}catch(_){}return}if(n.tab&&findNT(n.tab))noteTab=n.tab;try{nFolder=n.fd||''}catch(_){}try{renderNotes()}catch(_){}fullOpen(n.id);function place(){var nf=$('noteFull'),ta=$('nfText');if(nf&&o.top)nf.scrollTop=o.top;if(ta&&o.ct)ta.scrollTop=o.ct;if(ta&&o.c>0){try{ta.setSelectionRange(o.c,o.c)}catch(_){}}}setTimeout(place,60);setTimeout(place,400)}
 (function(){var fc=fullClose;fullClose=function(){var was=$('noteFull').classList.contains('show');var r=fc.apply(this,arguments);if(was&&!$('noteFull').classList.contains('show')){try{localStorage.removeItem('ns_open')}catch(_){}}return r};var fo=fullOpen;fullOpen=function(){var r=fo.apply(this,arguments);nOpenSave();return r};var t=0;$('noteFull').addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(nOpenSave,250)},{passive:true});var ta=$('nfText');if(ta)ta.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(nOpenSave,250)},{passive:true});document.addEventListener('visibilitychange',function(){if(document.hidden)nOpenSave()});window.addEventListener('pagehide',nOpenSave);setTimeout(function(){if(/[?&](a|tab|open|tk)=/.test(location.search))return;nOpenBack()},160)})();
-/* Notis v37: tap on the NOTIS title opens Setări (the only entry point) */
-(function(){[document.querySelector('#notesPg .ntop h2'),document.getElementById('hdrIco')].forEach(function(h){if(!h)return;var x0=0,y0=0,mv=false;
- h.addEventListener('pointerdown',function(e){x0=e.clientX;y0=e.clientY;mv=false});h.addEventListener('pointermove',function(e){if(Math.abs(e.clientX-x0)>10||Math.abs(e.clientY-y0)>10)mv=true});
- h.addEventListener('click',function(){if(mv)return;$('bSettings').onclick()});h.addEventListener('contextmenu',function(e){e.preventDefault()})})})();
+/* Notis v37: tap on the NOTIS title or the header icon opens Setări — the only entry. A one-time line tells new users. */
+(function(){var els=[document.querySelector('#notesPg .ntop h2'),document.getElementById('hdrIco')].filter(Boolean);
+ function setHintDone(){try{LS.set('ns_sethint',1)}catch(_){}var n=document.getElementById('setHint');if(n)n.remove()}
+ els.forEach(function(h){var x0=0,y0=0,mv=false;h.setAttribute('role','button');h.setAttribute('aria-label',TR('Setări'));
+  h.addEventListener('pointerdown',function(e){x0=e.clientX;y0=e.clientY;mv=false});h.addEventListener('pointermove',function(e){if(Math.abs(e.clientX-x0)>10||Math.abs(e.clientY-y0)>10)mv=true});
+  h.addEventListener('click',function(){if(mv)return;setHintDone();$('bSettings').onclick()});h.addEventListener('contextmenu',function(e){e.preventDefault()})});
+ if(LS.get('ns_sethint',0))return;var top=document.querySelector('#notesPg .ntop');if(!top)return;
+ var css=document.createElement('style');css.id='setHintCss';css.textContent='#setHint{display:flex;align-items:flex-start;gap:8px;margin:-6px 0 12px;padding:8px 8px 8px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(var(--s1R),.78);color:var(--txt);font-family:Roboto,system-ui,sans-serif;font-size:13.5px;font-weight:400;line-height:1.35;letter-spacing:0}#setHint b{font-weight:650;letter-spacing:.04em}#setHint button{flex:none;width:32px;height:32px;margin:-4px 0;border:0;border-radius:50%;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer}#notesPg.nsrch #setHint,#notesPg.selm #setHint{display:none}';
+ document.head.appendChild(css);var d=document.createElement('div');d.id='setHint';d.setAttribute('role','note');
+ var tx=esc(TR('Setările se deschid numai dacă atingi NOTIS sau icoana.'));
+ d.innerHTML='<span>'+tx.replace('NOTIS','<b>NOTIS</b>')+'</span><button type="button" aria-label="'+esc(TR('Închide'))+'">×</button>';
+ top.insertAdjacentElement('afterend',d);d.querySelector('button').onclick=function(){setHintDone()}})();
 /* v23: themes */
 var TH_META={color:'#06111f',dark:'#000000',light:'#f3f5f8',vip:'#121110'};
 function thHex(r,g,b){return '#'+[r,g,b].map(function(x){return ('0'+Math.round(x).toString(16)).slice(-2)}).join('')}
