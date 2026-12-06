@@ -1783,5 +1783,9 @@ NOTIS_I18N={
 "Codul e prea lung pentru widget": "This code is too long for the widget",
 "Poți folosi aplicația gratis. Dacă vrei toate funcțiile de acum și toate actualizările de acum înainte, achiziționează ONE TIME ONLY: 50 lei · 11 $ · 3 700 Ft.": "You can use the app for free. If you want every feature from now on, and every future update, buy ONE TIME ONLY: 50 lei · 11 $ · 3,700 Ft.",
 "Adaugă tab": "Add tab",
-"Alege un tab": "Choose a tab"
+"Alege un tab": "Choose a tab",
+"NOTIȚE": "NOTES",
+"Se verifică actualizarea…": "Checking for an update…",
+"Se deschide actualizarea…": "Opening the update…",
+"Ești deja la ultima versiune": "You're already on the latest version"
 };

@@ -92,27 +92,31 @@
   var v=ver(),meta='Notis '+(v?v+' · ':'')+'web '+NOTIS_WEB_REL+' · '+NOTIS_TIER+' · '+NL,body=tx+'\n\n—\n'+meta;
   if(window.notisWaOpen)notisWaOpen(body,n)});
  /* ---- Versiune: badge + „fă update acum” + update automat. Shell-ul se compară cu versiunea instalată, nu cu NOTIS_WEB_REL. ---- */
- var vb=$('sVer'),vv=$('sVerV'),apkN=null,webN=0;$('sVerL').textContent=TR('Versiune');
+ var vb=$('sVer'),vv=$('sVerV'),apkN=null,apkPage='',webN=0;$('sVerL').textContent=TR('Versiune');
  var up=document.createElement('div');up.id='sVerUp';
  up.innerHTML='<label class="svrow" id="sVerAskR" hidden><input type="checkbox" id="sVerNow"> <span id="sVerAsk"></span></label><label class="svrow"><input type="checkbox" id="sVerAuto"> <span id="sVerAutoL"></span></label>';
  vb.insertAdjacentElement('afterend',up);
  $('sVerAsk').textContent=TR('Există versiune mai recentă, dorești să faci update acum?');
  $('sVerAutoL').textContent=TR('Update automat');
  $('sVerAuto').checked=!!LS.get('ns_autoupd',0);
+ $('sVerNow').checked=!!LS.get('ns_upd_now',0);
  function vn(s){return String(s||'').replace(/[^0-9.]/g,'').split('.').map(function(x){return +x||0})}
  function gt(a,b){a=vn(a);b=vn(b);for(var i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0)}return false}
  function curLabel(){var v=ver(),sh=+(window.NOTIS_SHELL||0),seen=+LS.get('ns_shell_seen',0),prev=+LS.get('ns_shell_prev',0);if(sh&&seen&&sh!==seen){prev=seen;LS.set('ns_shell_prev',seen)}if(sh)LS.set('ns_shell_seen',sh);var base=v||('web '+(sh||NOTIS_WEB_REL));return base+(sh?' · '+(prev&&prev!==sh?prev+' acum '+sh:String(sh)):'')}
  function paint(){var has=!!(apkN||webN);vv.textContent=curLabel();var dot=vv.querySelector('.sverd');if(has&&!dot){dot=document.createElement('i');dot.className='sverd';dot.setAttribute('aria-hidden','true');vv.appendChild(dot)}if(!has&&dot)dot.remove();$('sVerAskR').hidden=!has;vb.classList.toggle('hasup',has);var ab=$('secAbout');if(ab)ab.classList.toggle('hasup',has);abPut()}
  function abPut(){var ab=$('secAbout');if(!ab)return;var s=ab.querySelector('.abver');if(!s){s=document.createElement('span');s.className='abver';ab.appendChild(s)}s.textContent=curLabel()}
  function shellNow(){return new Promise(function(ok){var n=+(window.NOTIS_SHELL||0);try{var c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(!c){ok(n);return}var to=setTimeout(function(){ok(n)},700);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));ok(m?+m[1]:n)}navigator.serviceWorker.addEventListener('message',on);c.postMessage('notis-ver')}catch(_){ok(n)}})}
- function checkApk(v){return fetch('https://cluj1313.github.io/notis/apk/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch('https://api.github.com/repos/cluj1313/notis-android/releases/latest',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){return{versionName:j.name}})}).then(function(j){var t=(/\d+\.\d+\.\d+/.exec(String(j.versionName||''))||[''])[0];return t&&gt(t,v)?t:null}).catch(function(){return null})}
+ function checkApk(v){return fetch('https://cluj1313.github.io/notis/apk/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch('https://api.github.com/repos/cluj1313/notis-android/releases/latest',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var as=(j.assets||[]).filter(function(x){return /\.apk$/i.test(x.name||'')});return{versionName:j.name,page:j.html_url,apk:as.length?as[0].browser_download_url:''}})}).then(function(j){var t=(/\d+\.\d+\.\d+/.exec(String(j.versionName||''))||[''])[0];apkPage=(j&&(j.apk||j.page))||apkPage;return t&&gt(t,v)?t:null}).catch(function(){return null})}
  function checkShell(){return Promise.all([shellNow(),fetch('sw.js',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/notis-shell-v(\d+)/.exec(t);return m?+m[1]:0}).catch(function(){return 0})]).then(function(a){return a[1]>a[0]?a[1]:0})}
- function doUp(){var sw=navigator.serviceWorker,prep=sw&&sw.getRegistration?sw.getRegistration().then(function(r){if(r&&r.update)return r.update()}).catch(function(){}):Promise.resolve();
-  if(apkN&&ver()){prep.then(function(){try{if(window.NotisNative&&NotisNative.updCheck){NotisNative.updCheck();return}}catch(_){}location.href='https://cluj1313.github.io/notis/apk/'});return}
-  if(webN)prep.then(function(){try{sessionStorage.setItem('ns_upd','1')}catch(_){}location.reload()})}
+ function openApk(page){page=page||apkPage||'https://github.com/cluj1313/notis-android/releases/latest';toast(TR('Se deschide actualizarea…'));setTimeout(function(){var ok=false;try{if(window.NotisNative&&NotisNative.openUri)ok=!!NotisNative.openUri(page)}catch(_){}if(!ok)location.href=page},400)}
+ function doUp(){LS.set('ns_upd_now',0);var box=$('sVerNow');if(box)box.checked=false;var sw=navigator.serviceWorker,prep=sw&&sw.getRegistration?sw.getRegistration().then(function(r){if(r&&r.update)return r.update()}).catch(function(){}):Promise.resolve();
+  if(webN){prep.then(function(){try{sessionStorage.setItem('ns_upd','1');if(apkN)sessionStorage.setItem('ns_apk_after',apkPage||'https://github.com/cluj1313/notis-android/releases/latest')}catch(_){}location.reload()});return}
+  if(apkN&&ver()){prep.then(function(){try{if(window.NotisNative&&NotisNative.updCheck)NotisNative.updCheck()}catch(_){}openApk()});return}
+  toast(TR('Ești deja la ultima versiune'))}
  function maybeAuto(){if(!LS.get('ns_autoupd',0)||!(apkN||webN))return;var id=(apkN||'')+'|'+(webN||''),k='ns_autoupd_did';if(LS.get(k,'')===id)return;LS.set(k,id);doUp()}
- window.__updGt=gt;function check(){vv.textContent=curLabel()+' · '+TR('se verifică…');var v=ver(),jobs=[];if(v)jobs.push(checkApk(v));else jobs.push(Promise.resolve(null));jobs.push(checkShell());Promise.all(jobs).then(function(rs){apkN=rs[0];webN=rs[1]||0;paint();maybeAuto()}).catch(function(){paint()})}
- up.addEventListener('change',function(e){if(e.target.id==='sVerAuto'){LS.set('ns_autoupd',e.target.checked?1:0);if(!e.target.checked)LS.set('ns_autoupd_did','');if(e.target.checked)maybeAuto();return}if(e.target.id==='sVerNow'&&e.target.checked)doUp()});
+ window.__updGt=gt;function check(){vv.textContent=curLabel()+' · '+TR('se verifică…');var v=ver(),jobs=[];if(v)jobs.push(checkApk(v));else jobs.push(Promise.resolve(null));jobs.push(checkShell());Promise.all(jobs).then(function(rs){apkN=rs[0];webN=rs[1]||0;paint();maybeAuto();if(LS.get('ns_upd_now',0)){if(apkN||webN)doUp();else{LS.set('ns_upd_now',0);var n=$('sVerNow');if(n)n.checked=false;toast(TR('Ești deja la ultima versiune'))}}}).catch(function(){paint()})}
+ up.addEventListener('change',function(e){if(e.target.id==='sVerAuto'){LS.set('ns_autoupd',e.target.checked?1:0);if(!e.target.checked)LS.set('ns_autoupd_did','');if(e.target.checked)maybeAuto();return}if(e.target.id==='sVerNow'){LS.set('ns_upd_now',e.target.checked?1:0);if(e.target.checked){toast(TR('Se verifică actualizarea…'));if(apkN||webN)doUp();else check()}}});
+ if($('sSave'))$('sSave').addEventListener('click',function(){var a=$('sVerAuto');if(a)LS.set('ns_autoupd',a.checked?1:0);var n=$('sVerNow');if(n&&n.checked){LS.set('ns_upd_now',1);if(apkN||webN)doUp();else check()}});
  up.addEventListener('click',function(e){e.stopPropagation()});
  vb.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#sVerUp'))return;check()});
  vb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();check()}});
@@ -219,7 +223,7 @@
    '#modal .secb:has(#fVoices) .field:has(#sTest){grid-column:2;width:auto}'+
    '#modal .secb:has(#fVoices) .field:has(#sTest) .btn{padding:8px 14px;min-height:40px;font-size:15px}'+
    '#abReset{display:inline-flex!important;align-self:flex-start;width:auto;box-sizing:border-box;margin:2px 0 8px;padding:1px 8px;border:0!important;border-radius:6px;background:#d32f2f!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-family:Roboto,"Segoe UI",system-ui,sans-serif!important;font-size:17px!important;font-weight:400!important;letter-spacing:0!important;line-height:1.35!important;text-transform:none!important;cursor:pointer}#secAbout{flex-wrap:wrap!important}'+
-   '#modal .sect.open+.secb,#modal #secAbout.open+#abReset+.secb{border:1.5px solid var(--cyan);border-radius:16px;padding:4px;margin:4px 0 10px}'+
+   '#modal .sect.open+.secb,#modal #secAbout.open+#abReset+.secb,#modal #secAbout.open+.sechr+#abReset+.secb{border:1.5px solid var(--cyan);border-radius:16px;padding:4px;margin:4px 0 10px}'+
    '.setbox,#ulkMethBox,#bkGrp .ssec.open+.ssecb{border:1.5px solid var(--cyan);border-radius:14px;padding:8px;margin:3px 0 0}'+
    '#ulkWhenBox{margin:0!important;padding:8px!important}#sVerUp input{pointer-events:auto;position:relative;z-index:2}'+
    '#langPhone{display:inline-flex;margin:8px 0 2px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}'+
@@ -247,7 +251,8 @@
   if(drop[th]){try{LS.set('ns_theme','color');if(typeof thApply==='function')thApply('color')}catch(_){}}
   var lb=$('modal').querySelector('.card>.lbl');if(lb){var sp=lb.querySelector('span'),x=lb.querySelector('#sX');[sp,x].forEach(function(el){if(!el)return;el.style.setProperty('font-weight','700','important');el.style.setProperty('font-size',el===x?'36px':'32px','important')})}
  })();
- paint();if(LS.get('ns_autoupd',0))setTimeout(check,1200);else showIdle();
+ paint();if(LS.get('ns_autoupd',0)||LS.get('ns_upd_now',0))setTimeout(check,1200);else showIdle();
+ try{var ap=sessionStorage.getItem('ns_apk_after');if(ap){sessionStorage.removeItem('ns_apk_after');setTimeout(function(){openApk(ap)},900)}}catch(_){}
  function showIdle(){vv.textContent=curLabel();abPut()}
  function ulkAsk(){if(LS.get('ns_unlock',''))return;if($('ulkAsk')||typeof ulkSet!=='function')return;
   var d=document.createElement('div');d.id='ulkAsk';d.className='modal show';
