@@ -87,7 +87,8 @@ function render(medRender){var x=X();if(!x)return medRender();C=catLoad();G=gLoa
  if(cur==='p'||cur==='n')h+=subTabs();
  h+='<section class="ngsec" data-c="'+E(cur)+'">'+(cur==='p'?pastRender():cur==='g'?gRender():cur==='n'?natRender():listRender(cur))+'</section></div>';
  setTimeout(post,0);return h}
-function post(){var v=document.getElementById('spView');if(!v)return;v.querySelectorAll('.ngchw').forEach(function(w){var cw=w.clientWidth-2;if(cw>0){w.innerHTML=gChart(cw)}w.scrollLeft=w.scrollWidth})}
+function pinPills(){var pg=document.getElementById('notesPg'),h=pg&&pg.querySelector('.nhead'),p=document.querySelector('#spView .ngpills'),s=document.querySelector('#spView .ngsub');if(!h||!p)return;var top=Math.ceil(h.getBoundingClientRect().height);p.style.top=top+'px';if(s)s.style.top=(top+p.offsetHeight)+'px'}
+function post(){var v=document.getElementById('spView');if(!v)return;v.querySelectorAll('.ngchw').forEach(function(w){var cw=w.clientWidth-2;if(cw>0){w.innerHTML=gChart(cw)}w.scrollLeft=w.scrollWidth});pinPills()}
 function rr(){if(window.spRender)window.spRender()}
 /* ---------- dialogs ---------- */
 function editVal(k,j){var x=X(),p=k.split('-'),d=new Date(+p[0],p[1]-1,+p[2]),v=vals(k),cur=v[j];
@@ -143,5 +144,6 @@ function wrap(){var c=window.spCollect,a=window.spApply;if(!c){setTimeout(wrap,3
 wrap();
 window.NSG={ok:1,render:render,cl:cl,pc:pc,giC:giC,csv:csv,html:html,months:months,days:days,chart:chart,fmt:fmt,key:key,GI:GI,COLS:COLS,state:function(){return{C:C,G:G,OPEN:OPEN,PER:PER}},reload:function(){C=catLoad();G=gLoad()}};
 try{if(typeof kindOf==='function'&&kindOf()==='med'&&typeof spRender==='function'&&!document.querySelector('#spView .ngpills'))spRender()}catch(_){}
+try{var hh=document.querySelector('#notesPg .nhead');if(hh&&window.ResizeObserver&&!hh.__pp){hh.__pp=1;new ResizeObserver(function(){pinPills()}).observe(hh)}}catch(_){}
 (function(){var prev=window.secApply;window.secApply=function(c){if(c&&c.op==='gv'){try{G=gLoad();var day=c.day||key(today()),i=+c.i;if(i<0||i>6)return false;var a=vals(day),nv=c.clr||c.v==null?null:+c.v;if(nv!=null&&(isNaN(nv)||nv<1||nv>999))return false;if(a[i]===nv||(a[i]==null&&nv==null))return false;a[i]=nv;if(a.every(function(x){return x==null}))delete G.d[day];else G.d[day]=a;gSave();try{if(window.NSG){NSG.reload();if(document.querySelector('.ngwrap'))NSG.render()}}catch(_){}return true}catch(e){return false}}return prev?prev(c):false}})();
 })();
