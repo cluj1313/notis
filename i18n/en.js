@@ -1799,5 +1799,8 @@ NOTIS_I18N={
 "Niciun cod de magazin încă.": "No store codes yet.",
 "Adaugă magazin": "Add a store",
 "Fără cod": "No code",
-"Cod de bare": "Barcode"
+"Cod de bare": "Barcode",
+"Descarc vocea {name} pentru citire? Are cam {mb} MB.": "Download the {name} voice for reading? About {mb} MB.",
+"Ești pe date mobile.": "You are on mobile data.",
+"Nicio perioadă încă.": "No course yet."
 };

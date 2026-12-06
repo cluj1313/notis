@@ -690,7 +690,7 @@ function speakBrowser(segs,gen,mx){
  var p=Promise.resolve();segs.forEach(function(s){p=p.then(function(){if(gen===kGen)return speakBrowserSeg(s,gen)})});return p}
 
 function stopSpeaking(){var hold=speakKey==='note'&&rdSaved&&rdSaved.parts&&rdSaved.i<rdSaved.parts.length;if(hold)try{rdCapture()}catch(_){}kGen++;try{TTS.flush()}catch(_){}sources.forEach(function(s){try{s.stop()}catch(e){}});sources=[];
- if(window.speechSynthesis)speechSynthesis.cancel();if(NTTS)try{NTTS.ttsStop();ttsCb={}}catch(_){}if(hold)rdSaved.paused=true;try{nrMarkStop()}catch(_){}try{rdSpotStop()}catch(_){}clearActive();speaking=false;speakKey=null;updEq();try{rdPaint()}catch(_){}}
+ if(window.speechSynthesis)speechSynthesis.cancel();if(NTTS)try{NTTS.ttsStop();ttsCb={}}catch(_){}if(hold)rdSaved.paused=true;try{nrMarkStop()}catch(_){}try{rdSpotStop()}catch(_){}clearActive();speaking=false;speakKey=null;updEq();try{rdPaint()}catch(_){}var sb=$('nfStopRead');if(sb)sb.classList.remove('on')}
 /* v138: per-segment language detection (offline heuristic) for read-aloud */
 var LD_SW={ro:'și si în in este sunt să sa nu cu pe la de care pentru mai dar sau ce un o ale lui am ai au fost acest această aceasta fi poate doar foarte unde când cand trebuie face',
  en:'the and is are to of in it you that this for with on be not have has had can will would your from or at as by an was were we they all if do does our about please no yes what which who there their them been my me he she his her its any shall may must should could into than then only also',
@@ -785,7 +785,7 @@ function rdPaint(){var b=document.getElementById('rdBar');if(!b){b=document.crea
  b.classList.toggle('on',!!show);if(!show){b.style.display='none';return}b.style.display='';b.style.bottom='72px';
  var p=rdSaved&&rdSaved.parts[Math.min(rdSaved.i,rdSaved.parts.length-1)];var tx=b.querySelector('.rdtx');if(tx)tx.innerHTML=p?rdHtml(p):''}
 function rdBump(dir){var steps=[0.7,0.85,1,1.15,1.3,1.5],r=rdRate(),bi=0,i;for(i=0;i<steps.length;i++)if(Math.abs(steps[i]-r)<=Math.abs(steps[bi]-r))bi=i;var n=steps[Math.max(0,Math.min(steps.length-1,bi+(dir<0?-1:1)))];cfg.readRate=n;try{LS.set('ns_cfg',cfg)}catch(_){}if(rdSaved)rdSaved.rate=n;if(speaking&&speakKey==='note'&&rdSaved)rdRun(rdSaved.i);else rdPaint()}
-function rdDone(gen){if(gen!=null&&gen!==kGen)return;rdSaved=null;try{nrMarkStop()}catch(_){}speaking=false;speakKey=null;ttsWait=false;updEq();clearActive();setStatus();if(!greetBusy)try{renderGreet(true)}catch(_){}try{rdPaint()}catch(_){}}
+function rdDone(gen){if(gen!=null&&gen!==kGen)return;rdSaved=null;try{nrMarkStop()}catch(_){}speaking=false;speakKey=null;ttsWait=false;updEq();clearActive();setStatus();if(!greetBusy)try{renderGreet(true)}catch(_){}try{rdPaint()}catch(_){}var sb=$('nfStopRead');if(sb)sb.classList.remove('on')}
 function rdArm(gen,i){if(gen!==kGen||!rdSaved)return;var parts=rdSaved.parts;if(i>=parts.length){rdDone(gen);return}if(rdSaved.armed[i])return;rdSaved.armed[i]=1;var p=parts[i],u=new SpeechSynthesisUtterance(p.text);
  u.lang=rdSaved.tag;if(rdSaved.voice){u.voice=rdSaved.voice;u.lang=rdSaved.voice.lang||rdSaved.tag}u.rate=rdSaved.rate;u.pitch=rdSaved.pitch;
  u.onstart=function(){if(gen!==kGen)return;ttsLd(false);rdSaved.i=i;rdSaved.word='';rdShow(p);rdArm(gen,i+1)};
@@ -869,12 +869,24 @@ function ensureVoice(id){var v=TTS.voice(id||cfg.engine)||TTS.voice('mihai'),e=v
 /* v140: re-detect installed voices (cache / APK bundle) — nothing about voices is stored in backups */
 function vDetect(){return Promise.all(TTS.ALL.map(function(v){return TTS.isDownloaded(v.engine)})).then(function(){try{if($('modal').classList.contains('show'))vlRender()}catch(_){}})}
 window.vDetect=vDetect;
-function bootVoice(){vDetect().then(function(){if(cfg.engine==='browser')return;
-  /* web: the two included voices (Mihai + Joe) are fetched once in the background and cached, like Mihai before */
-  vcMaybe()});
- var v=selVoice();if(!v)return;
- TTS.isDownloaded(v.engine).then(function(have){var c=navigator.connection;
-  if(have)ensureVoice().catch(function(){})})}
+function bootVoice(){vDetect().then(function(){if(cfg.engine==='browser'){vcMaybe();return}
+  var ids=['mihai'];try{if(/^en/i.test(String(navigator.language||''))&&TTS.voice('joe'))ids.push('joe')}catch(_){}
+  var i=0;function step(){if(i>=ids.length){vcMaybe();return}var id=ids[i++],v=TTS.voice(id);if(!v){step();return}
+   TTS.isDownloaded(v.engine).then(function(have){if(have){ensureVoice(id).catch(function(){});step();return}
+    var key='ns_vask_'+v.engine,prev='';try{prev=localStorage.getItem(key)||''}catch(_){}if(prev==='no'){step();return}
+    var c=navigator.connection,kind='';if(c){if(c.saveData||c.type==='cellular')kind='cell';else if(c.type==='wifi'||c.type==='ethernet')kind='wifi';else if(/2g|3g/.test(c.effectiveType||''))kind='cell'}
+    if(kind==='wifi'){try{localStorage.setItem(key,'yes')}catch(_){}ensureVoice(id).catch(function(){});step();return}
+    if(prev==='asked'){step();return}
+    var mb=TTS.sizeMB?TTS.sizeMB(v.engine):60,msg=TR('Descarc vocea {name} pentru citire? Are cam {mb} MB.').replace('{name}',v.short).replace('{mb}',String(mb));
+    if(kind==='cell')msg+=' '+TR('Ești pe date mobile.');
+    try{localStorage.setItem(key,'asked')}catch(_){}
+    (function ask(){if(document.querySelector('.modal.show')){setTimeout(ask,1200);return}var m=$('cfModal');if(!m){step();return}
+     var cf=m.querySelector('.cftxt'),ok=$('cfOk'),nb=$('cfNo'),t0=cf.textContent,o0=ok.textContent,n0=nb.textContent;
+     cf.textContent=msg;ok.textContent=TR('Da');nb.textContent=TR('Nu');m.style.zIndex='220';
+     function back(){cf.textContent=t0;ok.textContent=o0;nb.textContent=n0;m.style.zIndex=''}
+     ok.onclick=function(){jvClose('cfModal');back();try{localStorage.setItem(key,'yes')}catch(_){}ensureVoice(id).catch(function(){});step()};
+     nb.onclick=function(){jvClose('cfModal');back();try{localStorage.setItem(key,'no')}catch(_){}step()};
+     m.classList.add('show')})()}).catch(function(){step()})};step()})}
 
 /* ---------- v140: voices list (Settings → Voce): Mihai + English included, other languages downloadable ---------- */
 var vlOpen=false;
@@ -1400,10 +1412,9 @@ function nHeadFit(ul){if(!ul)return;var ch=false;try{
  try{document.fonts&&document.fonts.ready.then(function(){setTimeout(again,50)})}catch(_){}})();
 function nPeekOff(x){document.querySelectorAll('#notesList .note.npeek').forEach(function(l){if(l!==x)l.classList.remove('npeek')})}
 document.addEventListener('click',function(e){var li=e.target.closest&&e.target.closest('#notesList .note.npeek');nPeekOff(li||null)},true);
-function renderNotes(){renderNoteTabs();if(nFolder){var fC=findF(nFolder);if(!fC||!fdAlive(nFolder)||fC.tab!==noteTab||fdHidden(nFolder))nFolder=''}$('notesPg').classList.toggle('infd',!!nFolder);Object.keys(tabOpen).forEach(function(k){if(!ulkSession()&&k!==noteTab)delete tabOpen[k]});if(lbF&&!lbFind(lbF))lbF='';lbBarRender();var tLk=!nTrash&&!nFold(nQ).trim()&&!lbF&&tbHidden(noteTab);$('notesPg').classList.toggle('tlkd',tLk);if(tLk){nFolder='';var tL=findNT(noteTab);setHTML(ul0(),'<li class="tlk"><div class="tlkic">'+FD_LK+'</div><div class="tlkt">'+esc(TR('{name} e blocat')).replace('{name}',function(){return esc(tL.name)})+'</div><button type="button" class="btn" id="tlkGo">🔓 Deblochează</button></li>');return}var ul=$('notesList');if(!ul)return;var q=nFold(nQ).trim(),srch=!!q||!!lbF;var list=notes.filter(function(n){return(srch||(nTrash?n.del:(!n.del&&n.tab===noteTab&&(n.fd||'')===nFolder)))&&(n.lock||n.text.trim()||n.del)}),h='',m=ntSortOf();if(nTrash&&!srch){list.sort(function(a,b){return String(b.del).localeCompare(String(a.del))});m='trash';h='<li class="trbar"><span>🗑 Coș de gunoi · se golește după 30 de zile</span>'+(list.length||fdTrashed().length?'<button type="button" class="btn pill" id="trEmpty">Golește</button>':'')+'<button type="button" class="hb" id="trX" aria-label="Închide coșul">×</button></li>'}
+function renderNotes(){renderNoteTabs();if(nFolder){var fC=findF(nFolder);if(!fC||!fdAlive(nFolder)||fC.tab!==noteTab||fdHidden(nFolder))nFolder=''}$('notesPg').classList.toggle('infd',!!nFolder);Object.keys(tabOpen).forEach(function(k){if(!ulkSession()&&k!==noteTab)delete tabOpen[k]});if(lbF&&!lbFind(lbF))lbF='';lbBarRender();var tLk=!nTrash&&!nFold(nQ).trim()&&!lbF&&tbHidden(noteTab);$('notesPg').classList.toggle('tlkd',tLk);if(tLk){nFolder='';var tL=findNT(noteTab);setHTML(ul0(),'<li class="tlk"><div class="tlkic">'+FD_LK+'</div><div class="tlkt">'+esc(TR('{name} e blocat')).replace('{name}',function(){return esc(tL.name)})+'</div><button type="button" class="btn" id="tlkGo">🔓 Deblochează</button></li>');return}var ul=$('notesList');if(!ul)return;var q=nFold(nQ).trim(),srch=!!q||!!lbF;var list=notes.filter(function(n){return(srch||(nTrash?n.del:(!n.del&&n.tab===noteTab&&(n.fd||'')===nFolder)))&&(n.lock||String(n.text||'').trim()||n.sep||n.del)}),h='',m=ntSortOf();if(nTrash&&!srch){list.sort(function(a,b){return String(b.del).localeCompare(String(a.del))});m='trash';h='<li class="trbar"><span>🗑 Coș de gunoi · se golește după 30 de zile</span>'+(list.length||fdTrashed().length?'<button type="button" class="btn pill" id="trEmpty">Golește</button>':'')+'<button type="button" class="hb" id="trX" aria-label="Închide coșul">×</button></li>'}
  if(srch){var qs=q.split(/\s+/);list=list.filter(function(n){var hy=nHay(n);return qs.every(function(w){return hy.indexOf(w)>=0})}).sort(nCmp);list=list.filter(function(n){return !n.sep&&(n.del?!xTabHid(n.tab):(fdAlive(n.fd)&&!xFdHid(n.fd)&&!xTabHid(n.tab)))});if(lbF)list=list.filter(function(n){return !n.del&&(n.lb||[]).indexOf(lbF)>=0});m='search'}
- if(m==='alpha')list=list.slice().sort(nCmp);else if(m==='created'||m==='updated'){var k=m==='created'?'createdAt':'updatedAt';list=list.slice().sort(function(a,b){return String(b[k]||'').localeCompare(String(a[k]||''))})}
- if(!nTrash&&!srch&&m!=='manual')list=list.filter(function(n){return !n.sep}); /* v224: separators only in manual order */
+ if(m==='alpha')list=list.slice().sort(function(a,b){if(a.sep&&!b.sep)return -1;if(!a.sep&&b.sep)return 1;return nCmp(a,b)});else if(m==='created'||m==='updated'){var k=m==='created'?'createdAt':'updatedAt';list=list.slice().sort(function(a,b){return String(b[k]||'').localeCompare(String(a[k]||''))})}
  if(!nTrash&&!srch){var P=list.filter(function(n){return n.pin});if(P.length)list=P.concat(list.filter(function(n){return !n.pin}))}
  fdRest='';fdPinN=0;h+=fdHead(srch);var pgOn=!nTrash&&!srch,pgDone=!pgOn,pgAny=fdPinN>0||list.some(function(n){return n.pin});function pgFlush(){if(pgDone)return;pgDone=true;if(pgAny&&(fdRest||list.some(function(n){return !n.pin})))h+='<li class="pdiv" aria-hidden="true"></li>';h+=fdRest}
  list.forEach(function(n){if(!n.pin)pgFlush();h+=nRowHtml(n,m,q,srch,0)});
@@ -2259,7 +2270,7 @@ function fdEnter(id){var f=findF(id);if(!f)return;if(f.lk&&!fdOpen[id]){fdPin(f,
 var fdExp={};
 function fdCollapse(id){fdDesc(id).forEach(function(x){delete fdExp[x]})}
 function fdToggle(id){var f=findF(id);if(!f||f.del)return;if(fdExp[id]){fdCollapse(id);renderNotes();return}if(f.lk&&!fdOpen[id]){fdPin(f,function(){fdOpen[id]=1;fdExp[id]=1;renderNotes()});return}fdExp[id]=1;renderNotes()}
-function fdBlock(f,depth){depth=depth||0;var h=fdRow(f,false,depth);if(!fdExp[f.id]||(f.lk&&!fdOpen[f.id])||depth>12)return h;var d=depth+1,kids=fdKids(f.tab,f.id);kids.filter(function(k){return k.pin}).concat(kids.filter(function(k){return !k.pin})).forEach(function(k){h+=fdBlock(k,d)});var m=ntSortOf(),list=notes.filter(function(n){return !n.del&&n.tab===f.tab&&(n.fd||'')===f.id&&(n.lock||String(n.text||'').trim()||n.sep)});if(m==='alpha')list=list.slice().sort(nCmp);else if(m==='created'||m==='updated'){var kk=m==='created'?'createdAt':'updatedAt';list=list.slice().sort(function(a,b){return String(b[kk]||'').localeCompare(String(a[kk]||''))})}if(m!=='manual')list=list.filter(function(n){return !n.sep});var P=list.filter(function(n){return n.pin});if(P.length)list=P.concat(list.filter(function(n){return !n.pin}));list.forEach(function(n){h+=nRowHtml(n,m,'',false,d)});return h}
+function fdBlock(f,depth){depth=depth||0;var h=fdRow(f,false,depth);if(!fdExp[f.id]||(f.lk&&!fdOpen[f.id])||depth>12)return h;var d=depth+1,kids=fdKids(f.tab,f.id);kids.filter(function(k){return k.pin}).concat(kids.filter(function(k){return !k.pin})).forEach(function(k){h+=fdBlock(k,d)});var m=ntSortOf(),list=notes.filter(function(n){return !n.del&&n.tab===f.tab&&(n.fd||'')===f.id&&(n.lock||String(n.text||'').trim()||n.sep)});if(m==='alpha')list=list.slice().sort(nCmp);else if(m==='created'||m==='updated'){var kk=m==='created'?'createdAt':'updatedAt';list=list.slice().sort(function(a,b){return String(b[kk]||'').localeCompare(String(a[kk]||''))})}var P=list.filter(function(n){return n.pin});if(P.length)list=P.concat(list.filter(function(n){return !n.pin}));list.forEach(function(n){h+=nRowHtml(n,m,'',false,d)});return h}
 function fdUp(){var c=fdChain(nFolder);fdGo(c.length>1?c[c.length-2].id:'')}
 function fdNew(tab,pid,then){jvPrompt(pid?TR('Subfolder nou'):TR('Folder nou'),'',function(nm){nm=String(nm||'').trim();if(!nm)return;var sib=noteFolders.filter(function(x){return x&&!x.del&&x.tab===tab&&(x.parent||'')===(pid||'')&&x.ord!=null}),mn=0,mx=-1;
  sib.forEach(function(x){if(x.ord<mn)mn=x.ord;if(x.ord>mx)mx=x.ord});

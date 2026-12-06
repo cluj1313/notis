@@ -9,7 +9,7 @@ function B(a,t){return '<button data-spx="'+a+'">'+esc(t)+'</button>'}
 /* + → Notiță / Separator (only on plain note tabs; other tab kinds keep their own +) */
 $('noteFab').addEventListener('click',function(e){if(!plainTab()||(typeof selOn==='function'&&selOn()))return;e.stopImmediatePropagation();e.preventDefault();
  menu(this,'<div class="lph">'+esc(TR('Adaugă'))+'</div>'+B('newn','📝 '+TR('Notiță'))+B('news','➖ '+TR('Separator')),'fab')},true);
-function sepNew(){jvPrompt(TR('Separator'),'',function(v){v=String(v||'').trim();if(!v)return;var now=new Date().toISOString(),n={id:ntUid(),text:v,sep:1,ts:now,createdAt:now,updatedAt:now,tab:noteTab};if(nFolder)n.fd=nFolder;notes.push(n);nPlaceNew(n);saveNotes();renderNotes();
+function sepNew(){jvPrompt(TR('Separator'),'',function(v){v=String(v||'').trim();if(!v)return;var tM=findNT(noteTab);if(tM&&tM.sort)delete tM.sort;var now=new Date().toISOString(),n={id:ntUid(),text:v,sep:1,ts:now,createdAt:now,updatedAt:now,tab:noteTab};if(nFolder)n.fd=nFolder;notes.push(n);nPlaceNew(n);saveNotes();renderNotes();
  setTimeout(function(){var li=q('#notesList .nsep[data-id="'+n.id+'"]');if(li)try{li.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},60)})}
 window.sepMenu=sepMenu;function sepMenu(li){var n=findN(li.dataset.id);if(!n)return;menu(li,'<div class="lph">'+esc(String(n.text||'').trim())+'</div>'+B('ren',TR('📛 Redenumește'))+B('col',TR('🎨 Culoare'))+B('mv','✥ '+TR('Mută (drag & drop)'))+'<button data-spx="del" class="dng">🗑 '+esc(TR('Șterge'))+'</button>','sep')}
 /* v231: separator pill colours — 12 vivid + 12 pale shades, plus "Implicit" (theme colour). Text colour is chosen automatically (sepInk). */
