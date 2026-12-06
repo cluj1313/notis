@@ -607,12 +607,9 @@ function shopHTML(){var m=M();if(!C)return '<div class="spv pwv shopv"><p class=
  if(!m)return '<div class="spv pwv shopv"><div class="pwhd"><b>'+esc(TR('Magazine'))+'</b></div><p class="pwhint">'+esc(TR('Codurile de magazin stau în seif, criptate pe telefon.'))+'</p><button type="button" class="btn pwbig" data-pa="setup">'+esc(TR('Creează seiful'))+'</button></div>';
  if(!K)return pwLockFace(m,!!(m.bio&&NN()&&NN().bioHas&&NN().bioHas('vault')));
  var lc=shopLoy();if(lc&&lc.lock&&!catOK[lc.id])return '<div class="spv pwv shopv"><div class="pwcl"><p>🔒 '+esc(TR('Carduri magazin'))+'</p><button type="button" class="btn pwbig" data-pa="shopun">'+esc(TR('Deblochează'))+'</button></div></div>';
- var it=D.items.filter(function(x){return x.t==='loy'}).slice().sort(function(a,b){return nFold(xBizLab(a)||a.name||'').localeCompare(nFold(xBizLab(b)||b.name||''))});
- if(!it.length)return '<div class="spv pwv shopv"><p class="pwhint">'+esc(TR('Niciun cod de magazin încă.'))+'</p><button type="button" class="btn pwbig pwadd" data-pa="shopadd">+ '+esc(TR('Adaugă magazin'))+'</button></div>';
- var cards=it.map(function(x){var nm=xBizLab(x)||TR('Fără nume'),qr=xIsQr(x),lab=x.code?(qr?'QR':TR('Cod de bare')):TR('Fără cod');
-  var ico=qr?'<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zM13 3h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zM13 13h2v2h-2zm4 0h4v2h-2v2h-2v2h-2v-2h2zm0 4h2v2h-2zm2 2h2v2h-2z"/></svg>':'<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M2 4h2v16H2zm3 0h1v16H5zm3 0h3v16H8zm4 0h1v16h-1zm3 0h2v16h-2zm4 0h1v16h-1zm2 0h2v16h-2z"/></svg>';
-  return '<article class="shopcard"><div class="shopph"'+(x.ph?' data-pr="'+esc(x.ph)+'"':'')+'></div><b>'+esc(nm)+'</b><button type="button" class="shopcode" data-pa="shopgo" data-shop="'+esc(x.id)+'" aria-label="'+esc(lab)+'">'+ico+'<span>'+esc(lab)+'</span></button></article>'}).join('');
- return '<div class="spv pwv shopv"><p class="pwhint">'+esc(TR('Glisează între carduri. În dreapta apeși QR-ul sau codul de bare.'))+'</p><div class="shopdeck" id="shopDeck">'+cards+'</div><button type="button" class="btn pwbig pwadd" data-pa="shopadd">+ '+esc(TR('Adaugă magazin'))+'</button></div>'}
+ if(!D.items.some(function(x){return x.t==='loy'}))return '<div class="spv pwv shopv"><p class="pwhint">'+esc(TR('Niciun cod de magazin încă.'))+'</p><button type="button" class="btn pwbig pwadd" data-pa="shopadd">+ '+esc(TR('Adaugă magazin'))+'</button></div>';
+ if(lc)cat=lc.id;
+ return '<div class="spv pwv">'+xList('loy')+'</div>'}
 F2.shopun=function(){var c=shopLoy();if(!c)return;cat=c.id;catUn()};
 F2.shopgo=function(e){var b=e.target.closest&&e.target.closest('[data-shop]'),x=b&&xIt(b.dataset.shop);if(!x)return;if(x.code)xShowCode(x);else if(x.ph)xShow(x);else xEdit(x)};
 F2.shopadd=function(){var c=shopEnsure();if(!c||!K)return;cat=c.id;save().then(function(){xEdit(null,'loy')})};
