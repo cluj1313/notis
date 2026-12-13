@@ -87,8 +87,9 @@ function render(medRender){var x=X();if(!x)return medRender();C=catLoad();G=gLoa
  if(cur==='p'||cur==='n')h+=subTabs();
  h+='<section class="ngsec" data-c="'+E(cur)+'">'+(cur==='p'?pastRender():cur==='g'?gRender():cur==='n'?natRender():listRender(cur))+'</section></div>';
  setTimeout(post,0);return h}
-function pinPills(){var pg=document.getElementById('notesPg'),h=pg&&pg.querySelector('.nhead'),p=document.querySelector('#spView .ngpills'),s=document.querySelector('#spView .ngsub');if(!h||!p)return;var top=Math.ceil(h.getBoundingClientRect().height);p.style.top=top+'px';if(s)s.style.top=(top+p.offsetHeight)+'px'}
-function post(){var v=document.getElementById('spView');if(!v)return;v.querySelectorAll('.ngchw').forEach(function(w){var cw=w.clientWidth-2;if(cw>0){w.innerHTML=gChart(cw)}w.scrollLeft=w.scrollWidth});pinPills()}
+function parkPills(){var head=document.querySelector('#notesPg .nhead');if(!head)return;var slot=document.getElementById('medSlot');if(!slot){slot=document.createElement('div');slot.id='medSlot';head.appendChild(slot)}var on=typeof kindOf==='function'&&kindOf()==='med'&&document.getElementById('notesPg').classList.contains('sptab');if(!on){slot.hidden=true;slot.textContent='';return}var p=document.querySelector('#spView .ngpills'),s=document.querySelector('#spView .ngsub');if(p){slot.textContent='';slot.appendChild(p);if(s)slot.appendChild(s)}slot.hidden=!slot.querySelector('.ngpills')}
+function pinPills(){parkPills()}
+function post(){var v=document.getElementById('spView');if(!v)return;v.querySelectorAll('.ngchw').forEach(function(w){var cw=w.clientWidth-2;if(cw>0){w.innerHTML=gChart(cw)}w.scrollLeft=w.scrollWidth});parkPills()}
 function rr(){if(window.spRender)window.spRender()}
 /* ---------- dialogs ---------- */
 function editVal(k,j){var x=X(),p=k.split('-'),d=new Date(+p[0],p[1]-1,+p[2]),v=vals(k),cur=v[j];
@@ -123,7 +124,7 @@ function doExp(a,root){var ms=selM(root);
   try{var fs=[new File([csv(ms)],fname(ms,'csv'),{type:'text/csv'}),new File([html(ms)],fname(ms,'html'),{type:'text/html'})];if(navigator.canShare&&navigator.canShare({files:fs})){navigator.share({files:fs,title:ttl(ms)}).catch(function(){});return}}catch(_){}
   msg(root,T('Trimiterea nu e suportată aici – folosește CSV/HTML'))}}
 /* ---------- events (delegated on document; only our data-g elements) ---------- */
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-g]');if(!t||!t.closest('.ngwrap'))return;var a=t.dataset.g,x=X();if(!x)return;
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-g]');if(!t||!(t.closest('.ngwrap')||t.closest('#medSlot')))return;var a=t.dataset.g,x=X();if(!x)return;
  if(a==='cat'){C.act=[t.dataset.c];cSave();rr();return}
  if(a==='cadd')return editCat(null);if(a==='afopen')return afPanel();
  if(a==='ps'){C.ps=t.dataset.v;cSave();rr();return}
@@ -143,7 +144,7 @@ function wrap(){var c=window.spCollect,a=window.spApply;if(!c){setTimeout(wrap,3
  window.spApply=function(d){var r=a&&a.apply(this,arguments);try{if(d&&d.ns_medcat&&typeof d.ns_medcat==='object')LSS('ns_medcat',d.ns_medcat);if(d&&d.ns_glic&&typeof d.ns_glic==='object'&&d.ns_glic.d)LSS('ns_glic',d.ns_glic);C=catLoad();G=gLoad()}catch(_){}return r}}
 wrap();
 window.NSG={ok:1,render:render,cl:cl,pc:pc,giC:giC,csv:csv,html:html,months:months,days:days,chart:chart,fmt:fmt,key:key,GI:GI,COLS:COLS,state:function(){return{C:C,G:G,OPEN:OPEN,PER:PER}},reload:function(){C=catLoad();G=gLoad()}};
-try{if(typeof kindOf==='function'&&kindOf()==='med'&&typeof spRender==='function'&&!document.querySelector('#spView .ngpills'))spRender()}catch(_){}
-try{var hh=document.querySelector('#notesPg .nhead');if(hh&&window.ResizeObserver&&!hh.__pp){hh.__pp=1;new ResizeObserver(function(){pinPills()}).observe(hh)}}catch(_){}
+window.__medPark=parkPills;
+try{if(typeof kindOf==='function'&&kindOf()==='med'&&typeof spRender==='function')spRender()}catch(_){}
 (function(){var prev=window.secApply;window.secApply=function(c){if(c&&c.op==='gv'){try{G=gLoad();var day=c.day||key(today()),i=+c.i;if(i<0||i>6)return false;var a=vals(day),nv=c.clr||c.v==null?null:+c.v;if(nv!=null&&(isNaN(nv)||nv<1||nv>999))return false;if(a[i]===nv||(a[i]==null&&nv==null))return false;a[i]=nv;if(a.every(function(x){return x==null}))delete G.d[day];else G.d[day]=a;gSave();try{if(window.NSG){NSG.reload();if(document.querySelector('.ngwrap'))NSG.render()}}catch(_){}return true}catch(e){return false}}return prev?prev(c):false}})();
 })();

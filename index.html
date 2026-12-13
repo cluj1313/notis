@@ -2663,6 +2663,9 @@ html.jv-notes #nHistBar{
 #notesPg.sptab #spView .ngwrap .ngsec{display:block;flex:none}
 #notesPg.sptab #spView .ngwrap .spv{min-height:0}
 #notesPg.sptab #spView .ngpills,#notesPg.sptab #spView .ngsub{position:sticky;z-index:6;flex-shrink:0!important;background:var(--bg);box-shadow:0 1px 0 rgba(var(--lnR),.18)}
+#medSlot{display:flex;flex-direction:column;gap:2px;padding:0 0 6px}
+#medSlot[hidden]{display:none!important}
+#medSlot .ngpills,#medSlot .ngsub{position:static!important;top:auto!important;background:transparent;box-shadow:none;margin:0}
 #notesPg.sptab #spView .spv,#notesPg.pwtab #spView .spv{flex:1 1 auto;min-height:calc(100dvh - 112px);border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;box-sizing:border-box;padding-bottom:calc(118px + env(safe-area-inset-bottom))}
 .pwfull{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .pwblur{position:absolute;inset:0;padding:54px 10px 12px;filter:blur(6px);opacity:.5;pointer-events:none}
@@ -2933,7 +2936,7 @@ html.jv-notes #nHistBar{
 </style>
 
 <script>
-window.NOTIS_SHELL=434;
+window.NOTIS_SHELL=435;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
