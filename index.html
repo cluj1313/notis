@@ -2934,9 +2934,89 @@ html.jv-notes #nHistBar{
 #nfPhoto svg path.iin,
 #noteFull .nfhist #nfPhoto svg path.iin{fill:none!important;stroke:var(--icoIn)!important;stroke-width:3.4px!important}
 </style>
+<style id="v436chip">
+/* Undo, Redo and + sit on a small plate that is not the page colour.
+   Light ground: white plate, dark mark. Dark ground: a plate lighter than the page, light mark.
+   A solid page colour mixes toward the opposite ink so the plate still differs from that colour. */
+:root{--chip:#2c3848;--chipink:#f4f7fb;--chipbd:rgba(255,255,255,.3)}
+:root[data-theme=light],:root[data-theme=tus],:root[data-theme=pap],:root[data-theme=cleo],:root[data-theme=salon],:root[data-bglum=light]{--chip:#fff;--chipink:#14181c;--chipbd:rgba(20,24,28,.28)}
+:root[data-bglum=dark]{--chip:#2c3848;--chipink:#f4f7fb;--chipbd:rgba(255,255,255,.3)}
+:root[data-bg=color][data-bglum=light]{--chip:color-mix(in srgb,var(--bgcol,#fff) 58%,#14181c 42%);--chipink:#f7f8fa;--chipbd:rgba(20,24,28,.22)}
+:root[data-bg=color][data-bglum=dark]{--chip:color-mix(in srgb,var(--bgcol,#111) 55%,#f4f7fb 45%);--chipink:#101418;--chipbd:rgba(255,255,255,.28)}
+:root[data-theme] html #noteFab,
+:root:not([data-theme]) html #noteFab,
+:root[data-bglum] html #noteFab,
+html.norg #noteFab{
+  background:var(--chip)!important;
+  background-image:none!important;
+  color:var(--chipink)!important;
+  border:1px solid var(--chipbd)!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.28)!important;
+  filter:none!important;
+}
+:root[data-theme] html #noteFab::before,
+:root[data-theme] html #noteFab::after,
+:root:not([data-theme]) html #noteFab::before,
+:root:not([data-theme]) html #noteFab::after{
+  background:var(--chipink)!important;
+  opacity:1!important;
+}
+:root[data-theme] html #nHistBar,
+:root:not([data-theme]) html #nHistBar,
+:root[data-bglum] html #nHistBar,
+:root[data-theme] html #noteFull .nfhist .nfhistpill,
+:root:not([data-theme]) html #noteFull .nfhist .nfhistpill,
+:root[data-bglum] html #noteFull .nfhist .nfhistpill{
+  background:var(--chip)!important;
+  background-image:none!important;
+  border:1px solid var(--chipbd)!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.22)!important;
+}
+:root[data-theme] html #nHistBar #nUndo.btn,
+:root[data-theme] html #nHistBar #nRedo.btn,
+:root:not([data-theme]) html #nHistBar #nUndo.btn,
+:root:not([data-theme]) html #nHistBar #nRedo.btn,
+:root[data-theme] html #noteFull .nfhist .nfhistpill #nfUndo.btn,
+:root[data-theme] html #noteFull .nfhist .nfhistpill #nfRedo.btn,
+:root:not([data-theme]) html #noteFull .nfhist .nfhistpill #nfUndo.btn,
+:root:not([data-theme]) html #noteFull .nfhist .nfhistpill #nfRedo.btn{
+  color:var(--chipink)!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+:root[data-theme] html #nHistBar #nUndo.btn svg,
+:root[data-theme] html #nHistBar #nRedo.btn svg,
+:root:not([data-theme]) html #nHistBar #nUndo.btn svg,
+:root:not([data-theme]) html #nHistBar #nRedo.btn svg,
+:root[data-theme] html #noteFull .nfhist .nfhistpill #nfUndo.btn svg,
+:root[data-theme] html #noteFull .nfhist .nfhistpill #nfRedo.btn svg,
+:root:not([data-theme]) html #noteFull .nfhist .nfhistpill #nfUndo.btn svg,
+:root:not([data-theme]) html #noteFull .nfhist .nfhistpill #nfRedo.btn svg{
+  stroke:var(--chipink)!important;
+  opacity:1!important;
+}
+:root[data-theme] html #bUndo.btn,
+:root[data-theme] html #bRedo.btn,
+:root:not([data-theme]) html #bUndo.btn,
+:root:not([data-theme]) html #bRedo.btn{
+  background:var(--chip)!important;
+  background-image:none!important;
+  color:var(--chipink)!important;
+  border:1px solid var(--chipbd)!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.22)!important;
+}
+:root[data-theme] html #bUndo.btn svg,
+:root[data-theme] html #bRedo.btn svg,
+:root:not([data-theme]) html #bUndo.btn svg,
+:root:not([data-theme]) html #bRedo.btn svg{
+  stroke:var(--chipink)!important;
+  opacity:1!important;
+}
+</style>
 
 <script>
-window.NOTIS_SHELL=435;
+window.NOTIS_SHELL=436;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
