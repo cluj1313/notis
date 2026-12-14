@@ -1968,6 +1968,7 @@ button.mhnm{display:block;width:calc(100% - 16px);text-align:left;font:inherit;f
 
 <script src="js/glicemie.js"></script>
 <script src="js/taskx.js"></script>
+<script src="js/cpick.js"></script>
 <style id="v199css">
 #spView .tkv{font-family:"Oswald",Roboto,system-ui,sans-serif;font-weight:300;margin:0 0 10px}
 .tkhd{display:flex;align-items:center;gap:8px;margin:0 0 10px}.tknew{display:flex;align-items:center;gap:6px;margin:0;font-size:15px;padding:7px 14px;font-weight:300}.tksort{margin-left:auto;font-size:14px;font-weight:300;padding:7px 12px}.tki.tkdrag{opacity:.7;box-shadow:0 0 0 1px rgba(255,255,255,.28)}#spView .tki:not(.tkopen)>.tksb,#spView .tki:not(.tkopen) .tkx{display:none!important}#spView .tkv>.tki.tkrdrg{position:relative;z-index:4;opacity:1;box-shadow:inset 0 0 0 1px rgba(176,182,190,.28);outline:none;transition:none}#spView .tkv.tkrdon{touch-action:none}
@@ -3143,10 +3144,18 @@ html.norg body #noteFab{box-shadow:-7px 3px 10px rgba(0,0,0,.55),inset 0 1px 0 r
 html body #noteTabs .ntab{border-radius:10px!important}
 html body #spView .tki{border-radius:8px!important}
 html body #spView .tknew,html body #spView .tksort{border-radius:10px!important}
+#spModal .tkprev{flex:1 1 100px;height:30px;border-radius:8px;border:1px solid rgba(127,127,127,.35)}
+#spModal .tkhex{width:36px;height:30px;padding:0;border:0;background:none;border-radius:8px}
+.nsduo{display:flex;align-items:center;gap:8px;margin:8px 0 2px}
+.nsduo .nsc2{width:36px;height:28px;padding:0;border:0;background:none}
+.nsduo .ns2bar{flex:1;min-width:48px;height:28px;border-radius:8px;border:1px solid rgba(127,127,127,.35)}
+.nsduo .ns2x{width:28px;height:28px;border:1px solid rgba(127,127,127,.4);border-radius:8px;background:transparent;color:inherit;font:inherit}
+html body #notesList .note.ncol.ngrad{background:var(--nbg)!important}
+html body #notesList .note.ncol.ngrad .t,html body #notesList .note.ncol.ngrad .nts{color:var(--ndc,#fff)!important;-webkit-text-fill-color:var(--ndc,#fff)!important}
 </style>
 
 <script>
-window.NOTIS_SHELL=450;
+window.NOTIS_SHELL=451;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}

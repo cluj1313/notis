@@ -38,6 +38,8 @@ window.tkIcon=IC.ph;
 function chips(ph,tid,sid){if(!ph.length)return '';return '<div class="tkp">'+ph.map(function(p){return '<button type="button" class="tkch" data-ta="pv" data-t="'+esc(tid)+'"'+(sid?' data-s="'+esc(sid)+'"':'')+' data-p="'+esc(p.id)+'">'+IC.ph+'<span class="ux">'+esc(p.nm||TR('Foto'))+'</span></button>'}).join('')+'</div>'}
 function tkHex(c){return /^#[0-9a-fA-F]{6}$/.test(String(c||''))?String(c):''}
 function tkInk(h){var n=parseInt(String(h).slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255,y=(r*299+g*587+b*114)/1000;return y>160?'#1a1408':'#fff'}
+function tkMix(a,b){function p(h){var n=parseInt(String(h).slice(1),16);return [n>>16&255,n>>8&255,n&255]}var A=p(a),B=p(b);function h(n){n>>=1;return ('0'+n.toString(16)).slice(-2)}return '#'+h(A[0]+B[0])+h(A[1]+B[1])+h(A[2]+B[2])}
+function tkBg(a,b){if(!a)return '';if(b&&b.toLowerCase()!==a.toLowerCase())return 'linear-gradient(105deg,'+a+','+b+')';return a}
 function row(x,sub,tid){var lbl=esc(TR(x.done?'Marchează ca nefinalizată':'Marchează ca finalizată'));
  return '<div class="tkr"><button type="button" class="tkc'+(x.done?' on':'')+'" data-ta="'+(sub?'schk':'chk')+'" aria-label="'+lbl+'"></button><div class="tkm" data-ta="'+(sub?'sed':'ed')+'"><div class="tkt ux">'+esc(ttl(x))+'</div>'+(tmore(x)?'<div class="tkx ux">'+esc(tmore(x))+'</div>':'')+(!sub&&line(x)?'<div class="tks ux">'+(alNextAt(x)?BELL+' ':'')+esc(line(x))+'</div>':'')+'</div>'+
  '<button type="button" class="tkb" data-ta="'+(sub?'sph':'ph')+'" aria-label="'+esc(TR('Adaugă poză'))+'">'+IC.ph+'</button>'+(sub?'':'<button type="button" class="tkb" data-ta="sub" aria-label="'+esc(TR('Adaugă subsarcină'))+'">'+IC.sub+'</button>')+'</div>'}
@@ -53,7 +55,7 @@ function tkStampNew(o){var tab=o.tab;if(tsort()==='manual'){var open=TK.list.fil
 window.tkRender=function(){var tab=noteTab,mode=tsort(),L=TK.list.filter(function(x){return x.tab===tab}),u=tkOpenVis(mode),d=L.filter(function(x){return x.done}).sort(function(a,b){return(b.dt||0)-(a.dt||0)});
  var h='<div class="tkv'+(mode==='manual'?' tkman':'')+'"><div class="tkhd"><button type="button" class="btn pill tknew" data-ta="new">+ <span class="ux">'+esc(TR('Sarcină nouă'))+'</span></button><button type="button" class="btn pill tksort" data-ta="sort" aria-label="'+esc(TR('Sortare'))+'">'+esc(TR('Sortare'))+'</button></div>';
  if(!L.length)h+='<div class="tkemp ux">'+esc(TR('Nicio sarcină încă. Adaugă una cu ora de început.'))+'</div>';
- function one(x){var s=ord(x.sub),hx=tkHex(x.color),cls='tki'+(hx?' tkbg':'')+(x.done?' done':''),st=hx?' style="--tkc:'+esc(hx)+';--tki:'+tkInk(hx)+'"':'';return '<div class="'+cls+'" data-id="'+esc(x.id)+'"'+st+'>'+row(x,0)+chips(x.ph,x.id)+(x.sub.length?'<div class="tksb">'+s.u.concat(s.d).map(function(q){return '<div class="tksi'+(q.done?' done':'')+'" data-sid="'+esc(q.id)+'">'+row(q,1)+chips(q.ph,x.id,q.id)+'</div>'}).join('')+'</div>':'')+'</div>'}
+ function one(x){var s=ord(x.sub),hx=tkHex(x.color),c2=tkHex(x.c2),bg=tkBg(hx,c2),cls='tki'+(hx?' tkbg':'')+(x.done?' done':''),st=hx?' style="--tkc:'+bg+';--tki:'+tkInk(c2&&c2.toLowerCase()!==hx.toLowerCase()?tkMix(hx,c2):hx)+'"':'';return '<div class="'+cls+'" data-id="'+esc(x.id)+'"'+st+'>'+row(x,0)+chips(x.ph,x.id)+(x.sub.length?'<div class="tksb">'+s.u.concat(s.d).map(function(q){return '<div class="tksi'+(q.done?' done':'')+'" data-sid="'+esc(q.id)+'">'+row(q,1)+chips(q.ph,x.id,q.id)+'</div>'}).join('')+'</div>':'')+'</div>'}
  function grp(A){return A.map(function(x,i){var o=one(x);return i<A.length-1?o.replace('class="tki','class="tki tkl'):o}).join('')}
  h+=grp(u);if(d.length)h+='<div class="tksep ux">'+esc(TR('Finalizate'))+' ('+d.length+')</div>'+grp(d);return h+'</div>'};
 /* v210: global search over task text (all lines) and subtasks */
@@ -61,14 +63,19 @@ window.tkSearch=function(qs,fold){var R=[],M=function(t){var f=fold(t);return qs
  (TK&&TK.list||[]).forEach(function(x){if(!x||!findNT(x.tab))return;if(M(x.t||''))R.push({path:[nm(x.tab)],text:String(x.t||''),tab:x.tab,tk:x.id});
   (x.sub||[]).forEach(function(q){if(M(q.t||''))R.push({path:[nm(x.tab),ttl(x)],text:String(q.t||''),tab:x.tab,tk:x.id,sid:q.id})})});return R};
 function rr(){try{window.spRender()}catch(e){console.warn(e)}}
-function tkColorBar(x){tkColorBar.cur=function(){return ''};var lbl=document.querySelector('#spModal .lbl');if(!lbl)return;var prev=document.querySelector('#spModal .tkcol');if(prev)prev.remove();var prevR=document.querySelector('#spModal .tkcols');if(prevR)prevR.remove();var cur=tkHex(x&&x.color)||'',C=['#0d7377','#3399ff','#267326','#cca300','#e65c00','#cc0000','#e63399','#7a33cc','#4d4d4d'];
- var b=document.createElement('button');b.type='button';b.className='tkcol';b.setAttribute('aria-label',TR('Culoare'));
- function paint(){b.style.background=cur||'transparent';b.style.boxShadow=cur?'inset 0 0 0 2px #fff':'inset 0 0 0 2px rgba(127,127,127,.55)'}
- paint();var row=document.createElement('div');row.className='tkcols';row.hidden=true;
- function mark(on){[].forEach.call(row.querySelectorAll('.tksw'),function(z){z.classList.toggle('on',z===on)})}
- function add(c){var s=document.createElement('button');s.type='button';s.className='tksw'+(c&&c.toLowerCase()===cur.toLowerCase()?' on':'');s.dataset.c=c;s.style.background=c||'transparent';s.setAttribute('aria-label',c||TR('Fără'));if(!c)s.textContent='×';s.onclick=function(){cur=c;mark(s);paint()};row.appendChild(s)}
- add('');C.forEach(add);var nat=document.createElement('input');nat.type='color';nat.className='tkhex';nat.value=cur||'#0d7377';nat.setAttribute('aria-label',TR('Culoare'));nat.oninput=function(){cur=tkHex(nat.value);mark(null);paint()};row.appendChild(nat);
- b.onclick=function(e){e.preventDefault();row.hidden=!row.hidden};lbl.appendChild(b);var body=document.querySelector('#spModal .spbody');if(body)body.insertBefore(row,body.firstChild);tkColorBar.cur=function(){return cur}}
+function tkColorBar(x){tkColorBar.cur=function(){return {a:'',b:''}};var lbl=document.querySelector('#spModal .lbl');if(!lbl)return;var prev=document.querySelector('#spModal .tkcol');if(prev)prev.remove();var prevR=document.querySelector('#spModal .tkcols');if(prevR)prevR.remove();var a=tkHex(x&&x.color)||'',b=tkHex(x&&x.c2)||a,C=['#0d7377','#3399ff','#267326','#cca300','#e65c00','#cc0000','#e63399','#7a33cc','#4d4d4d'];
+ var btn=document.createElement('button');btn.type='button';btn.className='tkcol';btn.setAttribute('aria-label',TR('Culoare'));
+ var row=document.createElement('div');row.className='tkcols';row.hidden=true;
+ var bar=document.createElement('i');bar.className='tkprev';
+ function paint(){var g=a?tkBg(a,b):'transparent';btn.style.background=g;btn.style.boxShadow=a?'inset 0 0 0 2px #fff':'inset 0 0 0 2px rgba(127,127,127,.55)';bar.style.background=g;[].forEach.call(row.querySelectorAll('.tksw'),function(z){z.classList.toggle('on',!!a&&z.dataset.c.toLowerCase()===a.toLowerCase()&&a.toLowerCase()===(b||a).toLowerCase())})}
+ function add(c){var s=document.createElement('button');s.type='button';s.className='tksw';s.dataset.c=c;s.style.background=c||'transparent';s.setAttribute('aria-label',c||TR('Fără'));if(!c)s.textContent='×';s.onclick=function(){a=c;b=c;if(c){i1.value=c;i2.value=c}mark();paint()};row.appendChild(s)}
+ function mark(){paint()}
+ add('');C.forEach(add);
+ var i1=document.createElement('input');i1.type='color';i1.className='tkhex';i1.value=a||'#cc0000';i1.setAttribute('aria-label',TR('Stânga'));
+ var i2=document.createElement('input');i2.type='color';i2.className='tkhex';i2.value=b||a||'#cc0000';i2.setAttribute('aria-label',TR('Dreapta'));
+ i1.oninput=function(){a=tkHex(i1.value);if(!b)b=a;paint()};i2.oninput=function(){b=tkHex(i2.value);if(!a)a=b;paint()};
+ row.appendChild(bar);row.appendChild(i1);row.appendChild(i2);
+ paint();btn.onclick=function(e){e.preventDefault();row.hidden=!row.hidden};lbl.appendChild(btn);var body=document.querySelector('#spModal .spbody');if(body)body.insertBefore(row,body.firstChild);tkColorBar.cur=function(){return {a:a,b:b}}}
 /* dialogs */
 function X(){return window.__medX}
 function edTask(t){var isNew=!t,x=t||{t:'',d:'',s:'',e:''},rp=rpN(x)?x.rp:null,rn=rp?rp.n:1,ru=rp?rp.u:'h';
@@ -76,7 +83,7 @@ function edTask(t){var isNew=!t,x=t||{t:'',d:'',s:'',e:''},rp=rpN(x)?x.rp:null,r
   '<div class="field"><label class="ux">'+esc(TR('Data'))+'</label><input type="date" id="tkD" value="'+esc(x.d||(isNew?today():''))+'"></div>'+
   '<div class="al2"><div class="field"><label class="ux">'+esc(TR('Început'))+'</label><input type="time" id="tkS" value="'+esc(x.s)+'"></div><div class="field"><label class="ux">'+esc(TR('Repetă'))+'</label><div class="tkrep"><input type="number" id="tkRN" min="1" max="365" inputmode="numeric" value="'+rn+'"'+(ru?'':' disabled')+'><select id="tkRU"><option value="h"'+(ru==='h'?' selected':'')+'>'+esc(TR('Ore'))+'</option><option value="d"'+(ru==='d'?' selected':'')+'>'+esc(TR('Zile'))+'</option><option value=""'+(!ru?' selected':'')+'>'+esc(TR('Unică'))+'</option></select></div></div></div>'+alBox('tkA',x);
  var b=X().dOpen(TR(isNew?'Sarcină nouă':'Editează sarcina'),body,function(){var v=$('tkT').value.replace(/\r\n?/g,'\n').replace(/[ \t]+$/gm,'').replace(/^\s*\n/,'').replace(/\s+$/,'');if(!v.trim()){$('tkT').focus();return false}
-  var o=t||{id:tkId('t'),tab:noteTab,done:0,ts:Date.now(),sub:[],ph:[]};o.t=v.slice(0,2000);o.d=$('tkD').value||'';o.s=$('tkS').value||'';var ru=$('tkRU').value,rn=Math.round(+$('tkRN').value);if((ru==='h'||ru==='d')&&rn>=1)o.rp={n:Math.min(365,rn),u:ru};else delete o.rp;var col=tkColorBar.cur?tkHex(tkColorBar.cur()):'';if(col)o.color=col;else delete o.color;alArm(o,!!($('tkA')&&$('tkA').checked));if(isNew){tkStampNew(o);TK.list.push(o)}tkSave();rr()},
+  var o=t||{id:tkId('t'),tab:noteTab,done:0,ts:Date.now(),sub:[],ph:[]};o.t=v.slice(0,2000);o.d=$('tkD').value||'';o.s=$('tkS').value||'';var ru=$('tkRU').value,rn=Math.round(+$('tkRN').value);if((ru==='h'||ru==='d')&&rn>=1)o.rp={n:Math.min(365,rn),u:ru};else delete o.rp;var col=tkColorBar.cur?tkColorBar.cur():null;if(col&&col.a){o.color=col.a;if(col.b&&col.b.toLowerCase()!==col.a.toLowerCase())o.c2=col.b;else delete o.c2}else{delete o.color;delete o.c2};alArm(o,!!($('tkA')&&$('tkA').checked));if(isNew){tkStampNew(o);TK.list.push(o)}tkSave();rr()},
   isNew?null:function(){X().ask('Ștergi sarcina?',function(){X().close();delTask(t)})});
  alWire('tkA','tkS');tkRepWire();tkColorBar(x);taGrow($('tkT'));setTimeout(function(){try{if(isNew)$('tkT').focus()}catch(_){}},40);return b}
 function tkRepWire(){var n=$('tkRN'),u=$('tkRU');if(!n||!u)return;function s(){var on=u.value==='h'||u.value==='d';n.disabled=!on;if(on&&!(+n.value>=1))n.value='1'}u.addEventListener('change',s)}
