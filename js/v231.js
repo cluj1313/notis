@@ -40,7 +40,7 @@
  function box(){var g=cfg();return g?document.querySelector('#spView '+g.c):null}
  function rows(){var g=cfg(),b=box();return g&&b?[].slice.call(b.querySelectorAll(g.r)):[]}
  function pill(x){var c=x.c?ncT(x.c):'';return '<span class="sepp"'+(c?' style="'+esc(sepStyle(c))+'"':'')+'>'+esc(x.t)+'</span>'}
- function el(x){var d=document.createElement('div');d.className='spsep';d.dataset.sid=x.id;d.innerHTML='<span class="sept">'+pill(x)+'</span>'+DOTS_BTN;return d}
+ function el(x){var d=document.createElement('div');d.className='spsep'+(String(x.t||'').trim()?'':' nline');d.dataset.sid=x.id;var c=x.c?ncT(x.c):'',ink=c?(String(sepStyle(c)).match(/color:([^;]+)/)||[])[1]:'';d.innerHTML='<span class="sept"'+(ink?' style="color:'+esc(ink)+'"':'')+'>'+(String(x.t||'').trim()?pill(x):'')+'</span>'+DOTS_BTN;return d}
  function deco(){if(window.__tkD)return;var b=box(),g=cfg();if(!b||!g)return;[].forEach.call(b.querySelectorAll('.spsep'),function(e){e.remove()});var R=rows(),L=lst(noteTab);if(!L.length)return;
   function byId(id){for(var i=0;i<R.length;i++)if(R[i].dataset.id===id)return R[i];return null}
   var top=R.length?R[0]:null;
@@ -51,16 +51,17 @@
  new MutationObserver(function(){deco()}).observe($('spView'),{childList:true});
  /* + → Sarcină / Separator (Taskuri) · Separator (Înregistrări) */
  window.sxFab=function(f){var g=cfg();if(!g)return false;var t=findNT(noteTab);
-  if(t.kind==='rec'){neu();return true}
-  lpCur={li:f,xs:'fab',anc:f};$('lpBox').innerHTML='<div class="lph">'+esc(TR('Adaugă'))+'</div><button data-xs="task">'+esc('📝 '+TR('Sarcină'))+'</button><button data-xs="new">'+esc('➖ '+TR('Separator'))+'</button>';$('lpMenu').classList.add('show');try{lpJust=false}catch(_){}lpPos();return true};
- function neu(){jvPrompt(TR('Separator'),'',function(v){v=String(v||'').trim();if(!v)return;var L=lst(noteTab),R=rows(),last=R.length?R[R.length-1].dataset.id:'';L.push({id:'sx'+ntUid(),t:v.slice(0,80),a:last,n:''});save(noteTab,L);deco();setTimeout(function(){var e=document.querySelector('#spView .spsep[data-sid="'+L[L.length-1].id+'"]');if(e)try{e.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},50)})}
+  var task=t&&t.kind==='task'?'<button data-xs="task">'+esc('📝 '+TR('Sarcină'))+'</button>':'';
+  lpCur={li:f,xs:'fab',anc:f};$('lpBox').innerHTML='<div class="lph">'+esc(TR('Adaugă'))+'</div>'+task+'<button data-xs="new">'+esc('➖ '+TR('Separator'))+'</button><button data-xs="line">'+esc('— '+TR('Linie'))+'</button>';$('lpMenu').classList.add('show');try{lpJust=false}catch(_){}lpPos();return true};
+ function addSep(v){var L=lst(noteTab),R=rows(),last=R.length?R[R.length-1].dataset.id:'';L.push({id:'sx'+ntUid(),t:String(v||'').slice(0,80),a:last,n:''});save(noteTab,L);deco();setTimeout(function(){var e=document.querySelector('#spView .spsep[data-sid="'+L[L.length-1].id+'"]');if(e)try{e.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},50)}
+ function neu(){jvPrompt(TR('Separator'),'',function(v){addSep(String(v||'').trim())})}
  function ask(txt,yes){var m=$('cfModal'),cf=m.querySelector('.cftxt'),t0=cf.textContent,ok=$('cfOk'),no=$('cfNo'),o0=ok.textContent,n0=no.textContent,k0=ok.onclick,j0=no.onclick;cf.textContent=txt;ok.textContent=TR('Da');no.textContent=TR('Nu');var back=function(){cf.textContent=t0;ok.textContent=o0;no.textContent=n0};ok.onclick=function(){jvClose('cfModal');back();yes()};no.onclick=function(){jvClose('cfModal');back()};m.classList.add('show')}
  function find(id){var L=lst(noteTab);for(var i=0;i<L.length;i++)if(L[i].id===id)return{L:L,i:i,x:L[i]};return null}
  function openMenu(e0,btn){var f=find(e0.dataset.sid);if(!f)return;lpCur={li:e0,xs:'sep',anc:btn,sid:f.x.id};e0.classList.add('jv-lpon');
   $('lpBox').innerHTML='<button data-xs="ren">'+esc(TR('📛 Redenumește'))+'</button><button data-xs="col">'+esc(TR('🎨 Culoare'))+'</button><button data-xs="mv">'+esc('✥ '+TR('Mută (drag & drop)'))+'</button><button data-xs="del" class="dng">'+esc(TR('🗑 Șterge'))+'</button>';
   $('lpMenu').classList.add('show');try{lpJust=false}catch(_){}lpPos()}
  $('lpMenu').addEventListener('click',function(e){var c=lpCur;if(!c||!c.xs||c.xs==='shr'||lpJust)return;var b=e.target.closest('button');if(!b)return;e.stopPropagation();e.preventDefault();
-  if(c.xs==='fab'){lpClose();if(b.dataset.xs==='new')neu();else if(b.dataset.xs==='task'&&window.tkNew)tkNew();else if(b.dataset.xs==='task'){var nb=document.querySelector('#spView [data-ta=new]');if(nb)nb.click()}return}
+  if(c.xs==='fab'){lpClose();if(b.dataset.xs==='new')neu();else if(b.dataset.xs==='line')addSep('');else if(b.dataset.xs==='task'&&window.tkNew)tkNew();else if(b.dataset.xs==='task'){var nb=document.querySelector('#spView [data-ta=new]');if(nb)nb.click()}return}
   var f=find(c.sid),a=b.dataset.xs;
   if(c.xs==='pal'){if(b.dataset.spc==null||!f){return}var v=b.dataset.spc;lpClose();if(v)f.x.c=v;else delete f.x.c;save(noteTab,f.L);deco();return}
   lpClose();if(!f)return;var e0=document.querySelector('#spView .spsep[data-sid="'+f.x.id+'"]');
@@ -101,7 +102,7 @@
  function wrap(){var c=window.spCollect,a=window.spApply;if(!c||c._v231)return;window.spCollect=function(){var o=c.apply(this,arguments)||{};var s=all();if(Object.keys(s).length)o[KEY]=s;return o};window.spCollect._v231=1;
   window.spApply=function(d){var r=a&&a.apply(this,arguments);try{if(d&&d[KEY]&&typeof d[KEY]==='object'){LS.set(KEY,d[KEY]);deco()}}catch(_){}return r}}
  wrap();if(!window.spCollect||!window.spCollect._v231)addEventListener('load',wrap);
- document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('#noteFab');if(!f)return;var t=findNT(noteTab);if(t&&t.kind==='rec'&&cfg()&&!(typeof selOn==='function'&&selOn())){e.preventDefault();e.stopImmediatePropagation();neu()}},true);
+ document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('#noteFab');if(!f)return;var t=findNT(noteTab);if(t&&t.kind==='rec'&&cfg()&&!(typeof selOn==='function'&&selOn())){e.preventDefault();e.stopImmediatePropagation();sxFab(f)}},true);
  window.sxDeco=deco;
  /* v232: per-row ⋮ with Share (Înregistrări, Plăți). Generic: rowShMenu(btn, row, fn) -> menu with the Share glyph; fn() runs the existing share action. */
  window.rowShMenu=function(btn,row,fn){lpCur={li:row,xs:'shr',anc:btn,fn:fn};row.classList.add('jv-lpon');$('lpBox').innerHTML='<button data-xs="shr">'+SH_SVG+' Share</button>';$('lpMenu').classList.add('show');try{lpJust=false}catch(_){}lpPos()};

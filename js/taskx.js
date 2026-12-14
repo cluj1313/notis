@@ -32,8 +32,10 @@ var IC={ph:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="
  sub:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v9a3 3 0 0 0 3 3h11M15 12l4 4-4 4"/></svg>'};
 window.tkIcon=IC.ph;
 function chips(ph,tid,sid){if(!ph.length)return '';return '<div class="tkp">'+ph.map(function(p){return '<button type="button" class="tkch" data-ta="pv" data-t="'+esc(tid)+'"'+(sid?' data-s="'+esc(sid)+'"':'')+' data-p="'+esc(p.id)+'">'+IC.ph+'<span class="ux">'+esc(p.nm||TR('Foto'))+'</span></button>'}).join('')+'</div>'}
+function tkHex(c){return /^#[0-9a-fA-F]{6}$/.test(String(c||''))?String(c):''}
 function row(x,sub,tid){var lbl=esc(TR(x.done?'Marchează ca nefinalizată':'Marchează ca finalizată'));
- return '<div class="tkr"><button type="button" class="tkc'+(x.done?' on':'')+'" data-ta="'+(sub?'schk':'chk')+'" aria-label="'+lbl+'"></button><div class="tkm" data-ta="'+(sub?'sed':'ed')+'"><div class="tkt ux">'+esc(ttl(x))+'</div>'+(tmore(x)?'<div class="tkx ux">'+esc(tmore(x))+'</div>':'')+(!sub&&line(x)?'<div class="tks ux">'+(alAt(x)?BELL+' ':'')+esc(line(x))+'</div>':'')+'</div>'+
+ var dot=!sub&&tkHex(x.color)?'<i class="tkdot" style="background:'+esc(tkHex(x.color))+'"></i>':'';
+ return '<div class="tkr"><button type="button" class="tkc'+(x.done?' on':'')+'" data-ta="'+(sub?'schk':'chk')+'" aria-label="'+lbl+'"></button><div class="tkm" data-ta="'+(sub?'sed':'ed')+'"><div class="tkt ux">'+dot+esc(ttl(x))+'</div>'+(tmore(x)?'<div class="tkx ux">'+esc(tmore(x))+'</div>':'')+(!sub&&line(x)?'<div class="tks ux">'+(alAt(x)?BELL+' ':'')+esc(line(x))+'</div>':'')+'</div>'+
  '<button type="button" class="tkb" data-ta="'+(sub?'sph':'ph')+'" aria-label="'+esc(TR('Adaugă poză'))+'">'+IC.ph+'</button>'+(sub?'':'<button type="button" class="tkb" data-ta="sub" aria-label="'+esc(TR('Adaugă subsarcină'))+'">'+IC.sub+'</button>')+'</div>'}
 function ord(a){var u=a.filter(function(x){return !x.done}),d=a.filter(function(x){return x.done});return{u:u,d:d}}
 function tsort(){var tb=typeof findNT==='function'&&findNT(noteTab);return (tb&&tb.tsort)||'alarm'}
@@ -47,7 +49,7 @@ function tkStampNew(o){var tab=o.tab;if(tsort()==='manual'){var open=TK.list.fil
 window.tkRender=function(){var tab=noteTab,mode=tsort(),L=TK.list.filter(function(x){return x.tab===tab}),u=tkOpenVis(mode),d=L.filter(function(x){return x.done}).sort(function(a,b){return(b.dt||0)-(a.dt||0)});
  var h='<div class="tkv'+(mode==='manual'?' tkman':'')+'"><div class="tkhd"><button type="button" class="btn pill tknew" data-ta="new">+ <span class="ux">'+esc(TR('Sarcină nouă'))+'</span></button><button type="button" class="btn pill tksort" data-ta="sort" aria-label="'+esc(TR('Sortare'))+'">'+esc(TR('Sortare'))+'</button></div>';
  if(!L.length)h+='<div class="tkemp ux">'+esc(TR('Nicio sarcină încă. Adaugă una cu ora de început.'))+'</div>';
- function one(x){var s=ord(x.sub);return '<div class="tki'+(x.done?' done':'')+'" data-id="'+esc(x.id)+'">'+row(x,0)+chips(x.ph,x.id)+(x.sub.length?'<div class="tksb">'+s.u.concat(s.d).map(function(q){return '<div class="tksi'+(q.done?' done':'')+'" data-sid="'+esc(q.id)+'">'+row(q,1)+chips(q.ph,x.id,q.id)+'</div>'}).join('')+'</div>':'')+'</div>'}
+ function one(x){var s=ord(x.sub),hx=tkHex(x.color);return '<div class="tki'+(x.done?' done':'')+'" data-id="'+esc(x.id)+'"'+(hx?' style="border-left:4px solid '+esc(hx)+'"':'')+'>'+row(x,0)+chips(x.ph,x.id)+(x.sub.length?'<div class="tksb">'+s.u.concat(s.d).map(function(q){return '<div class="tksi'+(q.done?' done':'')+'" data-sid="'+esc(q.id)+'">'+row(q,1)+chips(q.ph,x.id,q.id)+'</div>'}).join('')+'</div>':'')+'</div>'}
  function grp(A){return A.map(function(x,i){var o=one(x);return i<A.length-1?o.replace('class="tki','class="tki tkl'):o}).join('')}
  h+=grp(u);if(d.length)h+='<div class="tksep ux">'+esc(TR('Finalizate'))+' ('+d.length+')</div>'+grp(d);return h+'</div>'};
 /* v210: global search over task text (all lines) and subtasks */
@@ -55,6 +57,14 @@ window.tkSearch=function(qs,fold){var R=[],M=function(t){var f=fold(t);return qs
  (TK&&TK.list||[]).forEach(function(x){if(!x||!findNT(x.tab))return;if(M(x.t||''))R.push({path:[nm(x.tab)],text:String(x.t||''),tab:x.tab,tk:x.id});
   (x.sub||[]).forEach(function(q){if(M(q.t||''))R.push({path:[nm(x.tab),ttl(x)],text:String(q.t||''),tab:x.tab,tk:x.id,sid:q.id})})});return R};
 function rr(){try{window.spRender()}catch(e){console.warn(e)}}
+function tkColorBar(x){tkColorBar.cur=function(){return ''};var lbl=document.querySelector('#spModal .lbl');if(!lbl)return;var prev=document.querySelector('#spModal .tkcol');if(prev)prev.remove();var prevR=document.querySelector('#spModal .tkcols');if(prevR)prevR.remove();var cur=tkHex(x&&x.color)||'',C=['#0d7377','#3399ff','#267326','#cca300','#e65c00','#cc0000','#e63399','#7a33cc','#4d4d4d'];
+ var b=document.createElement('button');b.type='button';b.className='tkcol';b.setAttribute('aria-label',TR('Culoare'));
+ function paint(){b.style.background=cur||'transparent';b.style.boxShadow=cur?'inset 0 0 0 2px #fff':'inset 0 0 0 2px rgba(127,127,127,.55)'}
+ paint();var row=document.createElement('div');row.className='tkcols';row.hidden=true;
+ function mark(on){[].forEach.call(row.querySelectorAll('.tksw'),function(z){z.classList.toggle('on',z===on)})}
+ function add(c){var s=document.createElement('button');s.type='button';s.className='tksw'+(c&&c.toLowerCase()===cur.toLowerCase()?' on':'');s.dataset.c=c;s.style.background=c||'transparent';s.setAttribute('aria-label',c||TR('Fără'));if(!c)s.textContent='×';s.onclick=function(){cur=c;mark(s);paint()};row.appendChild(s)}
+ add('');C.forEach(add);var nat=document.createElement('input');nat.type='color';nat.className='tkhex';nat.value=cur||'#0d7377';nat.setAttribute('aria-label',TR('Culoare'));nat.oninput=function(){cur=tkHex(nat.value);mark(null);paint()};row.appendChild(nat);
+ b.onclick=function(e){e.preventDefault();row.hidden=!row.hidden};lbl.appendChild(b);var body=document.querySelector('#spModal .spbody');if(body)body.insertBefore(row,body.firstChild);tkColorBar.cur=function(){return cur}}
 /* dialogs */
 function X(){return window.__medX}
 function edTask(t){var isNew=!t,x=t||{t:'',d:'',s:'',e:''};
@@ -62,9 +72,9 @@ function edTask(t){var isNew=!t,x=t||{t:'',d:'',s:'',e:''};
   '<div class="field"><label class="ux">'+esc(TR('Data'))+'</label><input type="date" id="tkD" value="'+esc(x.d||(isNew?today():''))+'"></div>'+
   '<div class="al2"><div class="field"><label class="ux">'+esc(TR('Început'))+'</label><input type="time" id="tkS" value="'+esc(x.s)+'"></div><div class="field"><label class="ux">'+esc(TR('Sfârșit (opțional)'))+'</label><input type="time" id="tkE" value="'+esc(x.e)+'"></div></div>'+alBox('tkA',x);
  var b=X().dOpen(TR(isNew?'Sarcină nouă':'Editează sarcina'),body,function(){var v=$('tkT').value.replace(/\r\n?/g,'\n').replace(/[ \t]+$/gm,'').replace(/^\s*\n/,'').replace(/\s+$/,'');if(!v.trim()){$('tkT').focus();return false}
-  var o=t||{id:tkId('t'),tab:noteTab,done:0,ts:Date.now(),sub:[],ph:[]};o.t=v.slice(0,2000);o.d=$('tkD').value||'';o.s=$('tkS').value||'';o.e=$('tkE').value||'';alArm(o,!!($('tkA')&&$('tkA').checked));if(isNew){tkStampNew(o);TK.list.push(o)}tkSave();rr()},
+  var o=t||{id:tkId('t'),tab:noteTab,done:0,ts:Date.now(),sub:[],ph:[]};o.t=v.slice(0,2000);o.d=$('tkD').value||'';o.s=$('tkS').value||'';o.e=$('tkE').value||'';var col=tkColorBar.cur?tkHex(tkColorBar.cur()):'';if(col)o.color=col;else delete o.color;alArm(o,!!($('tkA')&&$('tkA').checked));if(isNew){tkStampNew(o);TK.list.push(o)}tkSave();rr()},
   isNew?null:function(){X().ask('Ștergi sarcina?',function(){X().close();delTask(t)})});
- alWire('tkA','tkS');taGrow($('tkT'));setTimeout(function(){try{if(isNew)$('tkT').focus()}catch(_){}},40);return b}
+ alWire('tkA','tkS');tkColorBar(x);taGrow($('tkT'));setTimeout(function(){try{if(isNew)$('tkT').focus()}catch(_){}},40);return b}
 /* auto-growing textarea; Enter = new line (stopPropagation so no dialog-level handler can treat it as submit) */
 function taGrow(ta){if(!ta)return;var f=function(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight+2,Math.round(innerHeight*.4))+'px'};
  ta.addEventListener('input',f);ta.addEventListener('keydown',function(e){if(e.key==='Enter')e.stopPropagation()});ta.addEventListener('beforeinput',function(e){e.stopPropagation()});requestAnimationFrame(f)}

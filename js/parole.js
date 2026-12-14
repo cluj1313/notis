@@ -268,7 +268,7 @@ function catStep(i,d){var j=i+d;while(j>=0&&j<D.cats.length&&!catVis(D.cats[j]))
 /* v233: sub-tabs (Bancă, WiFi, Cărți de vizită, Poze acte, Emailuri, Social media …) — long-press a pill, then drag it left/right (the row auto-scrolls near its edges). A short tap still opens the category. The order is D.cats (encrypted vault → included in the backup); hidden categories keep their place. */
 (function(){var dr=null,lt=null,raf=0,lastX=0;
  function pills(){return dr?[].slice.call(dr.row.querySelectorAll('.ntab[data-pc]')):[]}
- function tr(){var d=lastX-dr.x0+(dr.row.scrollLeft-dr.sc0);dr.el.style.transform='translateX('+d+'px)';return d}
+ function tr(){var d=lastX-dr.x0+(dr.row.scrollLeft-dr.sc0);dr.el.style.transform='translateX('+d+'px)';if(Math.abs(d)>14)dr.moved=1;return d}
  function begin(el){var row=el.closest('.pwcats');dr={el:el,row:row,x0:lastX,sc0:row.scrollLeft};window.__pwPD=1;el.classList.add('pwpdrg');row.classList.add('pwpdon');try{if(navigator.vibrate)navigator.vibrate(20)}catch(_){}}
  function place(){if(!dr)return;var d=tr(),L=pills(),i=L.indexOf(dr.el),nx=L[i+1],pv=L[i-1],g=8;
   if(d>0&&nx&&d>nx.offsetWidth/2+g/2){var o=dr.el.offsetLeft;dr.row.insertBefore(nx,dr.el);dr.x0+=dr.el.offsetLeft-o;tr()}
@@ -277,6 +277,7 @@ function catStep(i,d){var j=i+d;while(j>=0&&j<D.cats.length&&!catVis(D.cats[j]))
  function st(e,x,y){if(!D||dr)return;var t=e.target;if(!t.closest)return;var el=t.closest('#spView .pwcats .ntab[data-pc]');if(!el)return;lastX=x;lt={x:x,y:y,t:setTimeout(function(){var q=lt;lt=null;if(q)begin(el)},450)}}
  function mv(e,x,y){if(lt){if(Math.abs(x-lt.x)>8||Math.abs(y-lt.y)>8){clearTimeout(lt.t);lt=null}return}if(!dr)return;e.preventDefault();lastX=x;place();if(!raf)raf=requestAnimationFrame(auto)}
  function en(){if(lt){clearTimeout(lt.t);lt=null}if(!dr)return;var d=dr;dr=null;window.__pwPD=0;window.__pwPDT=Date.now();d.el.classList.remove('pwpdrg');d.row.classList.remove('pwpdon');d.el.style.transform='';
+  if(!d.moved){var id=d.el.dataset.pc,c=null;D.cats.forEach(function(x){if(x.id===id)c=x});if(c)jvPrompt(TR('Redenumește'),c.name,function(nm){nm=String(nm||'').trim();if(!nm||nm===c.name)return;c.name=nm.slice(0,40);save().then(function(){rer()})});return}
   var ids=[].slice.call(d.row.querySelectorAll('.ntab[data-pc]')).map(function(x){return x.dataset.pc}),pos=[];D.cats.forEach(function(c,i){if(pill(c))pos.push(i)});
   var byId={};D.cats.forEach(function(c){byId[c.id]=c});var cur=pos.map(function(i){return D.cats[i].id});if(ids.length!==pos.length||ids.every(function(v,k){return v===cur[k]}))return;
   var nc=D.cats.slice();pos.forEach(function(p,k){nc[p]=byId[ids[k]]});D.cats=nc;save().then(function(){rer()})}

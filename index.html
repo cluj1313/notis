@@ -3014,9 +3014,87 @@ html.norg #noteFab{
   opacity:1!important;
 }
 </style>
+<style id="v437rest">
+/* Separator: the line stays, the pill goes. An empty one is a single line. */
+html body #notesList .nsep .sepp,
+html body .spsep .sepp{
+  background:none!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border-radius:0!important;
+  padding:0 8px!important;
+  box-shadow:none!important;
+}
+html body #notesList .nsep.nline .sept::after,
+html body .spsep.nline .sept::after{display:none!important}
+html body #notesList .nsep.nline .sept::before,
+html body .spsep.nline .sept::before{flex:1 1 auto!important;min-width:0!important}
+/* Note colour fills the whole page with the chosen colour, not a pale card. */
+html body #noteFull.nfill.show{
+  background:var(--nfill)!important;
+  background-image:none!important;
+  background-color:var(--nfill)!important;
+}
+html body #noteFull.nfill.show::before,
+html:root[data-bg] body #noteFull.nfill.show>.nwrap::before,
+html body #noteFull.nfill.show>.nwrap::before{
+  display:none!important;
+  opacity:0!important;
+  content:none!important;
+  background:none!important;
+}
+html body #noteFull.nfill.show .nfcard{
+  background:transparent!important;
+  background-image:none!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+  border-color:transparent!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html body #noteFull.nfill.show :is(#nfText,#nfTitle,#nfView,#nfItems .cit,#nfBlocks .nbt,#nfBlocks .nrtxt,#nfBlocks .cit){
+  color:var(--nfc,#fff)!important;
+  caret-color:var(--nfc,#fff)!important;
+}
+html:root[data-bglum][data-bg=color] body #noteFull.nfill.show :is(#nfText,#nfTitle,#nfView,#nfItems .cit,#nfBlocks .nbt,#nfBlocks .nrtxt,#nfBlocks .cit){
+  color:var(--nfc,#fff)!important;
+  caret-color:var(--nfc,#fff)!important;
+}
+html body #noteFull.nfill.show #nfDone.nfdate{color:var(--nfc,#fff)!important;text-shadow:none!important}
+/* Pin and date sit lower. Date and time share one line. Last text row clears the pin. */
+html body #noteFull #nfPin.nfpinb{bottom:calc(58px + env(safe-area-inset-bottom))!important}
+html body #noteFull.kb #nfPin.nfpinb{bottom:calc(var(--kbo,0px) + 58px)!important}
+html body #noteFull #nfDone.nfdate{
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:6px!important;
+  white-space:nowrap!important;
+  height:auto!important;
+  width:auto!important;
+  min-width:0!important;
+  bottom:calc(66px + env(safe-area-inset-bottom))!important;
+  font-size:12px!important;
+  line-height:1!important;
+}
+html body #noteFull #nfDone.nfdate.kb{bottom:calc(var(--kbo,0px) + 66px)!important}
+html body #noteFull #nfDone.nfdate .nfcd,
+html body #noteFull #nfDone.nfdate .nfct{font-size:12px!important;line-height:1!important;opacity:1!important}
+html body #noteFull #nfText,
+html body #noteFull #nfView,
+html body #noteFull #nfBlocks,
+html body #noteFull #nfChk{padding-bottom:120px!important}
+/* Task colour: dot in the title, swatches in the dialog. */
+#spModal .lbl .tkcol{width:30px;height:30px;min-width:30px;border-radius:50%;border:0;padding:0;flex:none;margin-left:auto}
+#spModal .tkcols{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+#spModal .tksw{width:28px;height:28px;border-radius:50%;border:2px solid rgba(127,127,127,.4);padding:0;color:var(--txt,#fff);font:700 16px/1 system-ui,sans-serif;background:transparent}
+#spModal .tksw.on{box-shadow:0 0 0 2px var(--cyan,#3fd8ff)}
+#spModal .tkhex{width:32px;height:28px;padding:0;border:0;background:none}
+.tkdot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 6px 1px 0;vertical-align:middle;box-shadow:0 0 0 1px rgba(0,0,0,.28)}
+</style>
 
 <script>
-window.NOTIS_SHELL=436;
+window.NOTIS_SHELL=437;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
