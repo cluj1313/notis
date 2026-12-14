@@ -3092,9 +3092,21 @@ html body #noteFull #nfChk{padding-bottom:120px!important}
 #spModal .tkhex{width:32px;height:28px;padding:0;border:0;background:none}
 .tkdot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 6px 1px 0;vertical-align:middle;box-shadow:0 0 0 1px rgba(0,0,0,.28)}
 </style>
+<style id="v439gap">
+html body #notesList .note.ncol{margin:0 0 2px!important;border-bottom-color:transparent!important}
+html body #notesList .note.ncol .fdots{color:var(--ndc,#1a1408)!important;opacity:1!important}
+html body #notesList .note.ncol .fdots:active{color:var(--ndc,#1a1408)!important;opacity:.62!important;background:transparent!important}
+#spView .tki.tkl::after{display:none!important;content:none!important}
+#spView .tki{padding:1px 8px!important;margin:0 0 4px!important}
+#spView .tkr{min-height:0!important;gap:8px!important}
+#spView .tkm{padding:0!important}
+#spView .tkt{font-size:15.5px!important;line-height:1.12!important}
+#spView .tks{margin-top:0!important;font-size:12px!important;line-height:1.1!important}
+#spView .tkb{width:26px!important;height:26px!important}
+</style>
 
 <script>
-window.NOTIS_SHELL=438;
+window.NOTIS_SHELL=439;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
