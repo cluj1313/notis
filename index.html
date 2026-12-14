@@ -3030,38 +3030,6 @@ html body #notesList .nsep.nline .sept::after,
 html body .spsep.nline .sept::after{display:none!important}
 html body #notesList .nsep.nline .sept::before,
 html body .spsep.nline .sept::before{flex:1 1 auto!important;min-width:0!important}
-/* Note colour fills the whole page with the chosen colour, not a pale card. */
-html body #noteFull.nfill.show{
-  background:var(--nfill)!important;
-  background-image:none!important;
-  background-color:var(--nfill)!important;
-}
-html body #noteFull.nfill.show::before,
-html:root[data-bg] body #noteFull.nfill.show>.nwrap::before,
-html body #noteFull.nfill.show>.nwrap::before{
-  display:none!important;
-  opacity:0!important;
-  content:none!important;
-  background:none!important;
-}
-html body #noteFull.nfill.show .nfcard{
-  background:transparent!important;
-  background-image:none!important;
-  background-color:transparent!important;
-  box-shadow:none!important;
-  border-color:transparent!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-}
-html body #noteFull.nfill.show :is(#nfText,#nfTitle,#nfView,#nfItems .cit,#nfBlocks .nbt,#nfBlocks .nrtxt,#nfBlocks .cit){
-  color:var(--nfc,#fff)!important;
-  caret-color:var(--nfc,#fff)!important;
-}
-html:root[data-bglum][data-bg=color] body #noteFull.nfill.show :is(#nfText,#nfTitle,#nfView,#nfItems .cit,#nfBlocks .nbt,#nfBlocks .nrtxt,#nfBlocks .cit){
-  color:var(--nfc,#fff)!important;
-  caret-color:var(--nfc,#fff)!important;
-}
-html body #noteFull.nfill.show #nfDone.nfdate{color:var(--nfc,#fff)!important;text-shadow:none!important}
 /* Pin and date sit lower. Date and time share one line. Last text row clears the pin. */
 html body #noteFull #nfPin.nfpinb{bottom:calc(58px + env(safe-area-inset-bottom))!important}
 html body #noteFull.kb #nfPin.nfpinb{bottom:calc(var(--kbo,0px) + 58px)!important}
@@ -3151,11 +3119,16 @@ html body #spView .tknew,html body #spView .tksort{border-radius:10px!important}
 .nsduo .ns2bar{flex:1;min-width:48px;height:28px;border-radius:8px;border:1px solid rgba(127,127,127,.35)}
 .nsduo .ns2x{width:28px;height:28px;border:1px solid rgba(127,127,127,.4);border-radius:8px;background:transparent;color:inherit;font:inherit}
 html body #notesList .note.ncol.ngrad{background:var(--nbg)!important}
-html body #notesList .note.ncol.ngrad .t,html body #notesList .note.ncol.ngrad .nts{color:var(--ndc,#fff)!important;-webkit-text-fill-color:var(--ndc,#fff)!important}
+html body #notesPg #notesList .note.ncol .t,
+html body #notesPg #notesList .note.ncol .nts,
+html body #notesPg #notesList .note.ncol .npl,
+:root[data-bglum][data-bg] #notesPg #notesList .note.ncol .t,
+:root[data-bglum][data-bg] #notesPg #notesList .note.ncol .nts,
+:root[data-bglum][data-bg] #notesPg #notesList .note.ncol .npl{color:var(--ndc,#fff)!important;-webkit-text-fill-color:var(--ndc,#fff)!important}
 </style>
 
 <script>
-window.NOTIS_SHELL=451;
+window.NOTIS_SHELL=452;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
