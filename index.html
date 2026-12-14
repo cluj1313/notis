@@ -3116,10 +3116,26 @@ html body .pwbnl{gap:3px!important}
 html body .pwbnl>.pwbn:not(.open) .pwbh{min-height:0!important;padding:3px 10px!important}
 html body .pwbnl>.pwbn:not(.open) .pwbl{font-size:15.5px!important;line-height:1.15!important}
 html body .pwbnl>.pwbn:not(.open) .pwqrb{width:30px!important;height:30px!important;margin-left:8px!important;border-radius:8px!important}
+html body .pwbn.pwg .pwqrb{background:rgba(255,255,255,.3);border-color:transparent;color:inherit}
+.pwgrad{height:38px;border-radius:10px;margin:4px 0 8px;display:flex;align-items:center;padding:0 12px;font-size:15px;overflow:hidden;white-space:nowrap}
+.pwpal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.pwgs{height:36px;min-width:64px;border-radius:10px;border:1px solid rgba(0,0,0,.28);padding:0 10px;font:inherit;font-size:13px}
+.pwgs.pwdot{width:36px;min-width:36px;padding:0}
+.pwgc{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.pwgc input[type=color]{width:46px;height:36px;padding:0;border:0;background:none;flex:none}
+:root[data-theme] html body #nHistBar,
+:root:not([data-theme]) html body #nHistBar,
+:root[data-bglum] html body #nHistBar,
+:root[data-theme] html body #noteFull .nfhist .nfhistpill,
+:root:not([data-theme]) html body #noteFull .nfhist .nfhistpill{box-shadow:7px 3px 10px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18)!important}
+:root[data-theme] html body #noteFab,
+:root:not([data-theme]) html body #noteFab,
+:root[data-bglum] html body #noteFab,
+html.norg body #noteFab{box-shadow:-7px 3px 10px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18)!important}
 </style>
 
 <script>
-window.NOTIS_SHELL=445;
+window.NOTIS_SHELL=446;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
