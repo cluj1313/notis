@@ -10,9 +10,13 @@ function tkSave(){try{var o=LS.get('ns_tk',null);if(o)LS.set('ns_tk_bak',o)}catc
 /* v206: optional task alarm. Stored in the task: al:1 (+ ald = day the alarm was set, used when the task has no date = today), alS = when it was armed.
    Alarm time = (d || ald) + s. Done / unchecked / deleted / no start time = no alarm. A time already past is never scheduled (no instant ring). */
 function alAt(x){if(!x||!x.al||x.done||!x.s)return 0;var d=x.d||x.ald;if(!d)return 0;var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d),h=/^(\d\d):(\d\d)$/.exec(x.s);if(!m||!h)return 0;return new Date(+m[1],m[2]-1,+m[3],+h[1],+h[2],0,0).getTime()}
-function alArm(o,on){if(on&&o.s){o.al=1;if(!o.d)o.ald=today();else delete o.ald;o.alS=Date.now();if(alAt(o)<=Date.now())setTimeout(function(){toast(TR('Ora a trecut deja'))},350)}else{delete o.al;delete o.ald;delete o.alS}}
-window.tkAlarms=function(){var now=Date.now(),o=[];TK.list.forEach(function(x){var at=alAt(x);if(at&&at>now&&(x.alS||0)<at)o.push({id:'tk-'+x.id,text:'⏰ '+ttl(x)+' · '+x.s,at:at})});return o};
-window.__tkAlDue=function(){var now=Date.now(),o=[];TK.list.forEach(function(x){var at=alAt(x);if(at&&at<=now&&now-at<5*60000&&(x.alS||0)<at)o.push({id:'tk-'+x.id,text:'⏰ '+ttl(x)+' · '+x.s,at:at})});return o};
+function rpN(x){var n=x&&x.rp?Math.round(+x.rp.n):0;return n>=1&&n<=365&&(x.rp.u==='h'||x.rp.u==='d')?n:0}
+function alNextAt(x){var at=alAt(x);if(!at)return 0;var n=rpN(x);if(!n)return at;var now=Date.now();if(at>now)return at;
+ if(x.rp.u==='d'){var d=new Date(at),hh=d.getHours(),mi=d.getMinutes();for(var i=0;i<4000;i++){d.setDate(d.getDate()+n);d.setHours(hh,mi,0,0);if(d.getTime()>now)return d.getTime()}return at}
+ var st=n*3600000;return at+Math.ceil((now-at+1)/st)*st}
+function alArm(o,on){if(on&&o.s){o.al=1;if(!o.d)o.ald=today();else delete o.ald;o.alS=Date.now();if(alNextAt(o)<=Date.now())setTimeout(function(){toast(TR('Ora a trecut deja'))},350)}else{delete o.al;delete o.ald;delete o.alS}}
+window.tkAlarms=function(){var now=Date.now(),o=[];TK.list.forEach(function(x){var at=alNextAt(x);if(at&&at>now){var a={id:'tk-'+x.id,text:'⏰ '+ttl(x)+' · '+x.s,at:at,rep:0};var n=rpN(x);if(n){if(x.rp.u==='d'){a.rd=n;a.rep=n*1440}else a.rep=n*60}o.push(a)}});return o};
+window.__tkAlDue=function(){var now=Date.now(),o=[];TK.list.forEach(function(x){var at=alNextAt(x);if(at&&at<=now&&now-at<5*60000)o.push({id:'tk-'+x.id,text:'⏰ '+ttl(x)+' · '+x.s,at:at})});return o};
 function alBox(id,x){return '<label class="tkal"><input type="checkbox" id="'+id+'"'+(x.al?' checked':'')+(x.s?'':' disabled')+'><span>⏰ <span class="ux">'+esc(TR('Alarmă la ora setată'))+'</span></span></label>'}
 function alWire(cb,tm){var c=$(cb),t=$(tm);if(!c||!t)return;function u(){c.disabled=!t.value;if(!t.value)c.checked=false}t.addEventListener('input',u);t.addEventListener('change',u)}
 var BELL='<svg class="tkbell" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="⏰"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>';
@@ -24,7 +28,7 @@ function key(x){if(!x.d&&!x.s)return '~';return(x.d||today())+'T'+(x.s||'99:99')
 function ttl(x){return String((x&&x.t)||'').split('\n')[0]}
 function tmore(x){var a=String((x&&x.t)||'').split('\n');a.shift();var r=a.join('\n').replace(/\s+$/,'');return r.replace(/^\n+/,'')}
 function dmy(d){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?m[3]+'/'+m[2]+'/'+m[1]:''}
-function line(x){var a=[];if(x.d)a.push(dmy(x.d));if(x.s||x.e)a.push((x.s||'…')+(x.e?' – '+x.e:''));var n=x.sub.length;if(n)a.push(x.sub.filter(function(s){return s.done}).length+'/'+n);return a.join(' · ')}
+function line(x){var a=[];if(x.d)a.push(dmy(x.d));if(x.s||x.e)a.push((x.s||'…')+(x.e?' – '+x.e:''));var n=rpN(x);if(n)a.push((x.rp.u==='d'?(n===1?TR('1 zi'):TR('X zile').replace('X',n)):(n===1?TR('1 oră'):TR('X ore').replace('X',n))));var ns=x.sub.length;if(ns)a.push(x.sub.filter(function(s){return s.done}).length+'/'+ns);return a.join(' · ')}
 function find(id){for(var i=0;i<TK.list.length;i++)if(TK.list[i].id===id)return TK.list[i];return null}
 function subOf(t,sid){for(var i=0;i<t.sub.length;i++)if(t.sub[i].id===sid)return t.sub[i];return null}
 var IC={ph:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="M21 16l-5-5-8 8"/></svg>',
@@ -35,7 +39,7 @@ function chips(ph,tid,sid){if(!ph.length)return '';return '<div class="tkp">'+ph
 function tkHex(c){return /^#[0-9a-fA-F]{6}$/.test(String(c||''))?String(c):''}
 function row(x,sub,tid){var lbl=esc(TR(x.done?'Marchează ca nefinalizată':'Marchează ca finalizată'));
  var dot=!sub&&tkHex(x.color)?'<i class="tkdot" style="background:'+esc(tkHex(x.color))+'"></i>':'';
- return '<div class="tkr"><button type="button" class="tkc'+(x.done?' on':'')+'" data-ta="'+(sub?'schk':'chk')+'" aria-label="'+lbl+'"></button><div class="tkm" data-ta="'+(sub?'sed':'ed')+'"><div class="tkt ux">'+dot+esc(ttl(x))+'</div>'+(tmore(x)?'<div class="tkx ux">'+esc(tmore(x))+'</div>':'')+(!sub&&line(x)?'<div class="tks ux">'+(alAt(x)?BELL+' ':'')+esc(line(x))+'</div>':'')+'</div>'+
+ return '<div class="tkr"><button type="button" class="tkc'+(x.done?' on':'')+'" data-ta="'+(sub?'schk':'chk')+'" aria-label="'+lbl+'"></button><div class="tkm" data-ta="'+(sub?'sed':'ed')+'"><div class="tkt ux">'+dot+esc(ttl(x))+'</div>'+(tmore(x)?'<div class="tkx ux">'+esc(tmore(x))+'</div>':'')+(!sub&&line(x)?'<div class="tks ux">'+(alNextAt(x)?BELL+' ':'')+esc(line(x))+'</div>':'')+'</div>'+
  '<button type="button" class="tkb" data-ta="'+(sub?'sph':'ph')+'" aria-label="'+esc(TR('Adaugă poză'))+'">'+IC.ph+'</button>'+(sub?'':'<button type="button" class="tkb" data-ta="sub" aria-label="'+esc(TR('Adaugă subsarcină'))+'">'+IC.sub+'</button>')+'</div>'}
 function ord(a){var u=a.filter(function(x){return !x.done}),d=a.filter(function(x){return x.done});return{u:u,d:d}}
 function tsort(){var tb=typeof findNT==='function'&&findNT(noteTab);return (tb&&tb.tsort)||'alarm'}
@@ -67,14 +71,15 @@ function tkColorBar(x){tkColorBar.cur=function(){return ''};var lbl=document.que
  b.onclick=function(e){e.preventDefault();row.hidden=!row.hidden};lbl.appendChild(b);var body=document.querySelector('#spModal .spbody');if(body)body.insertBefore(row,body.firstChild);tkColorBar.cur=function(){return cur}}
 /* dialogs */
 function X(){return window.__medX}
-function edTask(t){var isNew=!t,x=t||{t:'',d:'',s:'',e:''};
+function edTask(t){var isNew=!t,x=t||{t:'',d:'',s:'',e:''},rp=rpN(x)?x.rp:null;
  var body='<div class="field"><label class="ux">'+esc(TR('Sarcină'))+'</label><textarea id="tkT" class="tkta" rows="2" maxlength="2000">'+esc(x.t)+'</textarea></div>'+
   '<div class="field"><label class="ux">'+esc(TR('Data'))+'</label><input type="date" id="tkD" value="'+esc(x.d||(isNew?today():''))+'"></div>'+
-  '<div class="al2"><div class="field"><label class="ux">'+esc(TR('Început'))+'</label><input type="time" id="tkS" value="'+esc(x.s)+'"></div><div class="field"><label class="ux">'+esc(TR('Sfârșit (opțional)'))+'</label><input type="time" id="tkE" value="'+esc(x.e)+'"></div></div>'+alBox('tkA',x);
+  '<div class="al2"><div class="field"><label class="ux">'+esc(TR('Început'))+'</label><input type="time" id="tkS" value="'+esc(x.s)+'"></div><div class="field"><label class="ux">'+esc(TR('Repetă'))+'</label><div class="tkrep"><input type="number" id="tkRN" min="1" max="365" inputmode="numeric" value="'+(rp?rp.n:'')+'"'+(rp?'':' disabled')+'><select id="tkRU"><option value="">'+esc(TR('Unică'))+'</option><option value="h"'+(rp&&rp.u==='h'?' selected':'')+'>'+esc(TR('Ore'))+'</option><option value="d"'+(rp&&rp.u==='d'?' selected':'')+'>'+esc(TR('Zile'))+'</option></select></div></div></div>'+alBox('tkA',x);
  var b=X().dOpen(TR(isNew?'Sarcină nouă':'Editează sarcina'),body,function(){var v=$('tkT').value.replace(/\r\n?/g,'\n').replace(/[ \t]+$/gm,'').replace(/^\s*\n/,'').replace(/\s+$/,'');if(!v.trim()){$('tkT').focus();return false}
-  var o=t||{id:tkId('t'),tab:noteTab,done:0,ts:Date.now(),sub:[],ph:[]};o.t=v.slice(0,2000);o.d=$('tkD').value||'';o.s=$('tkS').value||'';o.e=$('tkE').value||'';var col=tkColorBar.cur?tkHex(tkColorBar.cur()):'';if(col)o.color=col;else delete o.color;alArm(o,!!($('tkA')&&$('tkA').checked));if(isNew){tkStampNew(o);TK.list.push(o)}tkSave();rr()},
+  var o=t||{id:tkId('t'),tab:noteTab,done:0,ts:Date.now(),sub:[],ph:[]};o.t=v.slice(0,2000);o.d=$('tkD').value||'';o.s=$('tkS').value||'';var ru=$('tkRU').value,rn=Math.round(+$('tkRN').value);if((ru==='h'||ru==='d')&&rn>=1)o.rp={n:Math.min(365,rn),u:ru};else delete o.rp;var col=tkColorBar.cur?tkHex(tkColorBar.cur()):'';if(col)o.color=col;else delete o.color;alArm(o,!!($('tkA')&&$('tkA').checked));if(isNew){tkStampNew(o);TK.list.push(o)}tkSave();rr()},
   isNew?null:function(){X().ask('Ștergi sarcina?',function(){X().close();delTask(t)})});
- alWire('tkA','tkS');tkColorBar(x);taGrow($('tkT'));setTimeout(function(){try{if(isNew)$('tkT').focus()}catch(_){}},40);return b}
+ alWire('tkA','tkS');tkRepWire();tkColorBar(x);taGrow($('tkT'));setTimeout(function(){try{if(isNew)$('tkT').focus()}catch(_){}},40);return b}
+function tkRepWire(){var n=$('tkRN'),u=$('tkRU');if(!n||!u)return;function s(){var on=u.value==='h'||u.value==='d';n.disabled=!on;if(on&&!(+n.value>=1))n.value='1'}u.addEventListener('change',s)}
 /* auto-growing textarea; Enter = new line (stopPropagation so no dialog-level handler can treat it as submit) */
 function taGrow(ta){if(!ta)return;var f=function(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight+2,Math.round(innerHeight*.4))+'px'};
  ta.addEventListener('input',f);ta.addEventListener('keydown',function(e){if(e.key==='Enter')e.stopPropagation()});ta.addEventListener('beforeinput',function(e){e.stopPropagation()});requestAnimationFrame(f)}
@@ -275,9 +280,9 @@ document.addEventListener('pointerup',function(e){var d=D;D=null;if(!d||e.pointe
 document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#spView .tkch');if(!c)return;e.stopImmediatePropagation();e.preventDefault();if(Date.now()-lastOpen<700)return;if(window.__tkLPon&&window.__tkLPon())return;open(c)},true);
 var st=document.createElement('style');st.textContent='#spView .tkch{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:relative;z-index:2}#spView .tkch *{pointer-events:none}';document.head.appendChild(st)})();
 /* v206: task alarms → native snapshot (same path as Medicamente/CRM: Scheduler exact alarms, Sunet alarmă, Stop/snooze, reboot via BootReceiver) + web fallback ring */
-(function w(){var s=window.medSnap;if(typeof s!=='function'){setTimeout(w,300);return}if(s._tk)return;var f=function(){var r=s.apply(this,arguments)||[];var a=[];try{a=window.tkAlarms()}catch(_){}return r.concat(a.map(function(x){return{id:x.id,tab:'__med',type:'med',title:x.text,text:x.text,upd:'',alarm:{at:x.at,rep:0,until:null,snz:null}}}))};for(var k in s)if(Object.prototype.hasOwnProperty.call(s,k))f[k]=s[k];f._tk=1;window.medSnap=f;try{if(window.NotisNative&&typeof saveNotes==='function')saveNotes(true)}catch(_){}})();
+(function w(){var s=window.medSnap;if(typeof s!=='function'){setTimeout(w,300);return}if(s._tk)return;var f=function(){var r=s.apply(this,arguments)||[];var a=[];try{a=window.tkAlarms()}catch(_){}return r.concat(a.map(function(x){var al={at:x.at,rep:x.rep||0,until:null,snz:null};if(x.rd)al.rd=x.rd;return{id:x.id,tab:'__med',type:'med',title:x.text,text:x.text,upd:'',alarm:al}}))};for(var k in s)if(Object.prototype.hasOwnProperty.call(s,k))f[k]=s[k];f._tk=1;window.medSnap=f;try{if(window.NotisNative&&typeof saveNotes==='function')saveNotes(true)}catch(_){}})();
 (function(){var K='ns_tk_fired';setInterval(function(){if(window.DEMO||window.NotisNative)return;/* the app rings natively */var F={};try{F=LS.get(K,{})||{}}catch(_){}var ch=0,now=Date.now();
  for(var k in F)if(F[k]<now-864e5){delete F[k];ch=1}
  (window.__tkAlDue?__tkAlDue():[]).forEach(function(a){var key=a.id+'@'+a.at;if(F[key])return;F[key]=now;ch=1;try{alFire({id:a.id,text:a.text,med:1},null)}catch(_){}});
  if(ch)try{LS.set(K,F)}catch(_){}},15000)})();
-(function(){var st=document.createElement('style');st.textContent='.tkal{display:flex;align-items:center;gap:8px;margin:6px 2px 2px;font-weight:300;font-size:14px;cursor:pointer}.tkal input{width:18px;height:18px;margin:0;accent-color:currentColor}.tkal input:disabled+span{opacity:.45}.tkbell{vertical-align:-1px;opacity:.85}';document.head.appendChild(st)})();
+(function(){var st=document.createElement('style');st.textContent='.tkal{display:flex;align-items:center;gap:8px;margin:6px 2px 2px;font-weight:300;font-size:14px;cursor:pointer}.tkal input{width:18px;height:18px;margin:0;accent-color:currentColor}.tkal input:disabled+span{opacity:.45}.tkbell{vertical-align:-1px;opacity:.85}.tkrep{display:flex;gap:6px}.tkrep input{width:58px;flex:none}.tkrep select{flex:1;min-width:0}';document.head.appendChild(st)})();
