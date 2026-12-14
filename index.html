@@ -3090,7 +3090,15 @@ html body #noteFull #nfChk{padding-bottom:120px!important}
 #spModal .tksw{width:28px;height:28px;border-radius:50%;border:2px solid rgba(127,127,127,.4);padding:0;color:var(--txt,#fff);font:700 16px/1 system-ui,sans-serif;background:transparent}
 #spModal .tksw.on{box-shadow:0 0 0 2px var(--cyan,#3fd8ff)}
 #spModal .tkhex{width:32px;height:28px;padding:0;border:0;background:none}
-.tkdot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 6px 1px 0;vertical-align:middle;box-shadow:0 0 0 1px rgba(0,0,0,.28)}
+#spModal .tkrep{display:flex;gap:6px;align-items:center}
+#spModal .tkrep input[type=number],#spModal .tkrep select{display:block;width:auto!important;height:46px;margin:0;padding:0 10px!important;box-sizing:border-box;background:rgba(var(--s2R,232,236,242),.95);border:1px solid var(--line,#c5ccd6);color:var(--txt,#1a2330)!important;-webkit-text-fill-color:var(--txt,#1a2330);border-radius:12px;font:inherit;font-size:16px;opacity:1}
+#spModal .tkrep input[type=number]{flex:0 0 72px;text-align:center}
+#spModal .tkrep select{flex:1 1 auto;min-width:0}
+#spModal .tkrep select option{color:#1a2330;background:#fff}
+html body #spView .tki.tkbg,:root[data-bglum][data-bg] #spView .tki.tkbg,:root[data-theme] #spView .tki.tkbg{background:var(--tkc)!important;color:var(--tki)!important;border-color:transparent!important}
+html body #spView .tki.tkbg .tkc{background:transparent!important;border-color:var(--tki)!important;color:var(--tki)!important}
+html body #spView .tki.tkbg .tkc.on{background:var(--tki)!important}
+html body #spView .tki.tkbg .tkc.on::after{border-color:var(--tkc)!important}
 </style>
 <style id="v439gap">
 html body #notesList .note.ncol{margin:0 0 2px!important;border-bottom-color:transparent!important}
@@ -3135,7 +3143,7 @@ html.norg body #noteFab{box-shadow:-7px 3px 10px rgba(0,0,0,.55),inset 0 1px 0 r
 </style>
 
 <script>
-window.NOTIS_SHELL=448;
+window.NOTIS_SHELL=449;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
