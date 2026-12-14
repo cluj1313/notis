@@ -3118,8 +3118,8 @@ html body #notesList .note .fdots{order:7!important;margin:0 0 0 6px!important;a
 html body #noteTabs #allTab{background:#3c424a!important;background-color:#3c424a!important;color:#e8eaee!important;border:1px solid #5a616a!important;box-shadow:none!important;text-shadow:none!important;opacity:1!important}
 html body #noteTabs #allTab.allon{background:#4a515a!important;background-color:#4a515a!important;color:#f4f6f8!important;border-color:#8d949c!important}
 html body #noteTabs #allTab .allic{stroke:#e8eaee!important}
-html body #noteTabs #allTab:not(.allr){border-radius:0 999px 999px 0!important;box-shadow:7px 2px 9px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)!important;margin-right:-6px;z-index:6}
-html body #noteTabs #allTab.allr{border-radius:999px 0 0 999px!important;box-shadow:-7px 2px 9px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)!important;margin-left:-6px;z-index:6}
+html body #noteTabs #allTab:not(.allr){border-radius:0 10px 10px 0!important;box-shadow:7px 2px 9px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)!important;margin-right:-6px;z-index:6}
+html body #noteTabs #allTab.allr{border-radius:10px 0 0 10px!important;box-shadow:-7px 2px 9px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)!important;margin-left:-6px;z-index:6}
 html body .pwbnl{gap:3px!important}
 html body .pwbnl>.pwbn:not(.open) .pwbh{min-height:0!important;padding:3px 10px!important}
 html body .pwbnl>.pwbn:not(.open) .pwbl{font-size:15.5px!important;line-height:1.15!important}
@@ -3140,10 +3140,13 @@ html body .pwbn.pwg .pwqrb{background:rgba(255,255,255,.3);border-color:transpar
 :root:not([data-theme]) html body #noteFab,
 :root[data-bglum] html body #noteFab,
 html.norg body #noteFab{box-shadow:-7px 3px 10px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18)!important}
+html body #noteTabs .ntab{border-radius:10px!important}
+html body #spView .tki{border-radius:8px!important}
+html body #spView .tknew,html body #spView .tksort{border-radius:10px!important}
 </style>
 
 <script>
-window.NOTIS_SHELL=449;
+window.NOTIS_SHELL=450;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
