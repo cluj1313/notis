@@ -3149,7 +3149,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=479;
+window.NOTIS_SHELL=480;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3183,5 +3183,6 @@ window.NOTIS_SHELL=479;
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
 })();
 </script>
+<style>/* v261 dots adaptive + raised shadow */html body #notesList .note .fdots,html body #notesList .nfo .fdots{color:var(--ndc,var(--txt))!important;opacity:.8}html body #nHistBar,html body #noteFab{background:#14171c!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 10px 22px rgba(0,0,0,.65),0 3px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28)!important}html body #nHistBar .btn.pill.hist{color:#fff!important;background:transparent!important}html body #nHistBar .btn.pill.hist svg{stroke:#fff!important}</style>
 </body>
 </html>
