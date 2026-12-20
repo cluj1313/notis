@@ -144,7 +144,7 @@
   var app=document.createElement('div');app.className='sec';app.id='secApp';app.textContent=TR('Aplicație');
   var appB=document.createElement('div');appB.id='appBox';[font,$('fAddPos'),nrp].forEach(function(el){if(el)appB.appendChild(el)});
   var hbF=document.createElement('div');hbF.className='field';hbF.id='fHideBrand';hbF.innerHTML='<label style="display:flex;align-items:center;justify-content:space-between;gap:12px"><span>'+esc(TR('Ascunde NOTIS din rândul de sus'))+'</span><input type="checkbox" id="hideBrandSw" style="width:26px;height:26px;accent-color:#2f6fb2"></label>';
-  function hbApply(){document.body.classList.toggle('hidebrand',!!LS.get('ns_hidebrand',1));var s=$('hideBrandSw');if(s)s.checked=!!LS.get('ns_hidebrand',1)}
+  function hbApply(){document.body.classList.toggle('hidebrand',!!LS.get('ns_hidebrand',0));var s=$('hideBrandSw');if(s)s.checked=!!LS.get('ns_hidebrand',0)}
   if($('dsgn'))$('dsgn').appendChild(hbF);hbApply();
   hbF.addEventListener('change',function(e){LS.set('ns_hidebrand',e.target.checked?1:0);hbApply()});
   var aspect=$('dsgn')&&$('dsgn').previousElementSibling;if(aspect&&aspect.classList.contains('sec')){aspect.id='secAspect';aspect.textContent=TR('Aspect')}
