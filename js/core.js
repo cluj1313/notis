@@ -2302,6 +2302,7 @@ function selSave(){var t=new Date().toISOString();selList().forEach(function(n){
 $('selX').addEventListener('click',function(){selExit()});
 $('nSelBar').addEventListener('click',function(e){var b=e.target.closest('[data-sa]');if(!b)return;var a=b.dataset.sa,L=selList(),FL=selFds(),A=L.concat(FL);
  if(a==='pin'&&A.length){var on=!A.every(function(n){return n.pin});saveNotes();A.forEach(function(n){if(on)n.pin=true;else delete n.pin});selSave();if(!L.length)saveNotes(true);selDone(on?(A.length>1?TR('Fixate sus'):TR('Fixată sus')):TR('Nu mai e fixată'));return}
+ if(a==='newf'&&A.length){var LL=L,FF=FL;fdNew(noteTab,fdCur(),function(f){saveNotes();LL.forEach(function(n){fdPlace(n,f.tab+'|'+f.id)});FF.forEach(function(x){fdMove(x,f.tab+'|'+f.id)});selSave();selDone(TR('Mutate în ')+f.name)});return}
  if(!L.length){selExit();return}
  if(a==='del'){var cf=$('cfModal').querySelector('.cftxt'),t0=cf.textContent,ok=$('cfOk'),o0=ok.textContent;cf.textContent=L.length>1?TR('Muți ')+L.length+TR(' notițe în coș?'):TR('Mută notița în coș?');ok.textContent=TR('Mută în coș');var back=function(){cf.textContent=t0;ok.textContent=o0};
   jvConfirm(function(){back();saveNotes();var t=new Date().toISOString();L.forEach(function(n){n.del=t;n.delTab=n.tab});nFlush();selDone(L.length>1?L.length+TR(' notițe mutate în coș'):TR('Mutată în coș'))});var no=$('cfNo').onclick;$('cfNo').onclick=function(){back();no&&no()};return}
