@@ -2215,7 +2215,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th,dt,summary,legend,caption{font-weight:400}
 .pwen.pwcard .pwdv{font-size:18px;letter-spacing:.02em;color:var(--txt);font-weight:300}
 .pwcats .ntab{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pwcats .ntab.pwpdrg{position:relative;z-index:4;box-shadow:0 4px 14px rgba(0,0,0,.5);outline:2px solid var(--cyan);transition:none}.pwcats.pwpdon{touch-action:none}
 .pwbnl>.pwbn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pwbnl>.pwbn.pwrdrg{position:relative;z-index:4;box-shadow:0 6px 18px rgba(0,0,0,.5);outline:2px solid var(--cyan);transition:none;background:rgb(var(--s2R,16,32,48))}.pwbnl.pwrdon{touch-action:none}
-#notesList>.note.nrdrg{position:relative;z-index:4;box-shadow:inset 0 0 0 1px rgba(176,182,190,.28);outline:none;transition:none!important;background:transparent}
+#notesList>.note.nrdrg,#notesList>.nfo.nrdrg{position:relative;z-index:4;box-shadow:inset 0 0 0 1px rgba(176,182,190,.28),0 10px 24px rgba(0,0,0,.35);outline:none;transition:none!important}
 #notesList.nrdon{touch-action:none}
 #spView .spsep.drag{position:relative;z-index:4;outline:none;box-shadow:inset 0 0 0 1px rgba(176,182,190,.28);transition:none}
 #spView .mdlib .lbit.lbrdrg{position:relative;z-index:4;box-shadow:inset 0 0 0 1px rgba(176,182,190,.28);outline:none;transition:none;background:transparent}
@@ -3119,9 +3119,10 @@ html body #spView .tknew,html body #spView .tksort{border-radius:10px!important}
 .nsduo .nsc2{width:36px;height:28px;padding:0;border:0;background:none}
 .nsduo .ns2bar{flex:1;min-width:48px;height:28px;border-radius:8px;border:1px solid rgba(127,127,127,.35)}
 .nsduo .ns2x{width:28px;height:28px;border:1px solid rgba(127,127,127,.4);border-radius:8px;background:transparent;color:inherit;font:inherit}
-.nsprev{border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:10px 12px;font-weight:650;margin-bottom:8px;min-height:20px}
-.nsmodes{display:flex;gap:6px;margin-bottom:8px}.nsmodes button{flex:1;padding:8px 4px;border-radius:9px;border:1px solid rgba(127,127,127,.4);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}.nsmodes button.on{background:rgba(var(--acR),.2);border-color:rgba(var(--acR),.8);font-weight:700}
-.nsnew .nsduo{justify-content:center;gap:14px;margin:4px 0 10px}.nsbigwrap{display:flex;flex-direction:column;align-items:center;gap:3px}.nsbig{width:44px;height:44px;border-radius:50%;border:2px solid rgba(127,127,127,.45);cursor:pointer;padding:0}.nsbig.on{box-shadow:0 0 0 3px rgba(var(--acR),.75)}.nsarr{font-size:20px;align-self:center;padding-bottom:16px}
+.nsprev{border:1px solid rgba(127,127,127,.35);border-radius:9px;padding:7px 10px;font-weight:650;font-size:14px;margin-bottom:7px;min-height:18px}
+#lpBox .nspick{font-size:13px}#lpBox .nspick .nsgrid{gap:3px}#lpBox .nspick .nsgrid button{width:20px!important;height:20px!important;border-radius:50%}
+.nsmodes{display:flex;gap:6px;margin-bottom:7px}#lpBox .nsmodes button{flex:1;width:auto!important;text-align:center;white-space:nowrap;padding:7px 6px!important;border-radius:999px;border:1.5px solid rgba(127,127,127,.45);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}#lpBox .nsmodes button.on{background:rgba(var(--acR),.9);border-color:rgba(var(--acR),1);color:#fff;font-weight:700}#lpBox .nsmodes button.on::before{content:'✓ '}
+.nsnew .nsduo{justify-content:center;gap:12px;margin:2px 0 8px}.nsbigwrap{display:flex;flex-direction:column;align-items:center;gap:2px}#lpBox .nsbig{width:38px!important;height:38px!important;flex:none;border-radius:50%!important;border:2px solid rgba(127,127,127,.45);cursor:pointer;padding:0!important}#lpBox .nsbig.on{box-shadow:0 0 0 3px rgba(var(--acR),.75)}.nsarr{font-size:18px;align-self:center;padding-bottom:14px}
 html body #notesList .note.ncol.ngrad{background:var(--nbg)!important}
 html body #notesPg #notesList .note.ncol .t,
 html body #notesPg #notesList .note.ncol .nts,
@@ -3132,7 +3133,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=466;
+window.NOTIS_SHELL=467;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
