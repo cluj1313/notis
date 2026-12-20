@@ -5,7 +5,7 @@
  window.rwOpen=function(li,btn){
   if(li.classList.contains('nsep')){if(window.sepMenu){try{lpJust=false}catch(_){}sepMenu(li);if(lpCur){lpCur.anc=btn;lpPos()}}return}
   if(li.classList.contains('nfo')){var f=findF(li.dataset.fid);if(!f||f.del)return;
-   $('lpBox').innerHTML='<button data-a="fren">'+esc(TR('📛 Redenumește'))+'</button><button data-a="fmv">'+esc(TR('📦 Mută'))+'</button><button data-a="fcol">'+esc(TR('🎨 Culoare'))+'</button>'+(f.lk?'<button data-a="funl">'+esc(TR('🔓 Deblochează'))+'</button>':'<button data-a="flock">'+esc(TR('🔒 Blochează'))+'</button>')+'<button data-a="fdel" class="dng">'+esc(TR('🗑 Șterge'))+'</button>';
+   $('lpBox').innerHTML='<button data-a="fsub">'+esc(TR('📁 Subfolder'))+'</button><button data-a="fren">'+esc(TR('📛 Redenumește'))+'</button><button data-a="fmv">'+esc(TR('📦 Mută'))+'</button><button data-a="fcol">'+esc(TR('🎨 Culoare'))+'</button>'+(f.lk?'<button data-a="funl">'+esc(TR('🔓 Deblochează'))+'</button>':'<button data-a="flock">'+esc(TR('🔒 Blochează'))+'</button>')+'<button data-a="fdel" class="dng">'+esc(TR('🗑 Șterge'))+'</button>';
    show(li,btn,{fd:f.id});return}
   var n=findN(li.dataset.id);if(!n||n.del)return;
   try{nShP=!(n.lock&&!n._key)?nSharePrep(n):null}catch(_){nShP=null}
