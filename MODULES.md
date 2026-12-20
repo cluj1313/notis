@@ -33,5 +33,5 @@ Suita completă (`notis-tools/v189/suite.sh OUT`) se rulează o dată înainte d
 ## Reguli
 - Un fișier JS nou trebuie adăugat: în `index.html` (în ordinea corectă), în `SHELL` din `sw.js`
   (și crescut `VERSION`), apoi `./sync-web.sh` în proiectul Android (assets `www/` sunt în git).
-- `NOTIS_WEB_REL` (js/tabs.js) și `VERSION` (sw.js) se schimbă împreună la fiecare release.
+- `NOTIS_WEB_REL` (js/tabs.js), `VERSION` (sw.js) și `window.NOTIS_SHELL` (index.html, același număr ca shell-ul) se schimbă împreună la fiecare release.
 - Nu se rulează `src/build.sh`; se editează direct modulele.
