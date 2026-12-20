@@ -2918,6 +2918,15 @@ var pvL=[],pvI=0,pvZ=1,pvX=0,pvY=0,pvP={},pvG=null,pvTap=null,pvTapT=null,pvMove
 function pvApply(anim){var im=$('phImg');im.style.transition=anim?'transform .2s ease':'none';im.style.transform='translate('+pvX+'px,'+pvY+'px) scale('+pvZ+')'}
 function pvShow(i){pvI=i;pvZ=1;pvX=0;pvY=0;$('phImg').src=pvL[i];pvApply();$('pvCount').textContent=pvL.length>1?(i+1)+' / '+pvL.length:''}
 function phView(u,list){pvL=(list&&list.length?list:[u]).filter(Boolean);var i=pvL.indexOf(u);var v=$('phView');v.classList.add('show');pvShow(i<0?0:i);try{history.pushState({jvPh:1},'')}catch(_){}}
+
+function pvCurId(){var u=pvL[pvI],els=document.querySelectorAll('.phi');for(var i=0;i<els.length;i++)if(els[i].dataset.u===u)return els[i].dataset.id;return ''}
+function pvBlob(){return fetch(pvL[pvI]).then(function(r){return r.blob()})}
+function pvAct(a){var id=pvCurId();
+ if(a==='share'){pvBlob().then(function(b){var f=new File([b],'notis-poza.jpg',{type:b.type||'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]});if(navigator.share)return navigator.share({title:'NOTIS'});toast(TR('Share nu e disponibil'))}).catch(function(){});return}
+ if(a==='edit'){pvBlob().then(function(b){return cropEdit(new File([b],'poza.jpg',{type:b.type||'image/jpeg'}),1,1)}).then(function(nb){if(!nb||!id)return;return nb.arrayBuffer().then(function(buf){return phAll().then(function(all){var r=all.filter(function(x){return x.id===id})[0];if(r){r.buf=buf;r.mt=nb.type||r.mt;return phPut(r)}})}).then(function(){phViewClose(true);phRender();toast(TR('Poză actualizată'))})}).catch(function(){});return}
+ if(a==='del'&&id){jvConfirm(function(){phDel(id).then(function(){var n=fullId&&findN(fullId);if(n){n.updatedAt=new Date().toISOString();return phCount(n)}}).then(function(){var m=fullId&&findN(fullId);phViewClose(true);if(m&&m.type==='mix'){(m.blocks||[]).forEach(function(b){if(b.t==='img')b.ph=(b.ph||[]).filter(function(x){return x!==id})});mNorm(m);mSync(m);nFlush();mRender()}else{nFlush();phRender()}})})}}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pv]');if(b){e.stopPropagation();pvAct(b.dataset.pv)}});
+document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('[data-pv]'))e.stopPropagation()},true);
 function phViewClose(back){var v=$('phView');if(!v.classList.contains('show'))return;v.classList.remove('show');clearTimeout(pvTapT);pvP={};$('phImg').removeAttribute('src');if(back&&history.state&&history.state.jvPh){nIgnorePop=true;try{history.back()}catch(_){nIgnorePop=false}}}
 function pvClamp(){var r=$('phImg').getBoundingClientRect(),W=innerWidth,H=innerHeight;if(pvZ<=1){pvZ=1;pvX=0;pvY=0;return}
  var bw=r.width/((parseFloat(($('phImg').style.transform.match(/scale\(([^)]+)\)/)||[0,1])[1]))||1)*pvZ,bh=r.height/((parseFloat(($('phImg').style.transform.match(/scale\(([^)]+)\)/)||[0,1])[1]))||1)*pvZ,mx=Math.max(0,(bw-W)/2),my=Math.max(0,(bh-H)/2);pvX=Math.max(-mx,Math.min(mx,pvX));pvY=Math.max(-my,Math.min(my,pvY))}
