@@ -3149,7 +3149,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=491;
+window.NOTIS_SHELL=492;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3191,5 +3191,6 @@ window.NOTIS_SHELL=491;
 <style>/* v267 + black matte */html:root[data-theme] body button#noteFab{background:#14171c!important;background-color:#14171c!important;background-image:none!important;opacity:1!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 10px 22px rgba(0,0,0,.65),0 3px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28)!important}html:root[data-theme] body button#noteFab::before,html:root[data-theme] body button#noteFab::after{background:#fff!important;color:#fff!important}</style>
 <style>/* v270 selbar blue icons */html body #nSelBar .sb{color:#2f6fb2!important}html body #nSelBar .sb svg{stroke:#2f6fb2!important;fill:rgba(74,144,217,.20)!important}html body #nSelBar .sb svg path,html body #nSelBar .sb svg circle{fill:rgba(74,144,217,.20)!important}</style>
 <style>/* v272 fine icons */html body #nSelBar .sb svg{width:30px!important;height:30px!important;stroke-width:1.35!important}</style>
+<style>/* v273 black thin edge */html body #nSelBar .sb{color:#15181d!important}html body #nSelBar .sb svg{stroke:#15181d!important;stroke-width:1.1!important;fill:rgba(74,144,217,.45)!important}html body #nSelBar .sb svg path,html body #nSelBar .sb svg circle{stroke:#15181d!important;fill:rgba(74,144,217,.45)!important}</style>
 </body>
 </html>
