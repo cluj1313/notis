@@ -24,8 +24,8 @@
    return false}
   if(!c.note)return false;var li=c.li;id=li&&li.dataset.id;
   if(a==='nren'){lpClose();var n=findN(id);if(n&&!n.lock)renameNote(n);return true}
-  if(a==='rcol'){var n2=findN(id)||{};$('lpBox').innerHTML=pal(NC,'data-rcl',n2.color||'',1);lpPos();return true}
-  if(b.dataset.rcl!=null){var n3=findN(id);lpClose();if(n3){saveNotes();if(b.dataset.rcl)n3.color=b.dataset.rcl;else delete n3.color;n3.updatedAt=new Date().toISOString();nFlush();renderNotes()}return true}
+  if(a==='rcol'){var n2=findN(id)||{};$('lpBox').innerHTML='<div class="lph">'+esc(TR('Culoare'))+'</div>'+nsPickHtml('rcl',n2.color||'',n2.c2||'');lpPos();return true}
+  if(b.dataset.rcl!=null)return false
   return false};
 })();
 
