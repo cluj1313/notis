@@ -2202,6 +2202,9 @@ body.ndmode #notesList .note.nsep{padding-left:36px}
 #notesPg.selm #notesList .note .nck,#notesPg.selm #notesList .nfo .nck{display:block;position:absolute;right:6px;top:50%;margin:-11px 0 0;width:22px;height:22px;border-radius:50%;border:2px solid rgba(var(--lnR),.55);box-sizing:border-box}
 #notesPg.selm #notesList .nfo.nsel{background:rgba(var(--acR),.16);border-radius:10px}
 #notesPg.selm #notesList .nfo.nsel .nck{border-color:var(--cyan);background:var(--cyan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+#notesPg.selm #notesList .note .nck,#notesPg.selm #notesList .nfo .nck{border-color:#f2f2f2;box-shadow:0 0 0 1px rgba(0,0,0,.28),inset 0 0 0 1px rgba(0,0,0,.18)}
+#notesPg.selm #notesList .note.nsel .nck,#notesPg.selm #notesList .nfo.nsel .nck{border-color:#ffffff;background:#ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23111' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+#notesPg.selm #notesList .note .nts{position:absolute;right:38px;top:50%;transform:translateY(-50%);margin:0}
 </style>
 <style id="v233css">
 /* v233: Parole › Categorii — bigger ☰ handle, long-press a row to drag, picked-up row highlighted */
@@ -3141,7 +3144,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=474;
+window.NOTIS_SHELL=475;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
