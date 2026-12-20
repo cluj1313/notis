@@ -2277,7 +2277,8 @@ function fdNames(id){return fdChain(id).map(function(f){return f.name})}
 function fdKeyName(k){var p=String(k).split('|'),t=findNT(p[0]),f=p[1]&&findF(p[1]);return f?f.name:(t?t.name:'')}
 function fdTargets(attr,cur,ex){var h='<div class="lph">Mută în</div>';
  function btn(k,lbl){var on=k===cur;return '<button type="button" '+attr+'="'+esc(k)+'"'+(on?' class="cur"':'')+'>'+lbl+(on?' ✓':'')+'</button>'}
- noteTabs.forEach(function(t){h+=btn(t.id+'|',esc(t.name))});return h} /* v214: only main tabs, not subfolders */
+ function walk(t,pid,depth){if(depth>12)return;fdKids(t.id,pid).forEach(function(f){if(ex&&ex.indexOf(f.id)>=0)return;if(f.lk&&!fdOpen[f.id])return;h+=btn(t.id+'|'+f.id,'<span style="padding-left:'+(14+depth*16)+'px">📁 '+esc(f.name)+'</span>');walk(t,f.id,depth+1)})}
+ noteTabs.forEach(function(t){h+=btn(t.id+'|',esc(t.name));walk(t,'',0)});return h} /* v239: move targets include folders (indented tree), excluding self+descendants and locked folders */
 function fdPlace(n,k){var p=String(k).split('|');if(!findNT(p[0]))return;var ch=n.tab!==p[0]||(n.fd||'')!==(p[1]||'');n.tab=p[0];if(p[1])n.fd=p[1];else delete n.fd;if(ch){n.moved=1;nInsertAlpha(n)}}
 function fdRow(f,tr,depth){depth=depth||0;var c=fdCount(f),k=fdKids(f.tab,f.id).length,meta=tr?TR('șters ')+nDateOf(f.del)+(c?' · '+c+TR(' notițe'):''):f.lk&&!fdOpen[f.id]?'':((k?k+' '+(k===1?TR('folder'):TR('foldere'))+' · ':'')+c);
  return '<li class="nfo'+(!tr&&fdExp[f.id]?' open':'')+(!tr&&fdActive===f.id?' fdact':'')+(f.lk?' flk':'')+(tr?' ndel':'')+(depth?' fdin':'')+(selIds['F:'+f.id]?' nsel':'')+'" data-fid="'+esc(f.id)+'"'+(depth?' style="--fd:'+depth+'"':'')+'><span class="fic"'+(f.color?' style="color:'+esc(f.color)+'"':'')+'>'+FD_IC+'</span><span class="t">'+esc(f.name)+(f.lk?' <i class="fil" aria-label="blocat">'+FD_LK+'</i>':'')+'</span><small class="nts">'+(f.pin&&!tr?'<span class="npin">📌</span> ':'')+meta+'</small>'+(tr?'':DOTS_BTN)+'</li>'}
