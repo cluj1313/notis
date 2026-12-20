@@ -3149,7 +3149,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=482;
+window.NOTIS_SHELL=483;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3186,5 +3186,6 @@ window.NOTIS_SHELL=482;
 <style>/* v261 dots adaptive + raised shadow */html body #notesList .note .fdots,html body #notesList .nfo .fdots{color:var(--ndc,var(--txt))!important;opacity:.8}html body #nHistBar,html body #noteFab{background:#14171c!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 10px 22px rgba(0,0,0,.65),0 3px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28)!important}html body #nHistBar .btn.pill.hist{color:#fff!important;background:transparent!important}html body #nHistBar .btn.pill.hist svg{stroke:#fff!important}</style>
 <style>#pvBar{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;display:flex;gap:8px;z-index:5}#pvBar button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,16,24,.72);color:#fff;font-size:19px;cursor:pointer}</style>
 <style>.nselbar .sb svg{width:27px!important;height:27px!important}</style>
+<style>/* v264 matte raised + dots extreme right */html.jv-notes body div#nHistBar.nhist,html body button#noteFab{background:#14171c!important;background-color:#14171c!important;opacity:1!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 10px 22px rgba(0,0,0,.65),0 3px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28)!important}html body #notesList .nfo .nts{order:1;margin-left:auto}html body #notesList .nfo .fdots{order:2;margin-right:-2px}html body #notesList .note .fdots{margin-right:-2px}</style>
 </body>
 </html>
