@@ -193,6 +193,8 @@ ul.tasks{list-style:none;margin:0;padding:0}
 .task .ed,.task .x,.task .al i{display:none}.task .al:not(.on){display:none}
 .task .al.on{pointer-events:none;padding:0;align-self:center;text-shadow:none}.task .al.on small{margin:0;font-size:10px;opacity:.85}
 .task.jv-lpon{background:rgba(var(--acR),.07);border-radius:10px}
+#notesList .fdh{flex:none;width:30px;height:38px;display:grid;place-items:center;font-size:19px;opacity:.55;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#notesList .note .fdh{float:right;margin:-6px 0 0 6px}
 #notesList .nfo{display:flex;align-items:center;gap:10px;padding:var(--nrp,8px) 4px;min-height:var(--nrmh,36px);line-height:var(--nrlh,1.5);box-sizing:border-box;cursor:pointer;border-bottom:1px solid rgba(var(--lnR),.12);font-size:16.5px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #notesList .nfo .fic{position:relative;flex:none;display:flex;color:var(--cyan);filter:drop-shadow(0 0 4px rgba(var(--acR),.35))}#notesList .nfo .fic svg{display:block}
 #notesList .nfo .fil{display:inline-flex;vertical-align:-1px;margin-left:4px;color:var(--cyan);opacity:.85}#notesList .nfo .fil svg{width:13px;height:13px}
@@ -3133,7 +3135,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=469;
+window.NOTIS_SHELL=470;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
