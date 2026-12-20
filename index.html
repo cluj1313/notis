@@ -3149,7 +3149,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=493;
+window.NOTIS_SHELL=494;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3193,5 +3193,6 @@ window.NOTIS_SHELL=493;
 <style>/* v272 fine icons */html body #nSelBar .sb svg{width:30px!important;height:30px!important;stroke-width:1.35!important}</style>
 <style>/* v273 black thin edge */html body #nSelBar .sb{color:#15181d!important}html body #nSelBar .sb svg{stroke:#15181d!important;stroke-width:1.1!important;fill:rgba(74,144,217,.45)!important}html body #nSelBar .sb svg path,html body #nSelBar .sb svg circle{stroke:#15181d!important;fill:rgba(74,144,217,.45)!important}</style>
 <style>/* v274 top row bigger */html body #notesPg .ntop #hdrIco{width:37px!important;height:37px!important}html body #notesPg .ntop h2{font-size:27px!important}html body #notesPg .ntop .hb{width:40px!important;height:40px!important}html body #notesPg .ntop .hb svg{width:23px!important;height:23px!important}</style>
+<style>/* v275 hide brand */html body.hidebrand #notesPg .ntop #hdrIco,html body.hidebrand #notesPg .ntop h2{display:none!important}</style>
 </body>
 </html>
