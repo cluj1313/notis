@@ -2553,7 +2553,7 @@ var canLeave=false;try{canLeave=!!(window.NotisNative&&NotisNative.leave)}catch(
 if(canLeave){ntExitAsk();return true}
 return false;
 }catch(e){console.warn(e);try{if($('noteFull')&&$('noteFull').classList.contains('show')){fullClose(false);return true}}catch(_){}}return false};
-window.addEventListener('popstate',function(){try{if(nIgnorePop){nIgnorePop=false;if(!($('noteFull')&&$('noteFull').classList.contains('show')))return}if($('noteFull')&&$('noteFull').classList.contains('show')){fullClose(true);return}if(selOn()){selExit(true);return}if($('phView')&&$('phView').classList.contains('show')){phViewClose(false);return}if($('drPg')&&$('drPg').classList.contains('show')){drClose(true);return}if(fdHist&&!nTrash){fdHist=false;if(nFolder){var fc=fdChain(nFolder);fdGo(fc.length>1?fc[fc.length-2].id:'')}return}}catch(e){console.warn(e);try{if($('noteFull')&&$('noteFull').classList.contains('show'))fullClose(true)}catch(_){}}});
+window.addEventListener('popstate',function(){try{if(nIgnorePop){nIgnorePop=false;return}if($('phView')&&$('phView').classList.contains('show')){phViewClose(false);return}if($('noteFull')&&$('noteFull').classList.contains('show')){fullClose(true);return}if(selOn()){selExit(true);return}if($('drPg')&&$('drPg').classList.contains('show')){drClose(true);return}if(fdHist&&!nTrash){fdHist=false;if(nFolder){var fc=fdChain(nFolder);fdGo(fc.length>1?fc[fc.length-2].id:'')}return}}catch(e){console.warn(e);try{if($('noteFull')&&$('noteFull').classList.contains('show'))fullClose(true)}catch(_){}}});
 $('notesBack').addEventListener('click',function(){notesClose()});
 var sw=null;
 document.addEventListener('touchstart',function(e){sw=null;if(e.touches.length!==1)return;var t=e.target;
@@ -2847,7 +2847,7 @@ var pvL=[],pvI=0,pvZ=1,pvX=0,pvY=0,pvP={},pvG=null,pvTap=null,pvTapT=null,pvMove
 function pvApply(anim){var im=$('phImg');im.style.transition=anim?'transform .2s ease':'none';im.style.transform='translate('+pvX+'px,'+pvY+'px) scale('+pvZ+')'}
 function pvShow(i){pvI=i;pvZ=1;pvX=0;pvY=0;$('phImg').src=pvL[i];pvApply();$('pvCount').textContent=pvL.length>1?(i+1)+' / '+pvL.length:''}
 function phView(u,list){pvL=(list&&list.length?list:[u]).filter(Boolean);var i=pvL.indexOf(u);var v=$('phView');v.classList.add('show');pvShow(i<0?0:i);try{history.pushState({jvPh:1},'')}catch(_){}}
-function phViewClose(back){var v=$('phView');if(!v.classList.contains('show'))return;v.classList.remove('show');clearTimeout(pvTapT);pvP={};$('phImg').removeAttribute('src');if(back){nIgnorePop=false;try{history.back()}catch(_){}}}
+function phViewClose(back){var v=$('phView');if(!v.classList.contains('show'))return;v.classList.remove('show');clearTimeout(pvTapT);pvP={};$('phImg').removeAttribute('src');if(back&&history.state&&history.state.jvPh){nIgnorePop=true;try{history.back()}catch(_){nIgnorePop=false}}}
 function pvClamp(){var r=$('phImg').getBoundingClientRect(),W=innerWidth,H=innerHeight;if(pvZ<=1){pvZ=1;pvX=0;pvY=0;return}
  var bw=r.width/((parseFloat(($('phImg').style.transform.match(/scale\(([^)]+)\)/)||[0,1])[1]))||1)*pvZ,bh=r.height/((parseFloat(($('phImg').style.transform.match(/scale\(([^)]+)\)/)||[0,1])[1]))||1)*pvZ,mx=Math.max(0,(bw-W)/2),my=Math.max(0,(bh-H)/2);pvX=Math.max(-mx,Math.min(mx,pvX));pvY=Math.max(-my,Math.min(my,pvY))}
 (function(){var v=$('phView');
@@ -2867,7 +2867,7 @@ function pvClamp(){var r=$('phImg').getBoundingClientRect(),W=innerWidth,H=inner
   pvX=0;pvApply(true);if(!pvMoved)tap(e)}
  function tap(e){var now=Date.now();if(pvTap&&now-pvTap.t<300&&Math.hypot(e.clientX-pvTap.x,e.clientY-pvTap.y)<40){clearTimeout(pvTapT);pvTap=null;
    if(pvZ>1){pvZ=1;pvX=0;pvY=0}else{var cx=innerWidth/2,cy=innerHeight/2;pvZ=2.5;pvX=-(e.clientX-cx)*1.5;pvY=-(e.clientY-cy)*1.5;pvClamp()}pvApply(true);return}
-  pvTap={t:now,x:e.clientX,y:e.clientY};clearTimeout(pvTapT);if(pvZ<=1)pvTapT=setTimeout(function(){pvTap=null;if(pvZ<=1)try{history.back()}catch(_){phViewClose(false)}},300)}
+  pvTap={t:now,x:e.clientX,y:e.clientY};clearTimeout(pvTapT);if(pvZ<=1)pvTapT=setTimeout(function(){pvTap=null;if(pvZ<=1)phViewClose(true)},300)}
  v.addEventListener('pointerup',up);v.addEventListener('pointercancel',function(e){delete pvP[e.pointerId];if(!Object.keys(pvP).length){pvG=null;if(pvZ<=1){pvX=0;pvApply(true)}}});
  v.addEventListener('contextmenu',function(e){e.preventDefault()})})();
 
