@@ -1766,5 +1766,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Dolgo pritisni zapisek, spusti, nato ga znova dolgo pritisni in povleci na drugo mesto. V drug zavihek ali mapo: ⋮ → Premakni.",
 "Reia": "Nadaljuj",
 "Reia paragraful": "Nadaljuj odstavek",
-"De la cursor": "Od kazalca"
+"De la cursor": "Od kazalca",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Povleci mapo na drugo: gre noter, ne da bi se odprla. Povleci zapisek na mapo: premakne se noter.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "Naslovi, ki se začnejo s številko (0, 1, 2, 10), so pred črkami.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 ob odpiranju kategorije zahteva prstni odtis, PIN ali vzorec iz 9 pik. 🏷 pomeni, da je na pripomočku za kartice.",
+"Pe widget": "Na pripomočku",
 };

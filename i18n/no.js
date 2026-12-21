@@ -1765,5 +1765,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Trykk og hold på et notat, slipp, hold igjen og dra det til en annen plass. Til en annen fane eller mappe: ⋮ → Flytt.",
 "Reia": "Fortsett",
 "Reia paragraful": "Fortsett avsnittet",
-"De la cursor": "Fra markøren"
+"De la cursor": "Fra markøren",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Dra en mappe oppå en annen: den legges inni uten å åpnes. Dra et notat oppå en mappe: det flyttes inn.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "Titler som starter med et tall (0, 1, 2, 10) kommer foran bokstaver.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 ber om fingeravtrykk, PIN eller et 9-punktsmønster når du åpner kategorien. 🏷 betyr at den vises i kortwidgeten.",
+"Pe widget": "På widgeten",
 };

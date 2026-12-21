@@ -1765,5 +1765,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Ilgai spausk užrašą, atleisk, vėl ilgai spausk ir nuvilk į kitą vietą. Į kitą skirtuką ar aplanką: ⋮ → Perkelti.",
 "Reia": "Tęsti",
 "Reia paragraful": "Tęsti pastraipą",
-"De la cursor": "Nuo žymeklio"
+"De la cursor": "Nuo žymeklio",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Nutempk aplanką ant kito: jis patenka vidun neatsidaręs. Nutempk užrašą ant aplanko: jis persikelia vidun.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "Pavadinimai, prasidedantys skaičiumi (0, 1, 2, 10), eina prieš raides.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 atidarant kategoriją prašo piršto atspaudo, PIN arba 9 taškų rašto. 🏷 reiškia, kad ji matoma kortelių valdiklyje.",
+"Pe widget": "Valdiklyje",
 };

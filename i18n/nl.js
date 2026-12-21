@@ -1767,5 +1767,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Houd een notitie ingedrukt, laat los, houd opnieuw ingedrukt en sleep hem naar een andere plek. Naar een ander tabblad of een andere map: ⋮ → Verplaatsen.",
 "Reia": "Hervatten",
 "Reia paragraful": "Alinea hervatten",
-"De la cursor": "Vanaf de cursor"
+"De la cursor": "Vanaf de cursor",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Sleep een map op een andere: hij gaat erin, zonder te openen. Sleep een notitie op een map: hij gaat naar binnen.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "Titels die met een cijfer beginnen (0, 1, 2, 10) staan vóór de letters.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 vraagt om vingerafdruk, pincode of een patroon van 9 punten als je de categorie opent. 🏷 betekent dat hij op de kaartenwidget staat.",
+"Pe widget": "Op de widget",
 };

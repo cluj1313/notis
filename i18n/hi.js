@@ -1765,5 +1765,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "किसी नोट को दबाए रखें, छोड़ें, फिर दोबारा दबाए रखें और उसे दूसरी जगह खींचें। दूसरे टैब या फ़ोल्डर के लिए: ⋮ → ले जाएँ।",
 "Reia": "जारी रखें",
 "Reia paragraful": "अनुच्छेद से जारी रखें",
-"De la cursor": "कर्सर से"
+"De la cursor": "कर्सर से",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "एक फ़ोल्डर को दूसरे पर खींचें: वह खोले बिना अंदर चला जाता है। एक नोट को फ़ोल्डर पर खींचें: वह अंदर चला जाता है।",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "अंक से शुरू होने वाले शीर्षक (0, 1, 2, 10) अक्षरों से पहले आते हैं।",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 श्रेणी खोलते समय फ़िंगरप्रिंट, PIN या 9 बिंदुओं का पैटर्न माँगता है। 🏷 का मतलब है कि वह कार्ड विजेट पर दिखेगा।",
+"Pe widget": "विजेट पर",
 };

@@ -1765,5 +1765,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "یادداشتی را نگه دارید، رها کنید، دوباره نگه دارید و به جای دیگری بکشید. برای برگه یا پوشهٔ دیگر: ⋮ ← انتقال.",
 "Reia": "ادامه",
 "Reia paragraful": "ادامه بند",
-"De la cursor": "از مکان‌نما"
+"De la cursor": "از مکان‌نما",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "یک پوشه را روی پوشهٔ دیگر بکش: بدون باز شدن داخل می‌رود. یک یادداشت را روی پوشه بکش: به داخل منتقل می‌شود.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "عنوان‌هایی که با رقم شروع می‌شوند (0، 1، 2، 10) قبل از حرف‌ها می‌آیند.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 هنگام باز کردن دسته اثر انگشت، PIN یا الگوی ۹ نقطه می‌خواهد. 🏷 یعنی در ویجت کارت‌ها دیده می‌شود.",
+"Pe widget": "روی ویجت",
 };

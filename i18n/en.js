@@ -1812,5 +1812,9 @@ NOTIS_I18N={
 "Cod de bare": "Barcode",
 "Descarc vocea {name} pentru citire? Are cam {mb} MB.": "Download the {name} voice for reading? About {mb} MB.",
 "Ești pe date mobile.": "You are on mobile data.",
-"Nicio perioadă încă.": "No course yet."
+"Nicio perioadă încă.": "No course yet.",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Drag a folder onto another folder and it goes inside, without opening. Drag a note onto a folder and it moves in.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "Titles that start with a number (0, 1, 2, 10) come before letters.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 asks for fingerprint, PIN or the 9-dot pattern when you open the category. 🏷 means it shows on the cards widget.",
+"Pe widget": "On the widget",
 };

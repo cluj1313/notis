@@ -1766,5 +1766,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Paina muistiinpanoa pitkään, päästä irti, paina uudelleen pitkään ja vedä se toiseen kohtaan. Toiseen välilehteen tai kansioon: ⋮ → Siirrä.",
 "Reia": "Jatka",
 "Reia paragraful": "Jatka kappaleesta",
-"De la cursor": "Kursorista"
+"De la cursor": "Kursorista",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Vedä kansio toisen päälle: se menee sisään avautumatta. Vedä muistiinpano kansion päälle: se siirtyy sisään.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "Numerolla alkavat otsikot (0, 1, 2, 10) ovat ennen kirjaimia.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 pyytää sormenjälkeä, PIN-koodia tai 9 pisteen kuviota, kun avaat luokan. 🏷 tarkoittaa, että se näkyy korttiwidgetissä.",
+"Pe widget": "Widgetissä",
 };

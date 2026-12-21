@@ -1765,5 +1765,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Mbaje shtypur një shënim, lëshoje, pastaj mbaje shtypur sërish dhe tërhiqe në një pozicion tjetër. Për një skedë ose dosje tjetër: ⋮ → Zhvendos.",
 "Reia": "Vazhdo",
 "Reia paragraful": "Vazhdo paragrafin",
-"De la cursor": "Nga kursori"
+"De la cursor": "Nga kursori",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Tërhiq një dosje mbi një tjetër: hyn brenda pa u hapur. Tërhiq një shënim mbi një dosje: zhvendoset brenda.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "Titujt që fillojnë me shifër (0, 1, 2, 10) qëndrojnë para shkronjave.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 kërkon gjurmë gishti, PIN ose model me 9 pika kur hap kategorinë. 🏷 do të thotë se del te widget-i i kartave.",
+"Pe widget": "Te widget-i",
 };

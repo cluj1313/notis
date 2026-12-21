@@ -1765,5 +1765,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Bir nota uzun bas, bırak, sonra tekrar uzun basıp başka bir konuma sürükle. Başka sekme veya klasör için: ⋮ → Taşı.",
 "Reia": "Sürdür",
 "Reia paragraful": "Paragraftan sürdür",
-"De la cursor": "İmleçten"
+"De la cursor": "İmleçten",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Bir klasörü başka birinin üzerine sürükle: açılmadan içine girer. Bir notu klasörün üzerine sürükle: içine taşınır.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "Rakamla başlayan başlıklar (0, 1, 2, 10) harflerden önce gelir.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 kategoriyi açınca parmak izi, PIN veya 9 noktalı desen ister. 🏷 kart widget’ında göründüğü anlamına gelir.",
+"Pe widget": "Widget’ta",
 };

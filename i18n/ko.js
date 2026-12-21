@@ -1765,5 +1765,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "메모를 길게 눌렀다 놓은 뒤, 다시 길게 눌러 다른 위치로 끌어 옮기세요. 다른 탭이나 폴더로: ⋮ → 이동.",
 "Reia": "이어 읽기",
 "Reia paragraful": "문단부터 이어 읽기",
-"De la cursor": "커서부터"
+"De la cursor": "커서부터",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "폴더를 다른 폴더 위로 끌면 열리지 않고 안으로 들어갑니다. 메모를 폴더 위로 끌면 안으로 이동합니다.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "숫자로 시작하는 제목(0, 1, 2, 10)이 글자보다 앞에 옵니다.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 카테고리를 열 때 지문, PIN 또는 9점 패턴을 묻습니다. 🏷 는 카드 위젯에 나온다는 뜻입니다.",
+"Pe widget": "위젯에 표시",
 };

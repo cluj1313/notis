@@ -1766,5 +1766,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Nyomd hosszan a jegyzetet, engedd el, nyomd újra hosszan, és húzd másik helyre. Másik lapra vagy mappába: ⋮ → Áthelyezés.",
 "Reia": "Folytatás",
 "Reia paragraful": "Bekezdés folytatása",
-"De la cursor": "A kurzortól"
+"De la cursor": "A kurzortól",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Húzz egy mappát egy másikra: belekerül, anélkül hogy kinyílna. Húzz egy jegyzetet egy mappára: abba kerül.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "A számmal kezdődő címek (0, 1, 2, 10) a betűk elé kerülnek.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 ujjlenyomatot, PIN-kódot vagy 9 pontos mintát kér a kategória megnyitásakor. 🏷 = megjelenik a kártya widgeten.",
+"Pe widget": "A widgeten",
 };

@@ -1765,5 +1765,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "ノートを長押しして離し、もう一度長押ししてから別の位置へドラッグします。別のタブやフォルダへは：⋮ → 移動。",
 "Reia": "再開",
 "Reia paragraful": "段落から再開",
-"De la cursor": "カーソルから"
+"De la cursor": "カーソルから",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "フォルダを別のフォルダの上にドラッグすると、開かずに中に入ります。メモをフォルダの上にドラッグすると、中へ移動します。",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "数字で始まる題名（0、1、2、10）は文字より前に並びます。",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 はカテゴリを開くとき指紋、PIN、または9点パターンを求めます。🏷 はカードウィジェットに出るという意味です。",
+"Pe widget": "ウィジェットに表示",
 };

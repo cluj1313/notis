@@ -1765,5 +1765,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Πάτησε παρατεταμένα μια σημείωση, άφησέ την, πάτησέ την ξανά παρατεταμένα και σύρε την σε άλλη θέση. Για άλλη καρτέλα ή φάκελο: ⋮ → Μετακίνηση.",
 "Reia": "Συνέχεια",
 "Reia paragraful": "Συνέχεια παραγράφου",
-"De la cursor": "Από τον κέρσορα"
+"De la cursor": "Από τον κέρσορα",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Σύρε έναν φάκελο πάνω σε άλλον: μπαίνει μέσα χωρίς να ανοίξει. Σύρε μια σημείωση πάνω σε φάκελο: μετακινείται μέσα.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "Οι τίτλοι που αρχίζουν με αριθμό (0, 1, 2, 10) μπαίνουν πριν από τα γράμματα.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 ζητά αποτύπωμα, PIN ή μοτίβο 9 σημείων όταν ανοίγεις την κατηγορία. 🏷 σημαίνει ότι φαίνεται στο γραφικό στοιχείο καρτών.",
+"Pe widget": "Στο γραφικό",
 };

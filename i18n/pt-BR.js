@@ -1766,5 +1766,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Mantenha uma nota pressionada, solte, pressione e segure de novo e arraste-a para outra posição. Para outra aba ou pasta: ⋮ → Mover.",
 "Reia": "Retomar",
 "Reia paragraful": "Retomar o parágrafo",
-"De la cursor": "A partir do cursor"
+"De la cursor": "A partir do cursor",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Arrasta uma pasta para cima de outra: entra dentro, sem abrir. Arrasta uma nota para uma pasta: passa para dentro.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "Os títulos que começam com um número (0, 1, 2, 10) ficam antes das letras.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 pede impressão digital, PIN ou padrão de 9 pontos ao abrir a categoria. 🏷 significa que aparece no widget de cartões.",
+"Pe widget": "No widget",
 };

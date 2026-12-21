@@ -1767,5 +1767,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Vajuta märkmele pikalt, lase lahti, vajuta uuesti pikalt ja lohista see teise kohta. Teise vahekaardi või kausta jaoks: ⋮ → Teisalda.",
 "Reia": "Jätka",
 "Reia paragraful": "Jätka lõiku",
-"De la cursor": "Kursorist"
+"De la cursor": "Kursorist",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Lohista kaust teise peale: see läheb sisse, ilma et avaneks. Lohista märge kausta peale: see liigub sisse.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "Numbriga algavad pealkirjad (0, 1, 2, 10) on tähtede ees.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 küsib kategooria avamisel sõrmejälge, PIN-koodi või 9-punkti mustrit. 🏷 tähendab, et see on kaardi vidinal.",
+"Pe widget": "Vidinal",
 };

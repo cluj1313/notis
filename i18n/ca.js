@@ -1766,5 +1766,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Mantén premuda una nota, deixa-la anar, torna-la a mantenir premuda i arrossega-la a una altra posició. Per a una altra pestanya o carpeta: ⋮ → Mou.",
 "Reia": "Reprèn",
 "Reia paragraful": "Reprèn el paràgraf",
-"De la cursor": "Des del cursor"
+"De la cursor": "Des del cursor",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Arrossega una carpeta sobre una altra: entra a dins sense obrir-se. Arrossega una nota sobre una carpeta: es mou a dins.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "Els títols que comencen amb un número (0, 1, 2, 10) van abans de les lletres.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 demana empremta, PIN o patró de 9 punts en obrir la categoria. 🏷 vol dir que surt al giny de targetes.",
+"Pe widget": "Al giny",
 };

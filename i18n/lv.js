@@ -1766,5 +1766,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Ilgi spied piezīmi, atlaid, tad vēlreiz ilgi spied un velc to uz citu vietu. Uz citu cilni vai mapi: ⋮ → Pārvietot.",
 "Reia": "Turpināt",
 "Reia paragraful": "Turpināt rindkopu",
-"De la cursor": "No kursora"
+"De la cursor": "No kursora",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Velc mapi uz citu: tā ieiet iekšā, neatveroties. Velc piezīmi uz mapi: tā pārvietojas iekšā.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "Nosaukumi, kas sākas ar ciparu (0, 1, 2, 10), ir pirms burtiem.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 atverot kategoriju prasa pirksta nospiedumu, PIN vai 9 punktu zīmējumu. 🏷 nozīmē, ka tā redzama karšu logrīkā.",
+"Pe widget": "Logrīkā",
 };

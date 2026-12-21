@@ -1766,5 +1766,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Nhấn giữ một ghi chú, thả ra, rồi nhấn giữ lại và kéo sang vị trí khác. Để sang tab hoặc thư mục khác: ⋮ → Di chuyển.",
 "Reia": "Tiếp tục",
 "Reia paragraful": "Tiếp tục đoạn",
-"De la cursor": "Từ con trỏ"
+"De la cursor": "Từ con trỏ",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Kéo một thư mục lên thư mục khác: nó vào bên trong mà không mở ra. Kéo một ghi chú lên thư mục: nó chuyển vào trong.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "Tiêu đề bắt đầu bằng số (0, 1, 2, 10) đứng trước chữ cái.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 yêu cầu vân tay, PIN hoặc hình 9 điểm khi bạn mở danh mục. 🏷 nghĩa là nó hiện trên widget thẻ.",
+"Pe widget": "Trên widget",
 };

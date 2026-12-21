@@ -1765,5 +1765,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Притисни и задржи белешка, пушти, па повторно притисни и задржи и повлечи ја на друга позиција. За друг таб или папка: ⋮ → Премести.",
 "Reia": "Продолжи",
 "Reia paragraful": "Продолжи го пасусот",
-"De la cursor": "Од курсорот"
+"De la cursor": "Од курсорот",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Повлечи папка врз друга: влегува внатре без да се отвори. Повлечи белешка врз папка: се преместува внатре.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "Насловите што почнуваат со цифра (0, 1, 2, 10) се пред буквите.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 при отворање на категоријата бара отпечаток, PIN или шара од 9 точки. 🏷 значи дека се гледа на виџетот за картички.",
+"Pe widget": "На виџетот",
 };

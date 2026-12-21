@@ -1766,5 +1766,9 @@ NOTIS_I18N={
 "Ține apăsat o notiță, eliberează, apoi ține apăsat din nou și trage-o în altă poziție. Pentru alt tab sau folder: ⋮ → Mută.": "Tekan lama sebuah nota, lepaskan, kemudian tekan lama lagi dan seret ke kedudukan lain. Untuk tab atau folder lain: ⋮ → Alih.",
 "Reia": "Sambung",
 "Reia paragraful": "Sambung perenggan",
-"De la cursor": "Dari kursor"
+"De la cursor": "Dari kursor",
+"Trage un folder peste alt folder și intră în el, fără să se deschidă. Trage o notiță peste un folder și se mută înăuntru.": "Seret folder ke atas folder lain: ia masuk tanpa terbuka. Seret nota ke atas folder: ia berpindah ke dalam.",
+"Titlurile cu cifră la început (0, 1, 2, 10) stau înaintea literelor.": "Tajuk yang bermula dengan nombor (0, 1, 2, 10) datang sebelum huruf.",
+"🔒 cere amprenta, PIN-ul sau modelul de 9 puncte când deschizi categoria. 🏷 înseamnă că apare pe widgetul de carduri.": "🔒 meminta cap jari, PIN atau corak 9 titik apabila anda membuka kategori. 🏷 bermaksud ia muncul pada widget kad.",
+"Pe widget": "Pada widget",
 };
