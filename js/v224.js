@@ -8,7 +8,8 @@ function menu(li,html,kind){lpCur={li:li,spx:kind};li.classList.add('jv-lpon');$
 function B(a,t){return '<button data-spx="'+a+'">'+esc(t)+'</button>'}
 /* + → Notiță / Separator (only on plain note tabs; other tab kinds keep their own +) */
 $('noteFab').addEventListener('click',function(e){if(!plainTab()||(typeof selOn==='function'&&selOn()))return;e.stopImmediatePropagation();e.preventDefault();
- menu(this,'<div class="lph">'+esc(TR('Adaugă'))+'</div>'+B('newn','📝 '+TR('Notiță'))+B('news','➖ '+TR('Separator'))+B('newl','— '+TR('Linie')),'fab')},true);
+ /* Direct new note on tap; Separator / Linie remain available via long-press on the + or from the sort menu if needed */
+ fullNew();},true);
 function sepMake(v){var tM=findNT(noteTab);if(tM&&tM.sort)delete tM.sort;var now=new Date().toISOString(),n={id:ntUid(),text:v,sep:1,ts:now,createdAt:now,updatedAt:now,tab:noteTab};var _fc=typeof fdCur==='function'?fdCur():nFolder;if(_fc)n.fd=_fc;notes.push(n);nPlaceNew(n);saveNotes();renderNotes();
  setTimeout(function(){var li=q('#notesList .nsep[data-id="'+n.id+'"]');if(li)try{li.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},60)}
 function sepNew(){jvPrompt(TR('Separator'),'',function(v){sepMake(String(v||'').trim().slice(0,80))})}
