@@ -230,6 +230,13 @@ ul.tasks{list-style:none;margin:0;padding:0}
 #lpBox{position:fixed;min-width:190px;max-width:260px;max-height:70vh;overflow:auto;background:#0a1d30;border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #lpBox img.mi{width:1.3em;height:1.3em;vertical-align:-.3em;object-fit:contain}
 #lpBox button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--txt);font:inherit;font-size:15px;padding:11px 12px;border-radius:10px;cursor:pointer}
+#lpBox .lph-lg{font-size:15px;font-weight:600;letter-spacing:.04em;padding:10px 12px 4px}
+#lpBox .lph-sm{font-size:11px;padding:8px 12px 2px}
+#lpBox button.srtopt{font-size:13.5px;padding:8px 12px}
+#lpBox .addpills{display:flex;gap:6px;padding:2px 10px 8px}
+#lpBox .addpill{flex:1;text-align:center;padding:6px 8px;font-size:13px;border-radius:999px;background:rgba(var(--mutR,120,120,120),.15);color:var(--mut);border:0}
+#lpBox .addpill.on{background:var(--cyan);color:#fff}
+#lpBox .trmi.trtop{white-space:nowrap}
 #lpBox button:active{background:rgba(var(--acR),.12)}#lpBox .dng{color:var(--red)}#lpBox .cur{color:var(--cyan)}
 #lpBox .lph{color:var(--mut);font-size:12px;padding:6px 12px 2px;text-transform:uppercase;letter-spacing:.08em}
 .task.editing{cursor:default}
@@ -3149,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=509;
+window.NOTIS_SHELL=510;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}

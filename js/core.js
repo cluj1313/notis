@@ -51,7 +51,7 @@ function addAtTop(){return !!(cfg&&cfg.addPos==='top')}
 window.addAtTop=addAtTop;
 function addPosPaint(){var top=addAtTop(),a=$('addPosTop'),b=$('addPosBot');if(a)a.classList.toggle('on',top);if(b)b.classList.toggle('on',!top)}
 function addPosSet(v){if(!cfg)return;cfg.addPos=v==='top'?'top':'bot';saveCfg();addPosPaint();toast(cfg.addPos==='top'?'Noile intrări apar sus':'Noile intrări apar jos')}
-function addPosBtns(){var ap=addAtTop()?'top':'bot';return '<div class="lph">'+esc(TR('Intrări noi'))+'</div><button type="button" data-addp="top"'+(ap==='top'?' class="cur"':'')+'>'+esc(TR('Sus'))+(ap==='top'?' ✓':'')+'</button><button type="button" data-addp="bot"'+(ap==='bot'?' class="cur"':'')+'>'+esc(TR('Jos'))+(ap==='bot'?' ✓':'')+'</button>'}
+function addPosBtns(){var ap=addAtTop()?'top':'bot';return '<div class="lph lph-sm">'+esc(TR('Intrări noi'))+'</div><div class="addpills"><button type="button" class="addpill'+(ap==='top'?' on':'')+'" data-addp="top">'+esc(TR('Sus'))+'</button><button type="button" class="addpill'+(ap==='bot'?' on':'')+'" data-addp="bot">'+esc(TR('Jos'))+'</button></div>'}
 window.addPosBtns=addPosBtns;
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#lpMenu [data-addp],#addPosRow [data-addpos]');if(!b)return;e.preventDefault();e.stopPropagation();addPosSet(b.getAttribute('data-addp')||b.getAttribute('data-addpos'));if(b.closest('#lpMenu')){try{lpClose()}catch(_){}try{renderNotes()}catch(_){}}},true);
 
@@ -1352,10 +1352,11 @@ function nInsertAlpha(n){var i=notes.indexOf(n);if(i>=0)notes.splice(i,1);var at
 function nPlaceNew(n){if(!n)return;var i=notes.indexOf(n);if(i>=0)notes.splice(i,1);var top=addAtTop(),at=-1,last=-1;
  for(var j=0;j<notes.length;j++){var x=notes[j];if(x.tab!==n.tab||(x.fd||'')!==(n.fd||''))continue;if(at<0)at=j;last=j}
  if(top){if(at>=0)notes.splice(at,0,n);else notes.unshift(n)}else if(last>=0)notes.splice(last+1,0,n);else notes.push(n);
- if(ntSortOf(n.tab)==='manual'){var has=false,mn=0,mx=-1;function see(v){if(v==null)return;has=true;if(v<mn)mn=v;if(v>mx)mx=v}
-  noteFolders.forEach(function(f){if(!f.del&&f.tab===n.tab&&(f.parent||'')===(n.fd||''))see(f.mix)});
-  notes.forEach(function(x){if(x!==n&&!x.del&&x.tab===n.tab&&(x.fd||'')===(n.fd||''))see(x.mix)});
-  if(has)n.mix=top?mn-1:mx+1;else delete n.mix}}
+ /* Always give a stable mix so Manual + Jos/Sus keeps the new note visible in its folder */
+ var mn=0,mx=-1,has=false;function see(v){if(v==null||isNaN(+v))return;has=true;v=+v;if(v<mn)mn=v;if(v>mx)mx=v}
+ noteFolders.forEach(function(f){if(!f.del&&f.tab===n.tab&&(f.parent||'')===(n.fd||''))see(f.mix)});
+ notes.forEach(function(x){if(x!==n&&!x.del&&x.tab===n.tab&&(x.fd||'')===(n.fd||''))see(x.mix)});
+ n.mix=top?(has?mn-1:0):(has?mx+1:0);}
 window.nPlaceNew=nPlaceNew;
 function nShift(id,d){var n=findN(id);if(!n)return;var i=notes.indexOf(n),j=i+d;while(j>=0&&j<notes.length&&(notes[j].tab!==n.tab||!notes[j].text.trim()))j+=d;
  if(j<0||j>=notes.length)return;notes[i]=notes[j];notes[j]=n;saveNotes();renderNotes()}
@@ -1906,7 +1907,7 @@ $('nfSort').addEventListener('click',function(){var n=chkNote();if(!n)return;var
  /* v50: trash also from inside a note */var nt0=nTrashed().length;if(!n.del)h+='<button data-a="fdel" class="dng">Mută în coș 🗑️</button>';
  lpCur={li:b,sortMenu:true};$('lpBox').innerHTML=h;$('lpMenu').classList.add('show');lpPos();var bx=$('lpBox'),r=b.getBoundingClientRect();bx.style.left=Math.max(12,r.right-bx.offsetWidth)+'px'});
 var NT_SORTS=[['alpha',TR('Alfabetic')],['manual',TR('Manual')],['created',TR('Data creării')],['updated',TR('Data modificării')]];
-$('nFdNew').addEventListener('click',function(){fdNew(noteTab,fdCur())});$('nSort').addEventListener('click',function(){var b=this,cur=ntSortOf(),h='<div class="lph">Sortare</div>';NT_SORTS.forEach(function(k){h+='<button data-srt="'+k[0]+'"'+(k[0]===cur?' class="cur"':'')+'>'+k[1]+(k[0]===cur?' ✓':'')+'</button>'});h+=addPosBtns();var nt=nTrashed().length;h='<button data-a="trash" class="trmi trtop">🗑 '+TR('Coș de gunoi')+' ('+nt+')</button><button data-a="lbman" class="trmi">🏷 '+TR('Etichete')+'</button>'+h;
+$('nFdNew').addEventListener('click',function(){fdNew(noteTab,fdCur())});$('nSort').addEventListener('click',function(){var b=this,cur=ntSortOf(),h='<div class="lph lph-lg">Sortare</div>';NT_SORTS.forEach(function(k){h+='<button data-srt="'+k[0]+'" class="srtopt'+(k[0]===cur?' cur':'')+'">'+k[1]+(k[0]===cur?' ✓':'')+'</button>'});h+=addPosBtns();var nt=nTrashed().length;h='<button data-a="trash" class="trmi trtop">🗑 '+TR('Coș de gunoi')+' '+nt+'</button><button data-a="lbman" class="trmi">🏷 '+TR('Etichete')+'</button>'+h;
  lpCur={li:b,sortMenu:true};$('lpBox').innerHTML=h;$('lpMenu').classList.add('show');lpPos();var bx=$('lpBox'),r=b.getBoundingClientRect();bx.style.left=Math.max(12,r.right-bx.offsetWidth)+'px'});
 /* v53: note drag & drop (armed from the long-press menu) */
 var ndrag=null,ndragT=0;
@@ -2399,7 +2400,7 @@ var fdExp={},fdActive='';
 function fdCur(){if(nFolder)return nFolder;var f=fdActive&&findF(fdActive);return f&&!f.del&&f.tab===noteTab&&fdExp[fdActive]?fdActive:''} /* v238: expanded folder = active folder; new items go inside it */
 function fdCollapse(id){fdDesc(id).forEach(function(x){delete fdExp[x]})}
 function fdToggle(id){var f=findF(id);if(!f||f.del)return;if(fdExp[id]){fdCollapse(id);if(fdActive&&fdDesc(id).indexOf(fdActive)>=0)fdActive=f.parent&&fdExp[f.parent]?f.parent:'';renderNotes();return}if(f.lk&&!fdOpen[id]){fdPin(f,function(){fdOpen[id]=1;fdExp[id]=1;fdActive=id;renderNotes()});return}fdExp[id]=1;fdActive=id;renderNotes()}
-function fdBlock(f,depth){depth=depth||0;var h=fdRow(f,false,depth);if(!fdExp[f.id]||(f.lk&&!fdOpen[f.id])||depth>12)return h;var d=depth+1,kids=fdKids(f.tab,f.id);kids.filter(function(k){return k.pin}).concat(kids.filter(function(k){return !k.pin})).forEach(function(k){h+=fdBlock(k,d)});var m=ntSortOf(),list=notes.filter(function(n){return !n.del&&n.tab===f.tab&&(n.fd||'')===f.id&&(n.lock||String(n.text||'').trim()||n.sep)});if(m==='alpha')list=list.slice().sort(nCmp);else if(m==='created'||m==='updated'){var kk=m==='created'?'createdAt':'updatedAt';list=list.slice().sort(function(a,b){return String(b[kk]||'').localeCompare(String(a[kk]||''))})}var P=list.filter(function(n){return n.pin});if(P.length)list=P.concat(list.filter(function(n){return !n.pin}));list.forEach(function(n){h+=nRowHtml(n,m,'',false,d)});return h}
+function fdBlock(f,depth){depth=depth||0;var h=fdRow(f,false,depth);if(!fdExp[f.id]||(f.lk&&!fdOpen[f.id])||depth>12)return h;var d=depth+1,kids=fdKids(f.tab,f.id);kids.filter(function(k){return k.pin}).concat(kids.filter(function(k){return !k.pin})).forEach(function(k){h+=fdBlock(k,d)});var m=ntSortOf(),list=notes.filter(function(n){return !n.del&&n.tab===f.tab&&(n.fd||'')===f.id&&(n.lock||String(n.text||'').trim()||n.sep)});if(m==='alpha')list=list.slice().sort(nCmp);else if(m==='created'||m==='updated'){var kk=m==='created'?'createdAt':'updatedAt';list=list.slice().sort(function(a,b){return String(b[kk]||'').localeCompare(String(a[kk]||''))})}else if(m==='manual'){list=list.slice().sort(function(a,b){var ma=a.mix,mb=b.mix;if(ma!=null&&mb!=null&&ma!==mb)return ma-mb;if(ma!=null&&mb==null)return -1;if(ma==null&&mb!=null)return 1;return 0})}var P=list.filter(function(n){return n.pin});if(P.length)list=P.concat(list.filter(function(n){return !n.pin}));list.forEach(function(n){h+=nRowHtml(n,m,'',false,d)});return h}
 function fdUp(){var c=fdChain(nFolder);fdGo(c.length>1?c[c.length-2].id:'')}
 function fdNew(tab,pid,then){jvPrompt(pid?TR('Subfolder nou'):TR('Folder nou'),'',function(nm){nm=String(nm||'').trim();if(!nm)return;var sib=noteFolders.filter(function(x){return x&&!x.del&&x.tab===tab&&(x.parent||'')===(pid||'')&&x.ord!=null}),mn=0,mx=-1;
  sib.forEach(function(x){if(x.ord<mn)mn=x.ord;if(x.ord>mx)mx=x.ord});
