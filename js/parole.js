@@ -45,7 +45,7 @@ function touch(){lastAct=Date.now();if(!tmr)tmr=setInterval(function(){var m=M()
 /* v176: lock mode — 'exit' (leave Parole / background / inactivity timer), 'session' (default: unlocked while the app process lives), 'manual' (🔒 only). The key stays in memory only; a cold start is always locked. */
 function lmode(){var m=M();return m&&(m.lm==='exit'||m.lm==='manual')?m.lm:'session'}
 var PWF=false,BFL=false,BAUTO=false,BTT=0,BPEND=false;
-function pwAuto(){if(K||BAUTO||document.hidden)return;if(!document.querySelector('#spView .pwlk[data-bio="1"]'))return;BAUTO=true;setTimeout(function(){if(!K&&!document.hidden&&document.querySelector('#spView .pwlk[data-bio="1"]'))bio('open')},280)}
+function pwAuto(){/* v283: no auto fingerprint on landing on Parole/Magazine — swipe passes through, unlock is the user's tap on the button */}
 function pwFail(){BPEND=false;if(K)return;BFL=true;rer()}
 function pwPills(osl){var r=document.querySelector('#spView .pwcats');if(!r)return;if(osl>0)r.scrollLeft=osl;var a=r.querySelector('.ntab.on');if(!a)return;var L=a.offsetLeft-r.offsetLeft,Rt=L+a.offsetWidth,pad=16;if(L-pad<r.scrollLeft)r.scrollLeft=Math.max(0,L-pad);else if(Rt+pad>r.scrollLeft+r.clientWidth)r.scrollLeft=Rt+pad-r.clientWidth}
 function sec(on){try{var n=NN();if(n&&n.secure)n.secure(!!on)}catch(_){}}
@@ -75,7 +75,7 @@ function catOf(id){return D.cats.filter(function(c){return c.id===id})[0]}
 function pwLockFace(m,bio){var g=(typeof ulkMode==='function')?ulkMode():'',face=g==='pin'||g==='bio'||g==='pat'?g:(function(){var t=lkType(m);return t==='pin'||t==='pat'||t==='bio'?t:'pw'})();
  if((face==='pat'||face==='pin')&&(LKV==='pw'||qf()>=QMAX))face='pw';
  var mid='',attr='';
- if(face==='bio'&&bio){attr=' data-bio="1"';mid=''}
+ if(face==='bio'&&bio){mid='<button type="button" class="btn pwbig" data-pa="bio">☝ '+esc(TR('Deblochează cu amprenta'))+'</button><div id="pwErr" class="pwerr"></div>'}
  else if(face==='bio')mid='<p class="pwhint pwsm">'+esc(TR('O dată parola principală. Apoi rămâne amprenta.'))+'</p><input type="password" id="pwIn" class="pwin" autocomplete="off" data-lpignore="true" enterkeyhint="done" placeholder="'+esc(TR('Parola principală'))+'"><div id="pwErr" class="pwerr"></div>';
  else if(face==='pat'&&m.wq)mid=patH('un')+'<div id="pwErr" class="pwerr"></div>';
  else if(face==='pat')mid='<p class="pwhint pwsm">'+esc(TR('Desenează modelul.'))+'</p>'+patH('cap')+'<div id="pwErr" class="pwerr"></div>';
@@ -765,7 +765,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){if(K
 window.addEventListener('pagehide',function(){if(K)lock()});
 try{window.pwDbg.xph=phDump;window.pwDbg.xgc=phGC;window.pwDbg.xall=phAll}catch(_){}
 /* swipe on content switches category. v175: whole Parole page (pills row included) — the global tab/page swipes are guarded by pwSwOn() */
-window.pwSwOn=function(t){var pg=$('notesPg');return !!(pg&&pg.classList.contains('pwtab')&&pg.classList.contains('show')&&t&&t.closest&&t.closest('#notesPg')&&!t.closest('#noteTabs,.ntop'))};
+window.pwSwOn=function(t){var pg=$('notesPg');if(document.querySelector('#spView .pwlk'))return false;/* v283: locked vault -> global tab swipe passes through */return !!(pg&&pg.classList.contains('pwtab')&&pg.classList.contains('show')&&t&&t.closest&&t.closest('#notesPg')&&!t.closest('#noteTabs,.ntop'))};
 (function(){var S=null;document.addEventListener('touchstart',function(e){S=null;var t=e.target;if(!pwSwOn(t)||e.touches.length!==1||t.closest('input,textarea,select,#pwSheet,#pwZoom,#pwBig,.modal.show,.pwpat'))return;var r=t.closest('.pwcats');S={x:e.touches[0].clientX,y:e.touches[0].clientY,r:r,sl:r?r.scrollLeft:0,t:Date.now()}},{passive:true});
  document.addEventListener('touchmove',function(e){if(S&&e.touches.length!==1)S=null},{passive:true});document.addEventListener('touchcancel',function(){S=null},{passive:true});
  document.addEventListener('touchend',function(e){if(!S)return;if(window.__pwPD||Date.now()-(window.__pwPDT||0)<700){S=null;return}var t=e.changedTouches[0],dx=t.clientX-S.x,dy=t.clientY-S.y,s0=S;S=null;if(s0.r&&Math.abs(s0.r.scrollLeft-s0.sl)>2)return;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-s0.t<900){var d=dx<0?1:-1;/* v180: one swipe = one step; at the first/last category (or locked) the swipe moves to the neighbouring main tab, same direction as the global swipe; cat stays remembered for the way back */if(!K||!D){if(window.ntGo)window.ntGo(d);return}if(q.trim())return;if(goCat(d)==='edge'&&window.ntGo)window.ntGo(d)}},{passive:true})})();
