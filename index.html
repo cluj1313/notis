@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=512;
+window.NOTIS_SHELL=513;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3204,5 +3204,6 @@ window.NOTIS_SHELL=512;
 <style>/* v276 secret zone */html body.hidebrand #notesPg .ntop #hdrIco{display:block!important}html body.hidebrand #notesPg .ntop h2{display:block!important;color:transparent!important;text-shadow:none!important;background:transparent!important}html body #notesPg .ntop h2{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}</style>
 <style>/* v277 brand small shadow */html body #notesPg .ntop h2{font-size:18px!important;color:var(--txt)!important;align-self:flex-end!important;margin-bottom:5px!important;text-shadow:0 2px 3px rgba(0,0,0,.35)!important}html body #notesPg .ntop #hdrIco{filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))!important}</style>
 <style>/* v278 brand tiny */html body #notesPg .ntop h2{font-size:14px!important;margin-left:-9px!important;margin-bottom:3px!important;letter-spacing:.06em!important}</style>
+<style id="v284notes">/* v284: special tab zone adaptive when notes sit below; notes visible under Parole too */html body #notesPg.sptab:not(.spnone) #spView .spv{min-height:0;padding-bottom:12px;border-bottom:1px solid var(--line);border-bottom-left-radius:14px;border-bottom-right-radius:14px}html body #notesPg.pwtab:not(.spnone) #notesList{display:block}html body #notesPg.pwtab:not(.spnone) section.card:has(#notesList){display:block}</style>
 </body>
 </html>
