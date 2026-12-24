@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=576;
+window.NOTIS_SHELL=577;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3610,30 +3610,7 @@ window.addEventListener('click',function(e){var b=e.target.closest&&e.target.clo
  var iv=setInterval(function(){var d=document.getElementById('nsSnap');
   if(!d){clearInterval(iv);return}
   if(document.querySelector('#notesList li')){d.remove();clearInterval(iv)}},300)})();
-</script><script>/* v331 remove duplicate move labels, keep first set */
-setInterval(function(){var box=document.getElementById('lpBox');if(!box)return;var seen={};
- [].forEach.call(box.children,function(b){var t=b.textContent.replace(/^[^A-Za-zĂÂÎȘȚ]+/,'').trim();
-  if(/^Mută (la început|sus|jos|la sfârșit)$/.test(t)){if(seen[t])b.remove();else seen[t]=1}})},400);
-</script><script>/* v332 thin arrows everywhere, menu fits */
-setInterval(function(){var box=document.getElementById('lpBox');if(!box)return;
- [].forEach.call(box.children,function(b){var t=b.textContent;
-  if(/Mută la început/.test(t))b.innerHTML='<span style="font-weight:600">⇑</span> Mută la început';
-  else if(/Mută sus/.test(t))b.innerHTML='<span style="font-weight:600">↑</span> Mută sus';
-  else if(/Mută jos/.test(t))b.innerHTML='<span style="font-weight:600">↓</span> Mută jos';
-  else if(/Mută la sfârșit/.test(t))b.innerHTML='<span style="font-weight:600">⇓</span> Mută la sfârșit'})},50);
-</script><style id="v332menu">html body #lpMenu{top:8px!important;bottom:auto!important}html body #lpBox{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;touch-action:pan-y!important}html body #lpBox button{padding-top:10px!important;padding-bottom:10px!important}</style><script>/* v333 menu pinned top */
-setInterval(function(){var m=document.getElementById('lpMenu');if(!m||getComputedStyle(m).display==='none')return;
- m.style.setProperty('position','fixed','important');m.style.setProperty('top','10px','important');
- m.style.setProperty('bottom','auto','important');m.style.setProperty('right','10px','important');
- m.style.setProperty('left','auto','important');m.style.setProperty('max-height','calc(100dvh - 20px)','important')},300);
-</script><script>/* v335 pin lpBox itself */
-setInterval(function(){['lpBox','lpMenu'].forEach(function(id){var m=document.getElementById(id);
- if(!m||getComputedStyle(m).display==='none')return;
- m.style.setProperty('position','fixed','important');m.style.setProperty('top','10px','important');
- m.style.setProperty('bottom','auto','important');m.style.setProperty('right','10px','important');
- m.style.setProperty('left','auto','important');m.style.setProperty('max-height','calc(100dvh - 20px)','important');
- m.style.setProperty('overflow-y','auto','important')})},250);
-</script><style id="v336pin">html body #lpBox,html body #lpMenu{position:fixed!important;top:10px!important;bottom:auto!important;right:10px!important;left:auto!important;max-height:calc(100dvh - 20px)!important;overflow-y:auto!important}</style><script>/* v339 outside click closes menu */
+</script><style id="v332menu">html body #lpMenu{top:8px!important;bottom:auto!important}html body #lpBox{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;touch-action:pan-y!important}html body #lpBox button{padding-top:10px!important;padding-bottom:10px!important}</style><style id="v336pin">html body #lpBox,html body #lpMenu{position:fixed!important;top:10px!important;bottom:auto!important;right:10px!important;left:auto!important;max-height:calc(100dvh - 20px)!important;overflow-y:auto!important}</style><script>/* v339 outside click closes menu */
 window.addEventListener('click',function(e){var box=document.getElementById('lpBox');
  if(!box||getComputedStyle(box).display==='none')return;
  if(e.target.closest&&e.target.closest('#lpBox,#lpMenu'))return;
