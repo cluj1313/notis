@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=534;
+window.NOTIS_SHELL=535;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3244,13 +3244,13 @@ document.addEventListener('click',function(e){var inp=document.getElementById('n
 document.addEventListener('click',function(e){if(e.target.closest('#nSearchX')){Q='';clear()}},true)})();
 </script><style id="v298plus">#plusMenu{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
 #plusMenu.show{display:flex}#plusBox{background:var(--s1,#fff);color:var(--txt,#111);width:min(460px,94vw);margin-bottom:18px;border-radius:22px;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-#plusBox button{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;color:inherit;font:inherit;font-size:calc(19px*var(--tx,1));font-weight:300;padding:13px 14px;border-radius:14px;text-align:left;cursor:pointer}
-#plusBox button:active{background:rgba(127,127,127,.18)}#plusBox .pi{font-size:24px;width:32px;text-align:center}</style>
+#plusBox button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:inherit;font:inherit;font-size:calc(17px*var(--tx,1));font-weight:300;padding:8px 12px;border-radius:12px;text-align:left;cursor:pointer}
+#plusBox button:active{background:rgba(127,127,127,.18)}#plusBox .pi{font-size:21px;width:30px;text-align:center}</style>
 <script>/* v298 general + : Folder, Note, Task, Checklist, Photo, Separator (user order) */
 (function(){var fab=document.getElementById('noteFab');if(!fab)return;
 var m=document.createElement('div');m.id='plusMenu';
 m.innerHTML='<div id="plusBox">'+
-[['folder','📁','Folder'],['note','📝','Notiță'],['task','☑','Task'],['chk','✓','Checklist'],['photo','📷','Poză'],['sep','—','Linie de demarcație'],['vnote','🎙','Notiță vorbită'],['vtask','🎙','Task vorbit']]
+[['folder','📁','Folder'],['note','📝','Notiță'],['task','☑️','Task'],['chk','✅','Checklist'],['photo','📷','Poză'],['sep','➖','Linie de demarcație'],['vnote','🎙','Notiță vorbită'],['vtask','🎙','Task vorbit']]
 .map(function(x){return '<button type="button" data-pm="'+x[0]+'"><span class="pi">'+x[1]+'</span><span class="ux">'+x[2]+'</span></button>'}).join('')+'</div>';
 document.body.appendChild(m);
 function close(){m.classList.remove('show')}
@@ -3266,12 +3266,14 @@ m.addEventListener('click',function(e){var b=e.target.closest('[data-pm]');if(!b
   else if(a==='vnote'){fullNew();setTimeout(function(){var c=document.getElementById('nfMic');if(c)c.click()},250)}
   else if(a==='vtask'){var btn=document.querySelector('.tknew');
    function dictate(){var ta=document.getElementById('tkT');if(!ta)return;ta.focus();
-    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(!SR){if(window.toast)toast('Vorbește în Notiță vorbită — aici microfonul nu e disponibil');return}
-    var rc=new SR();rc.lang='ro-RO';rc.interimResults=false;
-    rc.onresult=function(ev){ta.value=ev.results[0][0].transcript;ta.dispatchEvent(new Event('input',{bubbles:true}))};
-    rc.onerror=function(){if(window.toast)toast('Nu am auzit — mai încearcă')};rc.start();
-    if(window.toast)toast('Vorbește acum…')}
+    if(!window.__sttV){window.__sttV=1;var orig=window.__stt;
+     window.__stt=function(k,t){if(window.__vtask&&(k==='final'||k==='part')){
+       var el=document.getElementById('tkT');if(el){el.value=t;el.dispatchEvent(new Event('input',{bubbles:true}))}
+       if(k==='final')window.__vtask=0;return}
+      return orig&&orig(k,t)}}
+    window.__vtask=1;
+    if(typeof dictStart==='function')dictStart();
+    else if(window.toast)toast('Dictarea nu e disponibilă')}
    if(btn){btn.click();setTimeout(dictate,300)}
    else{var t=noteTabs.filter(function(x){return x.kind==='task'})[0];
     if(t){noteTab=t.id;nFolder='';saveNotes();renderNotes();
