@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=525;
+window.NOTIS_SHELL=526;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3218,5 +3218,29 @@ function fit(){box=document.getElementById('noteTabs');if(!box||!box.classList.c
 function soon(){clearTimeout(t);t=setTimeout(fit,60)}
 new MutationObserver(soon).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']});
 window.addEventListener('resize',soon);document.addEventListener('click',soon,true);soon()})();
-</script><style id="v296search">html body li.nxsep{list-style:none;margin:14px 4px 6px;padding-top:10px;border-top:1px solid var(--line);font-size:calc(14px*var(--tx,1));font-weight:300;opacity:.75}</style></body>
+</script><style id="v296search">html body li.nxsep{list-style:none;margin:14px 4px 6px;padding-top:10px;border-top:1px solid var(--line);font-size:calc(14px*var(--tx,1));font-weight:300;opacity:.75}</style><style id="v297hl">mark.nxhl{background:#ffe066;color:#1a1408;border-radius:3px;padding:0 1px}</style>
+<script>/* v297 highlight every searched word on the found page */
+(function(){var Q='';
+function fold(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function clear(){document.querySelectorAll('mark.nxhl').forEach(function(m){m.replaceWith(document.createTextNode(m.textContent))})}
+function hl(){if(!Q)return;clear();var words=fold(Q).split(/\s+/).filter(function(w){return w.length>1});if(!words.length)return;
+ var roots=[document.getElementById('noteFull'),document.getElementById('notesPg'),document.getElementById('spView')].filter(Boolean);
+ var first=null;
+ roots.forEach(function(root){var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+   if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+   var p=n.parentElement;if(!p||p.closest('#noteTabs,.nsearch,mark,script,style,textarea,input,button'))return NodeFilter.FILTER_REJECT;
+   return NodeFilter.FILTER_ACCEPT}});
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){var txt=n.nodeValue,f=fold(txt),hits=[];
+   words.forEach(function(w){var i=0;while((i=f.indexOf(w,i))>=0){hits.push([i,i+w.length]);i+=w.length}});
+   if(!hits.length)return;hits.sort(function(a,b){return a[0]-b[0]});
+   var frag=document.createDocumentFragment(),pos=0;
+   hits.forEach(function(h){if(h[0]<pos)return;frag.appendChild(document.createTextNode(txt.slice(pos,h[0])));
+    var m=document.createElement('mark');m.className='nxhl';m.textContent=txt.slice(h[0],h[1]);frag.appendChild(m);if(!first)first=m;pos=h[1]});
+   frag.appendChild(document.createTextNode(txt.slice(pos)));n.parentNode.replaceChild(frag,n)})});
+ if(first)try{first.scrollIntoView({block:'center'})}catch(_){}}
+document.addEventListener('click',function(e){var inp=document.getElementById('nSearchIn');
+ if(inp&&inp.value.trim()&&e.target.closest('.nxr,#notesList .note,#notesList .nfo')){Q=inp.value.trim();setTimeout(hl,250);setTimeout(hl,700)}},true);
+document.addEventListener('click',function(e){if(e.target.closest('#nSearchX')){Q='';clear()}},true)})();
+</script></body>
 </html>
