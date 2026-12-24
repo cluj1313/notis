@@ -52,12 +52,22 @@ function cmpManual(a,b){var oa=a.ord!=null,ob=b.ord!=null;if(oa&&ob&&a.ord!==b.o
 function cmpOf(m){return m==='alpha'?cmpAlpha:m==='manual'?cmpManual:cmpAlarm}
 function tkOpenVis(mode){mode=mode||tsort();var u=TK.list.filter(function(x){return x.tab===noteTab&&!x.done}).sort(cmpOf(mode));if(mode==='manual')return u;var top=[],mid=[],bot=[];u.forEach(function(x){if(x.edge==='top')top.push(x);else if(x.edge==='bot')bot.push(x);else mid.push(x)});top.sort(function(a,b){return (b.ts||0)-(a.ts||0)});bot.sort(function(a,b){return (a.ts||0)-(b.ts||0)});return top.concat(mid,bot)}
 function tkStampNew(o){var tab=o.tab;if(tsort()==='manual'){var open=TK.list.filter(function(x){return x.tab===tab&&!x.done});if(open.some(function(x){return x.ord==null})){var has=open.filter(function(x){return x.ord!=null}).map(function(x){return x.ord}),n=has.length?Math.max.apply(null,has)+1:0;open.filter(function(x){return x.ord==null}).sort(cmpAlarm).forEach(function(x){x.ord=n++})}}var ords=TK.list.filter(function(x){return x.tab===tab&&!x.done&&x.ord!=null}).map(function(x){return x.ord}),top=typeof addAtTop==='function'&&addAtTop();o.edge=top?'top':'bot';o.ord=ords.length?(top?Math.min.apply(null,ords)-1:Math.max.apply(null,ords)+1):0}
-window.tkRender=function(){var tab=noteTab,mode=tsort(),L=TK.list.filter(function(x){return x.tab===tab}),u=tkOpenVis(mode),d=L.filter(function(x){return x.done}).sort(function(a,b){return(b.dt||0)-(a.dt||0)});
+window.tkRender=function(){var tab=noteTab,mode=tsort(),td=today(),L=TK.list.filter(function(x){return x.tab===tab}),d=L.filter(function(x){return x.done}).sort(function(a,b){return(b.dt||0)-(a.dt||0)});
+ /* v285 AZI briefing: two zones only. AZI = overdue (red, first, creation/manual order) + today + undated; URMEAZA = future by date. Tasks from every task tab are gathered here; nothing is moved. */
+ var all=TK.list.filter(function(x){return !x.done&&typeof findNT==='function'&&findNT(x.tab)&&findNT(x.tab).kind==='task'});
+ function dayOf(x){return x.d||td}
+ var over=all.filter(function(x){return dayOf(x)<td}),now=all.filter(function(x){return dayOf(x)===td}),fut=all.filter(function(x){return dayOf(x)>td});
+ over.sort(mode==='manual'?cmpManual:function(a,b){return (a.ts||0)-(b.ts||0)});
+ now.sort(mode==='manual'?cmpManual:cmpAlarm);fut.sort(cmpAlarm);
  var h='<div class="tkv'+(mode==='manual'?' tkman':'')+'"><div class="tkhd"><button type="button" class="btn pill tknew" data-ta="new">+ <span class="ux">'+esc(TR('Sarcină nouă'))+'</span></button><button type="button" class="btn pill tksort" data-ta="sort" aria-label="'+esc(TR('Sortare'))+'">'+esc(TR('Sortare'))+'</button></div>';
- if(!L.length)h+='<div class="tkemp ux">'+esc(TR('Nicio sarcină încă. Adaugă una cu ora de început.'))+'</div>';
- function one(x){var s=ord(x.sub),hx=tkHex(x.color),c2=tkHex(x.c2),bg=tkBg(hx,c2),cls='tki'+(hx?' tkbg':'')+(x.done?' done':''),st=hx?' style="--tkc:'+bg+';--tki:'+tkInk(c2&&c2.toLowerCase()!==hx.toLowerCase()?tkMix(hx,c2):hx)+'"':'';return '<div class="'+cls+'" data-id="'+esc(x.id)+'"'+st+'>'+row(x,0)+chips(x.ph,x.id)+(x.sub.length?'<div class="tksb">'+s.u.concat(s.d).map(function(q){return '<div class="tksi'+(q.done?' done':'')+'" data-sid="'+esc(q.id)+'">'+row(q,1)+chips(q.ph,x.id,q.id)+'</div>'}).join('')+'</div>':'')+'</div>'}
- function grp(A){return A.map(function(x,i){var o=one(x);return i<A.length-1?o.replace('class="tki','class="tki tkl'):o}).join('')}
- h+=grp(u);if(d.length)h+='<div class="tksep ux">'+esc(TR('Finalizate'))+' ('+d.length+')</div>'+grp(d);return h+'</div>'};
+ if(!all.length&&!d.length)h+='<div class="tkemp ux">'+esc(TR('Nicio sarcină încă. Adaugă una cu ora de început.'))+'</div>';
+ function one(x,late){var s=ord(x.sub),hx=tkHex(x.color),c2=tkHex(x.c2),bg=tkBg(hx,c2),cls='tki'+(hx?' tkbg':'')+(x.done?' done':'')+(late?' tklate':''),st=hx?' style="--tkc:'+bg+';--tki:'+tkInk(c2&&c2.toLowerCase()!==hx.toLowerCase()?tkMix(hx,c2):hx)+'"':'';
+  var src=x.tab!==tab&&typeof findNT==='function'&&findNT(x.tab)?'<div class="tksrc ux">'+esc(findNT(x.tab).name)+'</div>':'';
+  return '<div class="'+cls+'" data-id="'+esc(x.id)+'"'+st+'>'+row(x,0)+src+chips(x.ph,x.id)+(x.sub.length?'<div class="tksb">'+s.u.concat(s.d).map(function(q){return '<div class="tksi'+(q.done?' done':'')+'" data-sid="'+esc(q.id)+'">'+row(q,1)+chips(q.ph,x.id,q.id)+'</div>'}).join('')+'</div>':'')+'</div>'}
+ function grp(A,late){return A.map(function(x,i){var o=one(x,late);return i<A.length-1?o.replace('class="tki','class="tki tkl'):o}).join('')}
+ if(over.length||now.length)h+='<div class="tksep tkazi ux">'+esc(TR('Azi'))+(over.length?' · <span class="tklate-n">'+over.length+' '+esc(TR('restante'))+'</span>':'')+'</div>'+grp(over,1)+grp(now,0);
+ if(fut.length)h+='<div class="tksep tkfut ux">'+esc(TR('Urmează'))+'</div>'+grp(fut,0);
+ if(d.length)h+='<div class="tksep ux">'+esc(TR('Finalizate'))+' ('+d.length+')</div>'+grp(d,0);return h+'</div>'};
 /* v210: global search over task text (all lines) and subtasks */
 window.tkSearch=function(qs,fold){var R=[],M=function(t){var f=fold(t);return qs.every(function(w){return f.indexOf(w)>=0})},nm=function(id){var t=findNT(id);return t?t.name:''};
  (TK&&TK.list||[]).forEach(function(x){if(!x||!findNT(x.tab))return;if(M(x.t||''))R.push({path:[nm(x.tab)],text:String(x.t||''),tab:x.tab,tk:x.id});
