@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=549;
+window.NOTIS_SHELL=550;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3505,7 +3505,7 @@ window.addEventListener('click',function(e){var b=e.target.closest&&e.target.clo
  if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
  var li=document.querySelector('#notesList .jv-lpon')||(typeof lpCur!=='undefined'&&lpCur&&lpCur.li);
  document.getElementById('lpMenu').classList.remove('show');
- if(li&&li.dataset.id){window.__rordArmed=1;
+ if(li&&li.dataset.id){window.__rordArmed=1;window.__rordSkipUp=1;document.body.style.outline='4px solid lime';setTimeout(function(){document.body.style.outline=''},4000);
   li.style.outline='2px dashed #2b7cd3';li.style.outlineOffset='-2px';
   if(window.toast)toast('Reorder: ține apăsat și trage — nu intră în folder')}},true);
 var drag=null;
@@ -3574,5 +3574,5 @@ function end(y){if(!drag)return;var li=drag.li;drag=null;
 ['touchend','pointerup','touchcancel'].forEach(function(ev){window.addEventListener(ev,function(e){
  if(!drag)return;e.preventDefault();e.stopPropagation();
  var y=e.changedTouches?e.changedTouches[0].clientY:e.clientY;end(y)},{capture:true,passive:false})})})();
-</script></body>
+</script><style id="v321menu">html body #lpBox{max-height:72vh;overflow-y:auto}html body #notesList .nsep{position:relative}html body #notesList .nsep .fdots{position:absolute;right:6px;top:50%;transform:translateY(-50%)}html body #notesList .nsep{padding-right:44px;box-sizing:border-box}</style></body>
 </html>
