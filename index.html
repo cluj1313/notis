@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=560;
+window.NOTIS_SHELL=561;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3614,5 +3614,12 @@ window.addEventListener('click',function(e){var b=e.target.closest&&e.target.clo
 setInterval(function(){var box=document.getElementById('lpBox');if(!box)return;var seen={};
  [].forEach.call(box.children,function(b){var t=b.textContent.replace(/^[^A-Za-zĂÂÎȘȚ]+/,'').trim();
   if(/^Mută (la început|sus|jos|la sfârșit)$/.test(t)){if(seen[t])b.remove();else seen[t]=1}})},400);
-</script></body>
+</script><script>/* v332 thin arrows everywhere, menu fits */
+setInterval(function(){var box=document.getElementById('lpBox');if(!box)return;
+ [].forEach.call(box.children,function(b){var t=b.textContent;
+  if(/Mută la început/.test(t))b.innerHTML='<span style="font-weight:600">⇑</span> Mută la început';
+  else if(/Mută sus/.test(t))b.innerHTML='<span style="font-weight:600">↑</span> Mută sus';
+  else if(/Mută jos/.test(t))b.innerHTML='<span style="font-weight:600">↓</span> Mută jos';
+  else if(/Mută la sfârșit/.test(t))b.innerHTML='<span style="font-weight:600">⇓</span> Mută la sfârșit'})},400);
+</script><style id="v332menu">html body #lpMenu{top:8px!important;bottom:auto!important}html body #lpBox{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;touch-action:pan-y!important}html body #lpBox button{padding-top:10px!important;padding-bottom:10px!important}</style></body>
 </html>
