@@ -3158,7 +3158,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=574;
+window.NOTIS_SHELL=575;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3604,9 +3604,9 @@ window.addEventListener('click',function(e){var b=e.target.closest&&e.target.clo
   d.style.cssText='position:fixed;inset:0;z-index:9998;background:#dfe7f2;overflow:hidden;pointer-events:none';
   d.innerHTML=snap;document.body.appendChild(d);
   setTimeout(function(){if(d.parentNode)d.remove()},6000)}}catch(_){}
- function save(){try{var pg=document.getElementById('notesPg');if(!pg)return;
+ function save(){try{var pg=document.body;if(!pg)return;
   var c=pg.cloneNode(true);c.querySelectorAll('script,iframe').forEach(function(x){x.remove()});
-  localStorage.setItem('ns_snap',c.outerHTML.slice(0,180000))}catch(_){}}
+  localStorage.setItem('ns_snap',c.innerHTML.slice(0,180000))}catch(_){}}
  document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
  window.addEventListener('pagehide',save);
  var iv=setInterval(function(){var d=document.getElementById('nsSnap');
