@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=529;
+window.NOTIS_SHELL=530;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3268,5 +3268,37 @@ m.addEventListener('click',function(e){var b=e.target.closest('[data-pm]');if(!b
    else{var t=noteTabs.filter(function(x){return x.kind==='task'})[0];
     if(t){noteTab=t.id;nFolder='';saveNotes();renderNotes();setTimeout(function(){var b2=document.querySelector('.tknew');if(b2)b2.click()},150)}}}
  }catch(err){console.warn(err)}})})();
-</script><style id="v299tk">/* v299 lighter default task, bigger thin section headers */html body .tki:not(.tkbg){background:rgba(255,255,255,.72)!important;color:#141a24!important}html body .tksep.tkazi,html body .tksep.tkfut{font-size:calc(26px*var(--tx,1))!important;font-weight:300!important}html body .tklate-n{font-weight:300!important}</style><style id="v300zones">/* v300 three pale sectors: pink overdue, blue today, green future */html body .tkzone{border-radius:16px;padding:8px 8px 10px;margin:10px 0}html body .tkzone.zlate{background:rgba(255,182,193,.28)}html body .tkzone.ztoday{background:rgba(147,197,253,.26)}html body .tkzone.zfut{background:rgba(134,239,172,.24)}html body .tkzone .tksep{margin:2px 4px 8px}</style></body>
+</script><style id="v299tk">/* v299 lighter default task, bigger thin section headers */html body .tki:not(.tkbg){background:rgba(255,255,255,.72)!important;color:#141a24!important}html body .tksep.tkazi,html body .tksep.tkfut{font-size:calc(26px*var(--tx,1))!important;font-weight:300!important}html body .tklate-n{font-weight:300!important}</style><style id="v300zones">/* v300 three pale sectors: pink overdue, blue today, green future */html body .tkzone{border-radius:16px;padding:8px 8px 10px;margin:10px 0}html body .tkzone.zlate{background:rgba(255,182,193,.28)}html body .tkzone.ztoday{background:rgba(147,197,253,.26)}html body .tkzone.zfut{background:rgba(134,239,172,.24)}html body .tkzone .tksep{margin:2px 4px 8px}</style><style id="v301nlp">.nlpchip{display:none;margin:8px 0;padding:10px 14px;border-radius:999px;border:1px solid #2b7cd3;background:rgba(147,197,253,.35);color:inherit;font:inherit;font-size:calc(16px*var(--tx,1));font-weight:300;cursor:pointer}.nlpchip.show{display:inline-block}</style>
+<script>/* v301 date/alarm from text: "Maine la ora 13 sa-l sun pe Grigore" */
+(function(){function fold(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function p2(n){return(n<10?'0':'')+n}
+function parse(txt){var t=fold(txt),d=new Date(),day=null,time=null,m;
+ if(/\bpoimaine\b/.test(t))day=2;else if(/\bmaine\b/.test(t))day=1;else if(/\bazi\b/.test(t))day=0;
+ var days=['duminica','luni','marti','miercuri','joi','vineri','sambata'];
+ for(var i=0;i<7;i++){if(new RegExp('\\b'+days[i]+'\\b').test(t)){day=(i-d.getDay()+7)%7||7;break}}
+ if((m=/peste\s+(\d+)\s*zile/.exec(t)))day=+m[1];
+ if((m=/peste\s+(\d+)\s*ore/.exec(t))){var x=new Date(Date.now()+ +m[1]*3600000);return{date:x,time:p2(x.getHours())+':'+p2(x.getMinutes())}}
+ if((m=/(\d{1,2})[./](\d{1,2})(?:[./](\d{4}))?/.exec(t))){var y=m[3]?+m[3]:d.getFullYear();var dd=new Date(y,+m[2]-1,+m[1]);if(dd<d&&!m[3])dd.setFullYear(y+1);day=Math.round((new Date(dd.getFullYear(),dd.getMonth(),dd.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/86400000)}
+ if((m=/(?:la\s+ora|ora|la)\s*(\d{1,2})(?:[:.](\d{2}))?/.exec(t))&&+m[1]<24)time=p2(+m[1])+':'+(m[2]||'00');
+ if(day===null&&!time)return null;if(day===null)day=0;
+ var date=new Date(d.getFullYear(),d.getMonth(),d.getDate()+day);
+ return{date:date,time:time||'09:00'}}
+function label(r){var d=r.date;return '⏰ '+p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()+' · '+r.time+' — setează alarma'}
+function wire(taId,apply){var ta=document.getElementById(taId);if(!ta||ta._nlp)return;ta._nlp=1;
+ var chip=document.createElement('button');chip.type='button';chip.className='nlpchip';ta.parentNode.insertBefore(chip,ta.nextSibling);
+ var cur=null;function upd(){cur=parse(ta.value);chip.textContent=cur?label(cur):'';chip.classList.toggle('show',!!cur)}
+ ta.addEventListener('input',upd);chip.addEventListener('click',function(){if(cur)apply(cur,chip)});upd()}
+setInterval(function(){
+ wire('tkT',function(r,chip){var d=document.getElementById('tkD'),s=document.getElementById('tkS'),a=document.getElementById('tkA');
+  if(d)d.value=r.date.getFullYear()+'-'+p2(r.date.getMonth()+1)+'-'+p2(r.date.getDate());
+  if(s){s.value=r.time;s.dispatchEvent(new Event('input',{bubbles:true}))}
+  if(a){a.disabled=false;a.checked=true}
+  chip.textContent='✓ Alarmă setată '+label(r).slice(2)});
+ wire('nfText',function(r,chip){var b=document.getElementById('nfAlarm');if(b)b.click();
+  setTimeout(function(){var ins=document.querySelectorAll('.modal.show input[type=date],#alModal input[type=date],input[type=date]');
+   ins.forEach(function(i){if(i.offsetParent)i.value=r.date.getFullYear()+'-'+p2(r.date.getMonth()+1)+'-'+p2(r.date.getDate())});
+   document.querySelectorAll('input[type=time]').forEach(function(i){if(i.offsetParent)i.value=r.time});
+   chip.textContent='✓ '+label(r).slice(2)},350)});
+},800)})();
+</script></body>
 </html>
