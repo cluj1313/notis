@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=542;
+window.NOTIS_SHELL=543;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3464,5 +3464,37 @@ document.addEventListener('click',function(e){if(!window.__reorderSep)return;
   n.mix=prev?(prev.mix+target.mix)/2:target.mix-1;
   var tM=(typeof findNT==='function')&&findNT(noteTab);if(tM&&tM.sort)delete tM.sort;
   saveNotes();renderNotes();if(window.toast)toast('Separator mutat')}},true)})();
+</script><script>/* v314 Reorder everywhere: replaces Mută sus/jos/început/sfârșit; tap target row, never enters folder */
+(function(){function findItem(id){return notes.filter(function(x){return x.id===id})[0]||
+ noteFolders.filter(function(x){return x.id===id})[0]||null}
+function parentOf(o){return o.sep||o.text!==undefined?(o.fd||''):(o.parent||'')}
+function tabOf(o){return o.tab}
+function sibs(o){var arr=[],par=parentOf(o);
+ noteFolders.forEach(function(f){if(!f.del&&f.tab===tabOf(o)&&(f.parent||'')===par)arr.push({o:f,mix:(f.mix==null?0:f.mix)})});
+ notes.forEach(function(x){if(!x.del&&x.tab===tabOf(o)&&(x.fd||'')===par&&(x.lock||String(x.text||'').trim()||x.sep))arr.push({o:x,mix:(x.mix==null?0:x.mix)})});
+ arr.sort(function(a,b){return a.mix-b.mix});return arr}
+setInterval(function(){var box=document.getElementById('lpBox');if(!box)return;
+ ['top','up','down','bottom'].forEach(function(a){var b=box.querySelector('[data-spx="'+a+'"]');if(b)b.style.display='none'});
+ if(box.children.length&&!box.querySelector('[data-rord]')){
+  var btn=document.createElement('button');btn.dataset.rord='1';btn.textContent='↕ Reorder';
+  var del=[].filter.call(box.querySelectorAll('button'),function(b){return /Șterge|Sterge/.test(b.textContent)})[0];
+  if(del)box.insertBefore(btn,del);else box.appendChild(btn)}},500);
+window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#lpBox [data-rord],[data-spx="reorder"]');
+ if(b){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  var li=(typeof lpCur!=='undefined'&&lpCur&&lpCur.li)||document.querySelector('#notesList .jv-lpon');
+  var id=li&&li.dataset&&li.dataset.id;
+  document.getElementById('lpMenu').classList.remove('show');
+  if(id){window.__rord=id;if(window.toast)toast('Reorder: atinge rândul unde vrei să ajungă')}
+  return}
+ if(window.__rord){var row=e.target.closest&&e.target.closest('#notesList li');
+  if(row&&row.dataset.id&&row.dataset.id!==window.__rord){
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   var o=findItem(window.__rord);window.__rord=null;if(!o)return;
+   var arr=sibs(o),target=null;arr.forEach(function(a){if(a.o.id===row.dataset.id)target=a});
+   if(!target){if(window.toast)toast('Atinge un rând din același sertar');return}
+   var idx=arr.indexOf(target),prev=arr[idx-1];
+   o.mix=prev?(prev.mix+target.mix)/2:target.mix-1;
+   var tM=(typeof findNT==='function')&&findNT(noteTab);if(tM&&tM.sort)delete tM.sort;
+   saveNotes();renderNotes();if(window.toast)toast('Mutat ✓')}}},true)})();
 </script></body>
 </html>
