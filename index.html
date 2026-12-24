@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=554;
+window.NOTIS_SHELL=555;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3574,5 +3574,27 @@ function end(y){if(!drag)return;var li=drag.li;drag=null;
 ['touchend','pointerup','touchcancel'].forEach(function(ev){window.addEventListener(ev,function(e){
  if(!drag)return;e.preventDefault();e.stopPropagation();
  var y=e.changedTouches?e.changedTouches[0].clientY:e.clientY;end(y)},{capture:true,passive:false})})})();
-</script><style id="v321menu">html body #lpBox{max-height:72vh;overflow-y:auto}html body #notesList .nsep{position:relative}html body #notesList .nsep .fdots{position:absolute;right:6px;top:50%;transform:translateY(-50%)}html body #notesList .nsep{padding-right:44px;box-sizing:border-box}</style><style id="v322sep">html body #notesList li.nsep{padding-right:52px!important;box-sizing:border-box!important;overflow:hidden}html body #notesList li.nsep .fdots{position:absolute!important;right:8px!important;top:50%!important;transform:translateY(-50%)!important;z-index:3;background:transparent}</style><style id="v323menu">html body #lpBox{max-height:86vh!important;overflow-y:auto!important}html body #notesList li .fdots{right:8px!important}html body #notesList li.nsep{padding-right:44px!important}</style><style id="v324hide">html body [data-rord]{display:none!important}</style></body>
+</script><style id="v321menu">html body #lpBox{max-height:72vh;overflow-y:auto}html body #notesList .nsep{position:relative}html body #notesList .nsep .fdots{position:absolute;right:6px;top:50%;transform:translateY(-50%)}html body #notesList .nsep{padding-right:44px;box-sizing:border-box}</style><style id="v322sep">html body #notesList li.nsep{padding-right:52px!important;box-sizing:border-box!important;overflow:hidden}html body #notesList li.nsep .fdots{position:absolute!important;right:8px!important;top:50%!important;transform:translateY(-50%)!important;z-index:3;background:transparent}</style><style id="v323menu">html body #lpBox{max-height:86vh!important;overflow-y:auto!important}html body #notesList li .fdots{right:8px!important}html body #notesList li.nsep{padding-right:44px!important}</style><style id="v324hide">html body [data-rord]{display:none!important}</style><script>/* v326 move options everywhere */
+(function(){function item(id){return notes.filter(function(x){return x.id===id})[0]||noteFolders.filter(function(x){return x.id===id})[0]||null}
+function parentOf(o){return (o.sep||o.text!==undefined)?(o.fd||''):(o.parent||'')}
+function sibs(o){var arr=[],par=parentOf(o);
+ noteFolders.forEach(function(f){if(!f.del&&f.tab===o.tab&&(f.parent||'')===par)arr.push(f)});
+ notes.forEach(function(x){if(!x.del&&x.tab===o.tab&&(x.fd||'')===par&&(x.lock||String(x.text||'').trim()||x.sep))arr.push(x)});
+ arr.sort(function(a,b){return (a.mix||0)-(b.mix||0)});return arr}
+setInterval(function(){var box=document.getElementById('lpBox');if(!box||!box.children.length||box.querySelector('[data-mv]'))return;
+ var del=null;[].forEach.call(box.children,function(b){if(/Șterge|Sterge/.test(b.textContent))del=b});
+ [['top','⬆ Mută la început'],['up','↑ Mută sus'],['down','↓ Mută jos'],['bottom','⬇ Mută la sfârșit']].forEach(function(p){
+  var btn=document.createElement('button');btn.dataset.mv=p[0];btn.textContent=p[1];
+  if(del)box.insertBefore(btn,del);else box.appendChild(btn)})},400);
+window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-mv]');if(!b)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ var row=document.querySelector('#notesList .jv-lpon');if(!row)return;
+ var o=item(row.dataset.id||row.dataset.fid);if(!o)return;
+ var arr=sibs(o),i=arr.indexOf(o);if(i<0)return;
+ var j=b.dataset.mv==='top'?0:b.dataset.mv==='bottom'?arr.length-1:b.dataset.mv==='up'?Math.max(0,i-1):Math.min(arr.length-1,i+1);
+ arr.splice(i,1);arr.splice(j,0,o);arr.forEach(function(x,k){x.mix=k});
+ var tM=(typeof findNT==='function')&&findNT(noteTab);if(tM&&tM.sort)delete tM.sort;
+ saveNotes();if(typeof lpClose==='function')lpClose();renderNotes();
+ if(window.toast)toast('Mutat ✓')},true)})();
+</script></body>
 </html>
