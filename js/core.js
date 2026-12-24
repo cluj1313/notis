@@ -1477,7 +1477,12 @@ function xRows(q){var qs=q.split(/\s+/).filter(Boolean),R=[],lk=0,enc=0;XR=[];
  if(window.tkSearch)try{tkSearch(qs,nFold).forEach(function(r){if(xTabHid(r.tab)){lk++;return}R.push(r)})}catch(e){console.warn(e)}
  if(window.spSearch)try{spSearch(qs,nFold).forEach(function(r){if(xTabHid(r.tab)){lk++;return}R.push(r)})}catch(e){console.warn(e)}
  notes.forEach(function(n){if(n.del)return;var hid=xTabHid(n.tab)||xFdHid(n.fd);if(n.lock&&!SX.n[n.id]){enc++;return}if(hid&&xM(nHay(n),qs))lk++});
- var h='';R.forEach(function(r,i){XR.push(r);h+='<li class="nxr" data-x="'+i+'"><span class="t ux">'+xSnip(r.text,qs)+'</span><small class="nts"><span class="nstab ux">'+r.path.filter(Boolean).map(esc).join(' › ')+'</span></small></li>'});
+ /* v296 search in two steps: this drawer first, then the rest of the library */
+ var here=R.filter(function(r){return r.tab===noteTab}),other=R.filter(function(r){return r.tab!==noteTab});
+ var noteHere=notes.some(function(n){return !n.del&&n.tab===noteTab&&xM(nHay(n),qs)});
+ var h='';function xRow(r){var i=XR.length;XR.push(r);return '<li class="nxr" data-x="'+i+'"><span class="t ux">'+xSnip(r.text,qs)+'</span><small class="nts"><span class="nstab ux">'+r.path.filter(Boolean).map(esc).join(' › ')+'</span></small></li>'}
+ here.forEach(function(r){h+=xRow(r)});
+ if(other.length){h+='<li class="nxsep ux">'+esc(TR(noteHere||here.length?'În alte sertare':'Subiect negăsit aici'))+'</li>';other.forEach(function(r){h+=xRow(r)})}
  if(lk||enc)h+='<li class="nxl"><span class="nxlt">🔒 '+(lk?lk+' '+esc(TR('rezultate în notițe blocate')):esc(TR('Caută și în notițele blocate')))+'</span><button type="button" class="btn pill">'+esc(TR('🔓 Deblochează'))+'</button></li>';
  return h}
 function xTab(id){if(draftId)draftFinish();if(SX.t[id])tabOpen[id]=1;noteTab=id;nFolder='';saveNotes();nSearchClose()}
