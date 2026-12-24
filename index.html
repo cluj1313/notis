@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=564;
+window.NOTIS_SHELL=565;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3633,5 +3633,5 @@ setInterval(function(){['lpBox','lpMenu'].forEach(function(id){var m=document.ge
  m.style.setProperty('bottom','auto','important');m.style.setProperty('right','10px','important');
  m.style.setProperty('left','auto','important');m.style.setProperty('max-height','calc(100dvh - 20px)','important');
  m.style.setProperty('overflow-y','auto','important')})},250);
-</script></body>
+</script><style id="v336pin">html body #lpBox,html body #lpMenu{position:fixed!important;top:10px!important;bottom:auto!important;right:10px!important;left:auto!important;max-height:calc(100dvh - 20px)!important;overflow-y:auto!important}</style></body>
 </html>
