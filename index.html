@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=555;
+window.NOTIS_SHELL=556;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3596,5 +3596,5 @@ window.addEventListener('click',function(e){var b=e.target.closest&&e.target.clo
  var tM=(typeof findNT==='function')&&findNT(noteTab);if(tM&&tM.sort)delete tM.sort;
  saveNotes();if(typeof lpClose==='function')lpClose();renderNotes();
  if(window.toast)toast('Mutat ✓')},true)})();
-</script></body>
+</script><style id="v327scroll">html body #lpMenu{max-height:92vh!important;overflow:hidden!important}html body #lpBox{max-height:88vh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important}</style></body>
 </html>
