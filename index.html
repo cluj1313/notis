@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=531;
+window.NOTIS_SHELL=532;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3317,16 +3317,27 @@ function lang(t){var x=' '+String(t||'').toLowerCase()+' ';
  ['it-IT',[' il ',' che ',' per ',' con ',' una ',' sono ']],
  ['hu-HU',[' és ',' a ',' hogy ',' nem ',' van ']]];
  var best='ro-RO',bs=-1;L.forEach(function(p){var sc=0;p[1].forEach(function(w){sc+=x.split(w).length-1});if(sc>bs){bs=sc;best=p[0]}});return best}
-function speak(text,done){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=lang(text);u.rate=1;
- var v=speechSynthesis.getVoices().filter(function(z){return z.lang&&z.lang.indexOf(u.lang.slice(0,2))===0})[0];if(v)u.voice=v;
- u.onend=done;u.onerror=done;speechSynthesis.speak(u)}catch(_){done&&done()}}
+function speak(text,done){var lg=lang(text);
+ var chunks=String(text).match(/[^.!?\n]+[.!?]?/g)||[text];chunks=chunks.map(function(c){return c.trim()}).filter(Boolean);
+ var i=0,failed=false;
+ function next(){if(i>=chunks.length){if(done&&!failed)done();return}
+  var c=chunks[i++].slice(0,900),est=Math.max(1800,c.length*85);
+  try{if(window.NotisNative&&NotisNative.ttsSpeak){
+    var ok=NotisNative.ttsSpeak(c,'',lg,1,1,'rd'+Date.now()+'-'+i);
+    if(!ok){failed=true;if(window.toast)toast('Citirea nu a pornit — textul rămâne');return}
+    setTimeout(next,est);return}}catch(_){}
+  try{var u=new SpeechSynthesisUtterance(c);u.lang=lg;u.rate=1;
+   u.onend=next;u.onerror=function(){failed=true;if(window.toast)toast('Citirea nu a pornit — textul rămâne')};
+   speechSynthesis.speak(u)}catch(_){failed=true}}
+ next()}
 function esc2(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function render(){var v=document.getElementById('spView');if(!v)return;var o=load();
  var h='<div class="rdv"><div class="rdsep">De citit</div>'+
  '<textarea id="rdText" placeholder="Lipește aici articolul…">'+esc2(o.cur?o.cur.text:'')+'</textarea>'+
- '<div class="rdbtns"><button type="button" id="rdPaste">📋 Lipește</button>'+
- '<button type="button" id="rdPlay">▶ Ascultă</button><button type="button" id="rdStop">⏹ Oprește</button>'+
- '<button type="button" id="rdSave">⭐ Salvează</button><button type="button" id="rdClear">🗑 Curăță</button></div>';
+ '<div class="rdbtns"><button type="button" id="rdPaste" aria-label="Lipește">📋</button>'+
+ '<button type="button" id="rdPlay" aria-label="Ascultă">▶</button><button type="button" id="rdStop" aria-label="Oprește">⏹</button>'+
+ '<span style="flex:1"></span><button type="button" id="rdClear" aria-label="Curăță">🗑</button>'+
+ '<button type="button" id="rdSave">Save</button></div>';
  if(o.saved.length){h+='<div class="rdsep">Salvate</div>'+o.saved.map(function(it,i){
   return '<div class="rditem"><div class="rt">'+esc2(it.title)+'</div>'+(it.url?'<div class="ru">'+esc2(it.url)+'</div>':'')+
   '<button type="button" data-rd="play" data-i="'+i+'">▶ Ascultă</button>'+
@@ -3344,8 +3355,15 @@ function render(){var v=document.getElementById('spView');if(!v)return;var o=loa
  document.getElementById('rdPaste').onclick=function(){if(navigator.clipboard&&navigator.clipboard.readText)
   navigator.clipboard.readText().then(function(t){ta.value=t;ta.dispatchEvent(new Event('input'))}).catch(function(){ta.focus()});else ta.focus()};
  document.getElementById('rdPlay').onclick=function(){var c=grab();if(!c)return;
+  var onlyUrl=c.url&&c.text.replace(c.url,'').trim().length<20;
+  if(onlyUrl){ta.value='Se încarcă articolul…';
+   fetch('https://r.jina.ai/'+c.url).then(function(r){return r.text()}).then(function(t){
+    t=String(t||'').replace(/^Title:.*$/m,'').replace(/^URL Source:.*$/m,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').trim();
+    if(t.length<80)throw 0;ta.value=t;ta.dispatchEvent(new Event('input'));
+    speak(t,function(){var o2=load();o2.cur=null;save(o2);render()})})
+   .catch(function(){ta.value=c.text;if(window.toast)toast('Nu am putut citi linkul — lipește textul')});return}
   speak(c.text,function(){var o2=load();o2.cur=null;save(o2);render()})};
- document.getElementById('rdStop').onclick=function(){try{speechSynthesis.cancel()}catch(_){}};
+ document.getElementById('rdStop').onclick=function(){try{speechSynthesis.cancel()}catch(_){}try{if(window.NotisNative&&NotisNative.ttsStop)NotisNative.ttsStop()}catch(_){}};
  document.getElementById('rdSave').onclick=function(){var c=grab();if(!c)return;var o2=load();
   o2.saved.unshift({id:Date.now(),title:c.title,url:c.url,text:c.text});o2.cur=null;save(o2);render()};
  document.getElementById('rdClear').onclick=function(){var o2=load();o2.cur=null;save(o2);render()};
