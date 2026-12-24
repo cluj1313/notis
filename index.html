@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=558;
+window.NOTIS_SHELL=559;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3581,7 +3581,7 @@ function sibs(o){var arr=[],par=parentOf(o);
  noteFolders.forEach(function(f){if(!f.del&&f.tab===o.tab&&(f.parent||'')===par)arr.push(f)});
  notes.forEach(function(x){if(!x.del&&x.tab===o.tab&&(x.fd||'')===par&&(x.lock||String(x.text||'').trim()||x.sep))arr.push(x)});
  arr.sort(function(a,b){return (a.mix||0)-(b.mix||0)});return arr}
-setInterval(function(){var box=document.getElementById('lpBox');if(!box||!box.children.length||box.querySelector('[data-mv]'))return;
+setInterval(function(){var box=document.getElementById('lpBox');if(!box||!box.children.length||box.querySelector('[data-mv]')||box.querySelector('[data-spx]'))return;
  var del=null;[].forEach.call(box.children,function(b){if(/Șterge|Sterge/.test(b.textContent))del=b});
  [['top','⬆ Mută la început'],['up','↑ Mută sus'],['down','↓ Mută jos'],['bottom','⬇ Mută la sfârșit']].forEach(function(p){
   var btn=document.createElement('button');btn.dataset.mv=p[0];btn.textContent=p[1];
