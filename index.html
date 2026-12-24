@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=570;
+window.NOTIS_SHELL=571;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3638,5 +3638,5 @@ window.addEventListener('click',function(e){var box=document.getElementById('lpB
  if(!box||getComputedStyle(box).display==='none')return;
  if(e.target.closest&&e.target.closest('#lpBox,#lpMenu'))return;
  if(typeof lpClose==='function')lpClose()},true);
-</script><style id="v339hide">html body #lpBox{animation:lpFade .01s}html body #lpBox button{transition:none!important}</style><style id="v340dots">html body .fdots,html body .ndots,html body [class*=dots]{position:absolute!important;right:8px!important;left:auto!important}</style><style id="v341dots">html body #notesList li{position:relative}html body #notesList li .fdots{right:14px!important}html body #notesList li .fcount,html body #notesList li .fcnt{position:absolute;right:44px!important}</style></body>
+</script><style id="v339hide">html body #lpBox{animation:lpFade .01s}html body #lpBox button{transition:none!important}</style><style id="v340dots">html body .fdots,html body .ndots,html body [class*=dots]{position:absolute!important;right:8px!important;left:auto!important}</style><style id="v341dots">html body #notesList li{position:relative}html body #notesList li .fdots{right:14px!important}html body #notesList li .fcount,html body #notesList li .fcnt{position:absolute;right:44px!important}</style><style id="v342sep">html body #notesList li.nsep .fdots{right:14px!important}html body #notesList li.nsep{padding-right:48px!important}</style></body>
 </html>
