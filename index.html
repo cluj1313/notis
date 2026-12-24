@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=537;
+window.NOTIS_SHELL=538;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3263,7 +3263,7 @@ m.addEventListener('click',function(e){var b=e.target.closest('[data-pm]');if(!b
   else if(a==='chk'){fullNew();setTimeout(function(){var c=document.getElementById('nfChk');if(c)c.click()},80)}
   else if(a==='photo'){fullNew();setTimeout(function(){var c=document.getElementById('nfPhoto');if(c)c.click()},80)}
   else if(a==='sep'){sepNew()}
-  else if(a==='vnote'){fullNew();setTimeout(function(){var c=document.getElementById('nfMic');if(c)c.click()},250)}
+  else if(a==='vnote'){fullNew();setTimeout(function(){if(typeof dictStart==='function')dictStart()},350)}
   else if(a==='vtask'){var btn=document.querySelector('.tknew');
    function dictate(){var ta=document.getElementById('tkT');if(!ta)return;ta.focus();
     if(!window.__sttV){window.__sttV=1;var orig=window.__stt;
@@ -3407,5 +3407,5 @@ var tries=0;var iv=setInterval(function(){tries++;
  if(t.slice(0,half).trim()===t.slice(half).trim()&&half>3){el.value=t.slice(0,half).trim()}}
 setInterval(function(){var el=document.getElementById('nfText');
  if(el&&!el._dd){el._dd=1;el.addEventListener('input',function(){clearTimeout(el._ddt);el._ddt=setTimeout(function(){dedupe(el)},150)})}},900)})();
-</script></body>
+</script><style id="v309vc">html body #vcMenu{width:auto!important;min-width:230px!important;max-width:78vw!important}html body #vcMenu button{padding:10px 14px!important}</style></body>
 </html>
