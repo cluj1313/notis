@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=544;
+window.NOTIS_SHELL=545;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3536,5 +3536,43 @@ window.addEventListener('pointerup',function(e){if(!drag)return;
  else{var prev=arr[idx-1];o.mix=prev?(prev.mix+t.mix)/2:t.mix-1}
  var tM=(typeof findNT==='function')&&findNT(noteTab);if(tM&&tM.sort)delete tM.sort;
  saveNotes();renderNotes();if(window.toast)toast('Mutat ✓')},true)})();
+</script><script>/* v316 reorder drag via touch events, scroll locked */
+(function(){function findItem(id){return notes.filter(function(x){return x.id===id})[0]||
+ noteFolders.filter(function(x){return x.id===id})[0]||null}
+function parentOf(o){return (o.sep||o.text!==undefined)?(o.fd||''):(o.parent||'')}
+function sibs(o){var arr=[],par=parentOf(o);
+ noteFolders.forEach(function(f){if(!f.del&&f.tab===o.tab&&(f.parent||'')===par)arr.push({o:f,mix:(f.mix==null?0:f.mix)})});
+ notes.forEach(function(x){if(!x.del&&x.tab===o.tab&&(x.fd||'')===par&&(x.lock||String(x.text||'').trim()||x.sep))arr.push({o:x,mix:(x.mix==null?0:x.mix)})});
+ arr.sort(function(a,b){return a.mix-b.mix});return arr}
+var drag=null;
+function start(li,y){drag={li:li,y0:y};li.style.touchAction='none';li.style.opacity='.8';
+ li.style.position='relative';li.style.zIndex='60';li.style.background='rgba(147,197,253,.45)'}
+function move(y){if(!drag)return;drag.li.style.transform='translateY('+(y-drag.y0)+'px)'}
+function end(y){if(!drag)return;var li=drag.li;drag=null;
+ li.style.transform='';li.style.opacity='';li.style.background='';li.style.outline='';
+ var o=findItem(window.__rordDrag);window.__rordDrag=null;if(!o){renderNotes();return}
+ var rows=[].slice.call(document.querySelectorAll('#notesList li[data-id]')),target=null,after=false;
+ rows.forEach(function(r){if(r===li)return;var rect=r.getBoundingClientRect();
+  if(y>=rect.top&&y<=rect.bottom){target=r;after=y>rect.top+rect.height/2}});
+ if(!target){renderNotes();if(window.toast)toast('Lasă-l peste un rând');return}
+ var arr=sibs(o),t=null;arr.forEach(function(a){if(a.o.id===target.dataset.id)t=a});
+ if(!t||t.o===o){renderNotes();return}
+ var idx=arr.indexOf(t);
+ if(after){var nxt=arr[idx+1];o.mix=nxt?(t.mix+nxt.mix)/2:t.mix+1}
+ else{var prev=arr[idx-1];o.mix=prev?(prev.mix+t.mix)/2:t.mix-1}
+ var tM=(typeof findNT==='function')&&findNT(noteTab);if(tM&&tM.sort)delete tM.sort;
+ saveNotes();renderNotes();if(window.toast)toast('Mutat ✓')}
+['touchstart','pointerdown'].forEach(function(ev){window.addEventListener(ev,function(e){
+ if(!window.__rordDrag||drag)return;
+ var li=e.target.closest&&e.target.closest('#notesList li');
+ if(!li||li.dataset.id!==window.__rordDrag)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ start(li,e.touches?e.touches[0].clientY:e.clientY)},{capture:true,passive:false})});
+['touchmove','pointermove'].forEach(function(ev){window.addEventListener(ev,function(e){
+ if(!drag)return;e.preventDefault();e.stopPropagation();
+ move(e.touches?e.touches[0].clientY:e.clientY)},{capture:true,passive:false})});
+['touchend','pointerup','touchcancel'].forEach(function(ev){window.addEventListener(ev,function(e){
+ if(!drag)return;e.preventDefault();e.stopPropagation();
+ var y=e.changedTouches?e.changedTouches[0].clientY:e.clientY;end(y)},{capture:true,passive:false})})})();
 </script></body>
 </html>
