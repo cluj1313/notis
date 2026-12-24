@@ -1196,7 +1196,7 @@ body.ndmode #ndDone{display:grid!important}
 #notesList .nfo .fic svg{width:calc(20px * var(--fico,1));height:calc(20px * var(--fico,1))}
 #notesList .nfo .fic{overflow:visible}
 </style>
-<style id="v343final">html body #notesList li{position:relative}html body #notesList li .fdots{position:absolute!important;right:14px!important;left:auto!important;top:50%;transform:translateY(-50%)}html body #notesList li.nsep{padding-right:48px!important;box-sizing:border-box!important;overflow:hidden}html body #lpBox,html body #lpMenu{position:fixed!important;top:10px!important;bottom:auto!important;right:10px!important;left:auto!important;max-height:calc(100dvh - 20px)!important;overflow-y:auto!important}html body [data-rord]{display:none!important}</style></head>
+<style id="v343final">html body #notesList li{position:relative}html body #notesList li .fdots{position:absolute!important;right:14px!important;left:auto!important;top:50%;transform:translateY(-50%)}html body #notesList li.nsep{padding-right:48px!important;box-sizing:border-box!important;overflow:hidden}html body #lpBox,html body #lpMenu{position:fixed!important;top:10px!important;bottom:auto!important;right:10px!important;left:auto!important;max-height:calc(100dvh - 20px)!important;overflow-y:auto!important}html body [data-rord]{display:none!important}</style><style id="v345snap">html:has(#nsSnap) #nsSpl{display:none!important}</style></head>
 <body><script>/* v344 snapshot before app scripts */
 try{var _snap=localStorage.getItem('ns_snap');if(_snap){document.write('<div id="nsSnap" style="position:fixed;inset:0;z-index:9998;background:#dfe7f2;overflow:hidden;pointer-events:none">'+_snap+'</div>')}}catch(_){}
 </script>
@@ -3158,7 +3158,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=573;
+window.NOTIS_SHELL=574;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
