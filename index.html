@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=563;
+window.NOTIS_SHELL=564;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3626,5 +3626,12 @@ setInterval(function(){var m=document.getElementById('lpMenu');if(!m||getCompute
  m.style.setProperty('position','fixed','important');m.style.setProperty('top','10px','important');
  m.style.setProperty('bottom','auto','important');m.style.setProperty('right','10px','important');
  m.style.setProperty('left','auto','important');m.style.setProperty('max-height','calc(100dvh - 20px)','important')},300);
+</script><script>/* v335 pin lpBox itself */
+setInterval(function(){['lpBox','lpMenu'].forEach(function(id){var m=document.getElementById(id);
+ if(!m||getComputedStyle(m).display==='none')return;
+ m.style.setProperty('position','fixed','important');m.style.setProperty('top','10px','important');
+ m.style.setProperty('bottom','auto','important');m.style.setProperty('right','10px','important');
+ m.style.setProperty('left','auto','important');m.style.setProperty('max-height','calc(100dvh - 20px)','important');
+ m.style.setProperty('overflow-y','auto','important')})},250);
 </script></body>
 </html>
