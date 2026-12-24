@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=540;
+window.NOTIS_SHELL=541;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3250,7 +3250,7 @@ document.addEventListener('click',function(e){if(e.target.closest('#nSearchX')){
 (function(){var fab=document.getElementById('noteFab');if(!fab)return;
 var m=document.createElement('div');m.id='plusMenu';
 m.innerHTML='<div id="plusBox">'+
-[['folder','📁','Folder'],['note','📝','Notiță'],['task','☑️','Task'],['chk','✅','Checklist'],['photo','📷','Poză'],['sep','➖','Separator'],['vnote','🎙','Notiță vorbită'],['vtask','🎙','Task vorbit']]
+[['folder','📁','Folder'],['note','📝','Notiță'],['task','☑️','Task'],['sep','➖','Separator'],['vnote','🎙','Notiță vorbită'],['vtask','🎙','Task vorbit']]
 .map(function(x){return '<button type="button" data-pm="'+x[0]+'"><span class="pi">'+x[1]+'</span><span class="ux">'+x[2]+'</span></button>'}).join('')+'</div>';
 document.body.appendChild(m);
 function close(){m.classList.remove('show')}window.addEventListener('popstate',function(){if(m.classList.contains('show'))close()});
@@ -3262,7 +3262,11 @@ m.addEventListener('click',function(e){var b=e.target.closest('[data-pm]');if(!b
   else if(a==='note'){fullNew()}
   else if(a==='chk'){fullNew();setTimeout(function(){var nf=document.getElementById('noteFull');var c=document.getElementById('nfChk');if(c&&nf&&!nf.classList.contains('chk'))c.click()},250)}
   else if(a==='photo'){fullNew();setTimeout(function(){var c=document.getElementById('nfPhoto');if(c)c.click()},80)}
-  else if(a==='sep'){if(typeof sepMake==='function')sepMake('');else sepNew()}
+  else if(a==='sep'){try{var now=new Date().toISOString();
+   var n={id:(typeof ntUid==='function'?ntUid():'s'+Date.now()),text:'',sep:1,ts:now,createdAt:now,updatedAt:now,tab:noteTab};
+   var fc=(typeof fdCur==='function'?fdCur():nFolder);if(fc)n.fd=fc;
+   notes.push(n);if(typeof nPlaceNew==='function')nPlaceNew(n);saveNotes();renderNotes();
+   if(window.toast)toast('Separator adăugat')}catch(err){console.warn(err)}}
   else if(a==='vnote'){fullNew();setTimeout(function(){if(typeof dictStart==='function')dictStart()},350)}
   else if(a==='vtask'){var btn=document.querySelector('.tknew');
    function dictate(){var ta=document.getElementById('tkT');if(!ta)return;ta.focus();
@@ -3413,5 +3417,12 @@ setInterval(function(){var ta=document.getElementById('tkT');
   ta.addEventListener('input',function(){var v=ta.value;
    if(v&&v[0]!==v[0].toUpperCase()){var p=ta.selectionStart;ta.value=v[0].toUpperCase()+v.slice(1);
     try{ta.setSelectionRange(p,p)}catch(_){}}})}},700);
+</script><script>/* v312 short tap on separator edits its text; long press drag stays */
+document.addEventListener('click',function(e){var li=e.target.closest&&e.target.closest('#notesList .nsep');
+ if(!li||e.target.closest('.fdots'))return;
+ var n=(typeof notes!=='undefined')&&notes.filter(function(x){return x.id===li.dataset.id})[0];if(!n)return;
+ e.preventDefault();e.stopPropagation();
+ var v=prompt('Text separator',n.text||'');if(v===null)return;
+ n.text=String(v).trim().slice(0,80);n.updatedAt=new Date().toISOString();saveNotes();renderNotes()},true);
 </script></body>
 </html>
