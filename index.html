@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=600;
+window.NOTIS_SHELL=601;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3689,5 +3689,17 @@ document.addEventListener('click',function(e){
 setInterval(function(){document.querySelectorAll('#almPanel [data-alm]').forEach(function(r){
  if(r.querySelector('[data-almdel]'))return;var n=r.getAttribute('data-alm');
  r.insertAdjacentHTML('beforeend',' <span data-almoff="'+n+'" style="float:right;padding:0 6px">⏸</span><span data-almdel="'+n+'" style="float:right;padding:0 6px">🗑</span>')})},600);
+</script><script>/* v372 restore alarms from backup */
+setInterval(function(){var sp=document.getElementById('spView');if(!sp||document.getElementById('almRestore'))return;
+ if(!/Azi/.test(sp.textContent))return;
+ var b=document.createElement('button');b.id='almRestore';b.textContent='↩ Recuperează alarmele din backup';
+ b.style.cssText='margin:8px;padding:10px 14px;border-radius:999px;font-weight:300';
+ b.onclick=function(){try{var bak=localStorage.getItem('ns_tk_bak');if(!bak){b.textContent='Nu există backup de taskuri';return}
+  var cur=JSON.parse(localStorage.getItem('ns_tk')||'{}');var old=JSON.parse(bak);
+  var map={};(old.list||[]).forEach(function(t){map[t.id]=t});
+  var n=0;(cur.list||[]).forEach(function(t){var o=map[t.id];if(o&&!t.d&&o.d){t.d=o.d;t.s=o.s;t.al=o.al;t.ald=o.ald;n++}});
+  localStorage.setItem('ns_tk',JSON.stringify(cur));b.textContent='Recuperate: '+n+' alarme ✓';
+  setTimeout(function(){location.reload()},1200)}catch(e){b.textContent='Eroare: '+e}};
+ sp.prepend(b)},800);
 </script></body>
 </html>
