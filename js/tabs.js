@@ -7,7 +7,7 @@ window.notisWaOpen=function(text,phone){var body=String(text||''),p=String(phone
  function mark(){gone=true}document.addEventListener('visibilitychange',mark);window.addEventListener('pagehide',mark);
  try{location.href=app}catch(_){}
  setTimeout(function(){document.removeEventListener('visibilitychange',mark);window.removeEventListener('pagehide',mark);if(gone||document.hidden)return;try{location.href=web}catch(_){}},700)};
-var NOTIS_TIER='Free',NOTIS_WEB_REL='v374';
+var NOTIS_TIER='Free',NOTIS_WEB_REL='v375';
 var URG_ICONS=['⚡','⚠️','📯','❗','‼️','🚨','🚀','🧨','📢','📣','🪙','⏰','💣','🔴','⭕','❌','🚫','♨️','☣️','☢️'];
 window.ntFixCur=function(){var t=findNT(noteTab);if(t&&!t.off)return;var v=noteTabs.filter(function(x){return !x.off})[0];if(v){noteTab=v.id;LS.set('ns_notetab',noteTab)}};
 window.urgPre=function(n){if(!n||n.del)return '';var t=findNT(n.tab);if(!isUrgTab(t))return '';return '<span class="upre" aria-hidden="true">'+esc(LS.get('ns_urgico','🚨'))+'</span> '};
