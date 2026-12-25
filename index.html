@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=599;
+window.NOTIS_SHELL=600;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3677,5 +3677,17 @@ document.addEventListener('click',function(e){if(e.target.id!=='almClock')return
  d.style.cssText='margin:8px;padding:10px;border-radius:14px;background:rgba(255,214,165,.4);font-weight:300;font-size:14px';
  d.innerHTML=items.map(function(i){return '<div data-alm="'+i.n.replace(/"/g,'')+'" style="cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 0;border-top:1px solid rgba(0,0,0,.08)">'+(i.a?'⏰':'○')+' '+i.w+' · '+i.n+'</div>'}).join('')||'Nicio alarmă.';
  sp.prepend(d)},true);
+</script><script>/* v371 alarm edit/delete */
+document.addEventListener('click',function(e){
+ var del=e.target.closest('[data-almdel]');var off=e.target.closest('[data-almoff]');
+ if(!del&&!off)return;e.stopPropagation();
+ var name=(del||off).getAttribute(del?'data-almdel':'data-almoff');
+ try{var tk=JSON.parse(localStorage.getItem('ns_tk')||'{}');
+ (tk.list||[]).forEach(function(t){if(t.t===name){if(del){t.al=0;t.ald=null;t.d='';t.s=''}else{t.al=0;t.ald=null}}});
+ localStorage.setItem('ns_tk',JSON.stringify(tk));location.reload()}catch(_){}
+},true);
+setInterval(function(){document.querySelectorAll('#almPanel [data-alm]').forEach(function(r){
+ if(r.querySelector('[data-almdel]'))return;var n=r.getAttribute('data-alm');
+ r.insertAdjacentHTML('beforeend',' <span data-almoff="'+n+'" style="float:right;padding:0 6px">⏸</span><span data-almdel="'+n+'" style="float:right;padding:0 6px">🗑</span>')})},600);
 </script></body>
 </html>
