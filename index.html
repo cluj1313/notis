@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=589;
+window.NOTIS_SHELL=590;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3634,8 +3634,13 @@ setInterval(function(){var sp=document.getElementById('spView');if(!sp||document
    (tk.list||[]).forEach(function(t){if(t.d||t.s)items.push({n:t.t,w:(t.d||'')+' '+(t.s||''),a:!!(t.al||t.ald)})})}catch(_){}
   var d=document.createElement('div');d.id='almPanel';
   d.style.cssText='margin:8px;padding:10px;border-radius:14px;background:rgba(255,214,165,.35);font-weight:300;font-size:14px';
-  d.innerHTML=items.length?items.map(function(i){return '<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 0;border-top:1px solid rgba(0,0,0,.08)">'+(i.a?'⏰':'○')+' '+i.w+' · '+i.n+'</div>'}).join(''):'Nicio alarmă.';
+  d.innerHTML=items.length?items.map(function(i){return '<div data-alm="'+i.n.replace(/"/g,'')+'" style="cursor:pointer;"white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 0;border-top:1px solid rgba(0,0,0,.08)">'+(i.a?'⏰':'○')+' '+i.w+' · '+i.n+'</div>'}).join(''):'Nicio alarmă.';
   sp.prepend(d)};
  sp.style.position='relative';sp.appendChild(b)},800);
+</script><script>/* v361 alarm click goes to task */
+document.addEventListener('click',function(e){var r=e.target.closest('[data-alm]');if(!r)return;
+ var name=r.getAttribute('data-alm');var rows=[].slice.call(document.querySelectorAll('#spView li,#notesList li'));
+ var hit=rows.filter(function(x){return x.textContent.indexOf(name)>-1&&!x.closest('#almPanel')})[0];
+ if(hit){hit.scrollIntoView({block:'center'});hit.style.outline='3px solid #f59e0b';setTimeout(function(){hit.style.outline=''},2500)}});
 </script></body>
 </html>
