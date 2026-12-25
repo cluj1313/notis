@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=587;
+window.NOTIS_SHELL=588;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3624,5 +3624,14 @@ setInterval(function(){var sp=document.getElementById('spView');if(!sp||document
  d.style.cssText='margin:10px;padding:12px;border-radius:16px;background:rgba(255,214,165,.35);font-weight:300';
  d.innerHTML='<div style="font-size:1.2em">⏰ Alarme active · '+items.length+'</div>'+(items.length?items.map(function(i){return '<div style="padding:6px 0;border-top:1px solid rgba(0,0,0,.08)">'+i.n+' <span style="opacity:.7">'+i.w+'</span></div>'}).join(''):'<div>Nicio alarmă activă găsită.</div>');
  sp.prepend(d)},800);
+</script><script>/* v359 De citit visible test */
+setInterval(function(){var sp=document.getElementById('spView');if(!sp||document.getElementById('rdTest'))return;
+ if(!/De citit|Salvate/.test(sp.textContent))return;
+ var b=document.createElement('button');b.id='rdTest';b.textContent='🔊 Test citire';
+ b.style.cssText='margin:10px;padding:12px 18px;border-radius:999px;font-weight:300;font-size:1.1em';
+ b.onclick=function(){var has=!!(window.NotisNative&&NotisNative.ttsSpeak);
+  b.textContent='🔊 Test: '+(has?'voce nativă găsită':'FĂRĂ voce nativă');
+  if(has)try{NotisNative.ttsSpeak('Test. Citirea funcționează.','','ro',1,1,'rdtest')}catch(e){b.textContent='Eroare: '+e}};
+ sp.prepend(b)},800);
 </script></body>
 </html>
