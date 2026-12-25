@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=590;
+window.NOTIS_SHELL=591;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3628,7 +3628,7 @@ setInterval(function(){var sp=document.getElementById('spView');if(!sp||document
 setInterval(function(){var sp=document.getElementById('spView');if(!sp||document.getElementById('almClock'))return;
  if(!/Azi/.test(sp.textContent))return;
  var b=document.createElement('button');b.id='almClock';b.textContent='⏰';
- b.style.cssText='position:absolute;top:6px;right:10px;font-size:22px;background:none;border:none;z-index:5';
+ b.style.cssText='position:absolute;top:6px;right:110px;font-size:22px;background:none;border:none;z-index:5';
  b.onclick=function(){var old=document.getElementById('almPanel');if(old){old.remove();return}
   var items=[];try{var tk=JSON.parse(localStorage.getItem('ns_tk')||'{}');
    (tk.list||[]).forEach(function(t){if(t.d||t.s)items.push({n:t.t,w:(t.d||'')+' '+(t.s||''),a:!!(t.al||t.ald)})})}catch(_){}
@@ -3641,6 +3641,10 @@ setInterval(function(){var sp=document.getElementById('spView');if(!sp||document
 document.addEventListener('click',function(e){var r=e.target.closest('[data-alm]');if(!r)return;
  var name=r.getAttribute('data-alm');var rows=[].slice.call(document.querySelectorAll('#spView li,#notesList li'));
  var hit=rows.filter(function(x){return x.textContent.indexOf(name)>-1&&!x.closest('#almPanel')})[0];
- if(hit){hit.scrollIntoView({block:'center'});hit.style.outline='3px solid #f59e0b';setTimeout(function(){hit.style.outline=''},2500)}});
+ if(hit){hit.scrollIntoView({block:'center'});hit.click();hit.style.outline='3px solid #f59e0b';setTimeout(function(){hit.style.outline=''},2500)}});
+</script><script>/* v362 stop always works */
+document.addEventListener('click',function(e){if(/⏹/.test(e.target.textContent||'')){
+ try{window.NotisNative&&NotisNative.ttsStop&&NotisNative.ttsStop()}catch(_){}
+ try{speechSynthesis.cancel()}catch(_){}}},true);
 </script></body>
 </html>
