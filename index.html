@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=601;
+window.NOTIS_SHELL=602;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3701,5 +3701,11 @@ setInterval(function(){var sp=document.getElementById('spView');if(!sp||document
   localStorage.setItem('ns_tk',JSON.stringify(cur));b.textContent='Recuperate: '+n+' alarme ✓';
   setTimeout(function(){location.reload()},1200)}catch(e){b.textContent='Eroare: '+e}};
  sp.prepend(b)},800);
+</script><script>/* v373 confirm delete + backup on hide */
+document.addEventListener('click',function(e){
+ if(e.target.closest('[data-almdel]')&&!confirm('Ștergi data și ora acestei alarme?')){e.stopImmediatePropagation();e.preventDefault()}
+},true);
+document.addEventListener('visibilitychange',function(){if(document.hidden){try{
+ var cur=localStorage.getItem('ns_tk');if(cur)localStorage.setItem('ns_tk_bak',cur)}catch(_){}}});
 </script></body>
 </html>
