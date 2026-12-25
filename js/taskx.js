@@ -28,7 +28,7 @@ function key(x){if(!x.d&&!x.s)return '~';return(x.d||today())+'T'+(x.s||'99:99')
 function ttl(x){return String((x&&x.t)||'').split('\n')[0]}
 function tmore(x){var a=String((x&&x.t)||'').split('\n');a.shift();var r=a.join('\n').replace(/\s+$/,'');return r.replace(/^\n+/,'')}
 function dmy(d){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?m[3]+'/'+m[2]+'/'+m[1]:''}
-function line(x){var a=[];if(x.d)a.push(dmy(x.d));if(x.s||x.e)a.push((x.s||'…')+(x.e?' – '+x.e:''));var n=rpN(x);if(n)a.push((x.rp.u==='d'?(n===1?TR('1 zi'):TR('X zile').replace('X',n)):(n===1?TR('1 oră'):TR('X ore').replace('X',n))));var ns=x.sub.length;if(ns)a.push(x.sub.filter(function(s){return s.done}).length+'/'+ns);return a.join(' · ')}
+function line(x){var a=[];if(x.d)a.push(dmy(x.d));if(x.s||x.e)a.push((x.s||'…')+(x.e?' – '+x.e:''));var n=rpN(x);if(n)a.push((x.rp.u==='d'?(n===1?TR('1 zi'):TR('X zile').replace('X',n)):''));return a.join(' · ')}
 function find(id){for(var i=0;i<TK.list.length;i++)if(TK.list[i].id===id)return TK.list[i];return null}
 function subOf(t,sid){for(var i=0;i<t.sub.length;i++)if(t.sub[i].id===sid)return t.sub[i];return null}
 var IC={ph:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="M21 16l-5-5-8 8"/></svg>',
