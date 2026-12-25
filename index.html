@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=595;
+window.NOTIS_SHELL=596;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3658,5 +3658,14 @@ setInterval(function(){var c=document.getElementById('almClock');
 </script><script>/* v366 make room for clock */
 setInterval(function(){document.querySelectorAll('#spView button').forEach(function(b){
  if(/Sortare/.test(b.textContent))b.style.marginRight='44px'})},600);
+</script><script>/* v367 clock recreate */
+setInterval(function(){var sp=document.getElementById('spView');if(!sp)return;
+ var sb=[].slice.call(sp.querySelectorAll('button')).filter(function(x){return /Sortare/.test(x.textContent)})[0];
+ if(!sb)return;sb.style.marginRight='44px';
+ var c=document.getElementById('almClock');
+ if(!c){c=document.createElement('button');c.id='almClock';c.textContent='⏰';
+  c.onclick=function(){var old=document.getElementById('almClock2');if(old)old.click()};
+  sp.appendChild(c)}
+ c.style.cssText='position:absolute;top:2px;right:4px;font-size:24px;background:none;border:none;z-index:99'},600);
 </script></body>
 </html>
