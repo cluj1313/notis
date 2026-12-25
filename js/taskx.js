@@ -90,7 +90,7 @@ function tkColorBar(x){tkColorBar.cur=function(){return {a:'',b:''}};var lbl=doc
 /* dialogs */
 function X(){return window.__medX}
 function edTask(t){var isNew=!t,x=t||{t:'',d:'',s:'',e:''},rp=rpN(x)?x.rp:null,rn=rp?rp.n:1,ru=rp?rp.u:'h';
- var body='<div class="field"><label class="ux">'+esc(TR('Sarcină'))+'</label><textarea id="tkT" class="tkta" rows="2" maxlength="2000">'+esc(x.t)+'</textarea></div>'+
+ var body='<div class="field"><textarea id="tkT" placeholder="✎ Scrie sarcina" class="tkta" rows="2" maxlength="2000">'+esc(x.t)+'</textarea></div>'+
   '<div class="field"><label class="ux">'+esc('')+'</label><input type="date" id="tkD" value="'+esc(x.d||(isNew?today():''))+'"></div>'+
   '<div class="al2"><div class="field"><label class="ux">'+esc(TR('Început'))+'</label><input type="time" id="tkS" value="'+esc(x.s)+'"></div><div class="field"><label class="ux">'+esc(TR('Durată'))+'</label><div class="tkrep"><input type="number" id="tkRN" min="1" max="365" inputmode="numeric" value="'+rn+'"'+(ru?'':' disabled')+'><select id="tkRU"><option value="h"'+(ru==='h'?' selected':'')+'>'+esc(TR('Ore'))+'</option><option value="d"'+(ru==='d'?' selected':'')+'>'+esc(TR('Zile'))+'</option><option value=""'+(!ru?' selected':'')+'>'+esc(TR('Unică'))+'</option></select></div></div></div>'+alBox('tkA',x);
  var b=X().dOpen(TR(isNew?'Sarcină nouă':'Editează sarcina'),body,function(){var v=$('tkT').value.replace(/\r\n?/g,'\n').replace(/[ \t]+$/gm,'').replace(/^\s*\n/,'').replace(/\s+$/,'');if(!v.trim()){$('tkT').focus();return false}
