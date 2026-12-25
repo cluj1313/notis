@@ -1073,7 +1073,7 @@ html[data-font] body,html[data-font] button,html[data-font] input,html[data-font
 .crm .crsec{border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0;background:var(--card)}
 .crm .crrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(var(--lnR),.16);cursor:pointer}.crm .crrow:last-child{border-bottom:0}
 .crm .crrow>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.crm .crsw{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sc);margin-right:8px;vertical-align:middle}
+.crm .crsw{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sc);margin-right:2px;float:right;vertical-align:middle}
 .crm .crr2{display:flex;gap:8px;margin:6px 0}.crm .crr2 input{flex:1;min-width:0;font-size:16px}
 .crm .crcol{display:flex;width:100%;align-items:center;gap:8px;background:none;border:0;color:var(--cyan);font:inherit;font-weight:500;text-transform:uppercase;letter-spacing:.6px;font-size:15px;padding:4px 0;cursor:pointer}.crm .crcol .sparr{margin-left:auto}
 .crm .crf{display:flex;flex-direction:column;gap:2px;margin:6px 0}.crm .crf span{color:var(--mut);font-size:14.5px}.crm .crf input{font-size:16px;width:100%}
@@ -2681,7 +2681,7 @@ html.jv-notes #nHistBar{
 #dsgn .dsh::after{width:14px!important;height:14px!important;opacity:.55!important}
 #modal .secb .field>label,#aboutBox .abh,#bkGrp .ssec{font-size:13px!important;font-weight:300!important}
 #secAbout{justify-content:flex-start!important}
-#secAbout .abver{margin-left:auto;margin-right:8px;font-size:12px;font-weight:300;letter-spacing:0;opacity:.72;text-transform:none}
+#secAbout .abver{margin-left:auto;margin-right:2px;float:right;font-size:12px;font-weight:300;letter-spacing:0;opacity:.72;text-transform:none}
 #modal #secAbout::after{margin-left:0!important}
 #notesPg.sptab #spView,#notesPg.pwtab #spView{padding-bottom:0!important;margin-bottom:0!important;flex:1 1 auto;display:flex;flex-direction:column}
 #notesPg.sptab #spView>.ngwrap{display:block}
@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=592;
+window.NOTIS_SHELL=593;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3628,7 +3628,7 @@ setInterval(function(){var sp=document.getElementById('spView');if(!sp||document
 setInterval(function(){var sp=document.getElementById('spView');if(!sp||document.getElementById('almClock'))return;
  if(!/Azi/.test(sp.textContent))return;
  var b=document.createElement('button');b.id='almClock';b.textContent='⏰';
- b.style.cssText='font-size:22px;background:none;border:none;margin-right:8px;vertical-align:middle';
+ b.style.cssText='font-size:22px;background:none;border:none;margin-right:2px;float:right;vertical-align:middle';
  b.onclick=function(){var old=document.getElementById('almPanel');if(old){old.remove();return}
   var items=[];try{var tk=JSON.parse(localStorage.getItem('ns_tk')||'{}');
    (tk.list||[]).forEach(function(t){if(t.d||t.s)items.push({n:t.t,w:(t.d||'')+' '+(t.s||''),a:!!(t.al||t.ald)})})}catch(_){}
