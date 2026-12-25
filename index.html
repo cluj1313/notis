@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=594;
+window.NOTIS_SHELL=595;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3653,7 +3653,10 @@ document.addEventListener('click',function(e){if(/⏹/.test(e.target.textContent
  try{speechSynthesis.cancel()}catch(_){}}},true);
 </script><script>/* v365 clock far right, hide De citit */
 setInterval(function(){var c=document.getElementById('almClock');
- if(c){c.style.cssText='position:absolute;top:2px;right:4px;font-size:22px;background:none;border:none;z-index:6'}
+ if(c){c.style.cssText='position:absolute;top:2px;right:4px;z-index:99;font-size:22px;background:none;border:none;z-index:6'}
  document.querySelectorAll('.ntab').forEach(function(t){if(/De citit/.test(t.textContent))t.style.display='none'})},600);
+</script><script>/* v366 make room for clock */
+setInterval(function(){document.querySelectorAll('#spView button').forEach(function(b){
+ if(/Sortare/.test(b.textContent))b.style.marginRight='44px'})},600);
 </script></body>
 </html>
