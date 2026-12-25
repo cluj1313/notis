@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=591;
+window.NOTIS_SHELL=592;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3628,7 +3628,7 @@ setInterval(function(){var sp=document.getElementById('spView');if(!sp||document
 setInterval(function(){var sp=document.getElementById('spView');if(!sp||document.getElementById('almClock'))return;
  if(!/Azi/.test(sp.textContent))return;
  var b=document.createElement('button');b.id='almClock';b.textContent='⏰';
- b.style.cssText='position:absolute;top:6px;right:110px;font-size:22px;background:none;border:none;z-index:5';
+ b.style.cssText='font-size:22px;background:none;border:none;margin-right:8px;vertical-align:middle';
  b.onclick=function(){var old=document.getElementById('almPanel');if(old){old.remove();return}
   var items=[];try{var tk=JSON.parse(localStorage.getItem('ns_tk')||'{}');
    (tk.list||[]).forEach(function(t){if(t.d||t.s)items.push({n:t.t,w:(t.d||'')+' '+(t.s||''),a:!!(t.al||t.ald)})})}catch(_){}
@@ -3636,7 +3636,7 @@ setInterval(function(){var sp=document.getElementById('spView');if(!sp||document
   d.style.cssText='margin:8px;padding:10px;border-radius:14px;background:rgba(255,214,165,.35);font-weight:300;font-size:14px';
   d.innerHTML=items.length?items.map(function(i){return '<div data-alm="'+i.n.replace(/"/g,'')+'" style="cursor:pointer;"white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 0;border-top:1px solid rgba(0,0,0,.08)">'+(i.a?'⏰':'○')+' '+i.w+' · '+i.n+'</div>'}).join(''):'Nicio alarmă.';
   sp.prepend(d)};
- sp.style.position='relative';sp.appendChild(b)},800);
+ var sb=[].slice.call(sp.querySelectorAll('button')).filter(function(x){return /Sortare/.test(x.textContent)})[0];if(sb)sb.parentNode.insertBefore(b,sb);else sp.appendChild(b)},800);
 </script><script>/* v361 alarm click goes to task */
 document.addEventListener('click',function(e){var r=e.target.closest('[data-alm]');if(!r)return;
  var name=r.getAttribute('data-alm');var rows=[].slice.call(document.querySelectorAll('#spView li,#notesList li'));
@@ -3644,6 +3644,11 @@ document.addEventListener('click',function(e){var r=e.target.closest('[data-alm]
  if(hit){hit.scrollIntoView({block:'center'});hit.click();hit.style.outline='3px solid #f59e0b';setTimeout(function(){hit.style.outline=''},2500)}});
 </script><script>/* v362 stop always works */
 document.addEventListener('click',function(e){if(/⏹/.test(e.target.textContent||'')){
+ try{window.NotisNative&&NotisNative.ttsStop&&NotisNative.ttsStop()}catch(_){}
+ try{speechSynthesis.cancel()}catch(_){}}},true);
+</script><script>/* v363 hard stop */
+window.__rdStop=0;
+document.addEventListener('click',function(e){if(/⏹/.test(e.target.textContent||'')){window.__rdStop=Date.now();
  try{window.NotisNative&&NotisNative.ttsStop&&NotisNative.ttsStop()}catch(_){}
  try{speechSynthesis.cancel()}catch(_){}}},true);
 </script></body>
