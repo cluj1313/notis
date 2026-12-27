@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=705;
+window.NOTIS_SHELL=706;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3715,6 +3715,13 @@ html:root[data-theme=prem] body #lpBox,html:root[data-theme=light] body #lpBox,h
 html:root[data-theme=prem] body #lpBox button,html:root[data-theme=light] body #lpBox button,html:root[data-theme=tus] body #lpBox button,html:root[data-theme=pap] body #lpBox button,html:root[data-theme=cleo] body #lpBox button,html:root[data-theme=salon] body #lpBox button,html:root[data-theme=prem] body #lpBox .lph,html:root[data-theme=light] body #lpBox .lph{color:#1a2744!important}
 html:root[data-theme=prem] body #lpBox .dng,html:root[data-theme=light] body #lpBox .dng,html:root[data-theme=tus] body #lpBox .dng,html:root[data-theme=pap] body #lpBox .dng,html:root[data-theme=cleo] body #lpBox .dng,html:root[data-theme=salon] body #lpBox .dng{color:#c24141!important}
 html:root[data-theme=prem] body #noteFull::after{background:rgba(244,247,251,.96)!important;border-top:1px solid rgba(70,110,150,.28)!important}
+html body #noteFull .nfhist > .btn.pill.hist:not(#nfMic){height:40px!important;min-height:40px!important;max-height:40px!important}
+html body #noteFull .nfhist > .btn.pill.hist:not(#nfMic) svg,
+html body #noteFull .nfhist > #nfPhoto svg,
+html body #noteFull .nfhist > #nfChkIns svg,
+html body #noteFull .nfhist > #nfColor svg{height:22px!important;max-height:22px!important;width:auto!important}
+html body #noteFull .nfhist #nfMic{font-size:22px!important}
+html body #noteFull .nfhist #nfMic svg{width:22px!important;height:22px!important}
 </style>
 <script>/* v468 Premium theme: glass buttons, 4-digit PIN */
 (function(){
