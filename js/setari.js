@@ -143,10 +143,6 @@
   var bio=$('bioOn'),hold=document.createElement('div');hold.id='bioHold';hold.hidden=true;if(bio)hold.appendChild(bio);card.appendChild(hold);var fb=$('fBio');if(fb)fb.remove();
   var app=document.createElement('div');app.className='sec';app.id='secApp';app.textContent=TR('Aplicație');
   var appB=document.createElement('div');appB.id='appBox';[font,$('fAddPos'),nrp].forEach(function(el){if(el)appB.appendChild(el)});
-  var hbF=document.createElement('div');hbF.className='field';hbF.id='fHideBrand';hbF.innerHTML='<label style="display:flex;align-items:center;justify-content:space-between;gap:12px"><span>'+esc(TR('Ascunde NOTIS din rândul de sus'))+'</span><input type="checkbox" id="hideBrandSw" style="width:26px;height:26px;accent-color:#2f6fb2"></label>';
-  function hbApply(){document.body.classList.toggle('hidebrand',!!LS.get('ns_hidebrand',0));var s=$('hideBrandSw');if(s)s.checked=!!LS.get('ns_hidebrand',0)}
-  if($('dsgn'))$('dsgn').appendChild(hbF);hbApply();
-  hbF.addEventListener('change',function(e){LS.set('ns_hidebrand',e.target.checked?1:0);hbApply()});
   var aspect=$('dsgn')&&$('dsgn').previousElementSibling;if(aspect&&aspect.classList.contains('sec')){aspect.id='secAspect';aspect.textContent=TR('Aspect')}
   var uSec=document.createElement('div');uSec.className='sec';uSec.id='secUnlock';uSec.textContent=TR('Deblocare');
   var uBox=document.createElement('div');uBox.id='unlockBox';
@@ -183,14 +179,14 @@
   var sc=document.createElement('div');sc.className='sec';sc.id='secScreen';sc.textContent=TR('Protecție ecran');var scB=document.createElement('div');if(ssv)scB.appendChild(ssv);
   var ab=document.createElement('div');ab.className='sec';ab.id='secAbout';ab.textContent=TR('Despre');var abB=document.createElement('div');abB.id='aboutBox';
   function into(nodes){nodes.forEach(function(n){abB.appendChild(n)})}
-  if(cum){var demo=document.createElement('div');demo.className='setbox';demo.id='demoBox';bCum.forEach(function(n){if(n===cum){n.classList.remove('sec');n.classList.add('abh')}demo.appendChild(n)});abB.appendChild(demo)}
+  var dm=document.createElement('div');dm.className='sec';dm.id='secDemo';dm.textContent='MOD DEMO';var dmB=document.createElement('div');dmB.id='demoWrap';if(cum){var demo=document.createElement('div');demo.className='setbox';demo.id='demoBox';bCum.forEach(function(n){if(n===cum){n.classList.remove('sec');n.classList.add('abh')}demo.appendChild(n)});dmB.appendChild(demo)}
   var sh=document.createElement('div');sh.className='sec';sh.id='secShare';sh.textContent=TR('Share');var shB=document.createElement('div');shB.id='shareBox';
   ['shRowN','shBoxN','shRowJ','shBoxJ'].forEach(function(id){var n=$(id);if(n){n.classList.remove('sec');shB.appendChild(n)}});
   if($('fInstall'))abB.appendChild($('fInstall'));if($('secMsg'))abB.appendChild($('secMsg'));if($('ccBox'))abB.appendChild($('ccBox'));
   if(priv){var pb=document.createElement('div');pb.className='setbox';bPriv.forEach(function(n){if(n===priv){n.classList.remove('sec');n.classList.add('abh')}pb.appendChild(n)});abB.appendChild(pb)}
   if($('sVer'))abB.appendChild($('sVer'));if($('sVerUp'))abB.appendChild($('sVerUp'));
   [].forEach.call(abB.querySelectorAll('.sec'),function(s){s.classList.remove('sec')});
-  put([app,appB]);put(bAspect);put(bTabs);put(bLimba);put(bVoce);put(bAlarm);put([uSec,uBox]);put(bBackup);put(bWidget);put([sc,scB]);put([sh,shB]);put([ab,abB]);
+  put([app,appB]);put(bAspect);put(bTabs);put(bLimba);put(bVoce);put(bAlarm);put([uSec,uBox]);put(bBackup);put(bWidget);put([sc,scB]);put([sh,shB]);put([ab,abB]);put([dm,dmB]);
   var ns=card.querySelector('.nsx');if(ns)anchor.parentNode.insertBefore(ns,anchor);
   try{localStorage.removeItem('nt_secopen')}catch(_){}
   paintU();
