@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=651;
+window.NOTIS_SHELL=652;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3690,5 +3690,5 @@ setInterval(function(){document.querySelectorAll('#spView *').forEach(function(e
 setInterval(function(){document.querySelectorAll('#spView *').forEach(function(e){
  if(e.children.length===0&&/1 oră|0\/1/.test(e.textContent))
  e.textContent=e.textContent.replace(/\s*·\s*(1 oră|0\/1)/g,'')})},500);
-</script><style id="v419tabs">html body #noteTabs.allopen .ntab{font-size:18px!important;padding:4px 10px!important}</style><style id="v420tabs">html body #noteTabs.allopen{gap:3px!important}html body #noteTabs.allopen .ntab{border-radius:8px!important;padding:4px 8px!important}</style><style id="v421tabs">html body #noteTabs.allopen{gap:2px!important}html body #noteTabs.allopen .ntab{font-size:15px!important;padding:2px 7px!important;border-radius:999px!important;line-height:1.25!important}</style><style id="v422tabs">html body #noteTabs.allopen .ntab{font-size:14px!important;padding:1px 6px!important}</style></body>
+</script><style id="v419tabs">html body #noteTabs.allopen .ntab{font-size:18px!important;padding:4px 10px!important}</style><style id="v420tabs">html body #noteTabs.allopen{gap:3px!important}html body #noteTabs.allopen .ntab{border-radius:8px!important;padding:4px 8px!important}</style><style id="v421tabs">html body #noteTabs.allopen{gap:2px!important}html body #noteTabs.allopen .ntab{font-size:15px!important;padding:2px 7px!important;border-radius:999px!important;line-height:1.25!important}</style><style id="v422tabs">html body #noteTabs.allopen .ntab{font-size:14px!important;padding:1px 6px!important}</style><style id="v423tabs">html body #noteTabs.allopen .ntab{font-size:15px!important}</style></body>
 </html>
