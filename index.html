@@ -3157,7 +3157,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=714;
+window.NOTIS_SHELL=715;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3731,10 +3731,11 @@ html body #noteFull .nfhist > .btn.pill.hist:not(#nfMic) svg path:not(.iin){stro
 html body #noteFull .nfhist #nfChkIns svg path.iin{fill:none!important;stroke:#111!important;stroke-width:0.9px!important}
 html body #noteFull .nfhist #nfColor svg circle{fill:#111!important;stroke:none!important}
 html body #noteFull .nfhist #nfMic{font-size:28px!important;filter:url(#paleInk) url(#icoRim)!important}
-html:root[data-theme] body #noteFull .nfhist .nfhistpill,html:root:not([data-theme]) body #noteFull .nfhist .nfhistpill{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:0 0 auto!important;height:34px!important;min-height:34px!important;max-height:34px!important;min-width:72px!important;background:#14171c!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:0 2px 8px rgba(0,0,0,.28)!important;z-index:3}
-html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfUndo.btn,html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfRedo.btn{opacity:1!important;color:#fff!important;background:transparent!important}
-html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfUndo.btn:disabled,html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfRedo.btn:disabled{opacity:.72!important}
-html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfUndo.btn svg,html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfRedo.btn svg,html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfUndo.btn svg *,html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfRedo.btn svg *{stroke:#fff!important;stroke-width:1.7px!important;fill:none!important;opacity:1!important}
+html:root[data-theme] body #noteFull .nfhist .nfhistpill,html:root:not([data-theme]) body #noteFull .nfhist .nfhistpill{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:0 0 auto!important;align-items:center!important;height:38px!important;min-height:38px!important;max-height:38px!important;min-width:0!important;padding:0 4px!important;border-radius:999px!important;background:#14171c!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 10px 22px rgba(0,0,0,.65),0 3px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28)!important;z-index:3}
+html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfUndo.btn,html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfRedo.btn{opacity:.95!important;color:#fff!important;background:transparent!important;width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;min-height:32px!important;max-height:32px!important;flex:0 0 32px!important;border:0!important;border-radius:999px!important;box-shadow:none!important}
+html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfUndo.btn:disabled,html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfRedo.btn:disabled{opacity:.9!important}
+html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfUndo.btn svg,html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfRedo.btn svg{width:22px!important;height:22px!important}
+html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfUndo.btn svg,html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfRedo.btn svg,html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfUndo.btn svg *,html:root[data-theme] body #noteFull .nfhist .nfhistpill #nfRedo.btn svg *{stroke:#fff!important;stroke-width:1px!important;fill:none!important;opacity:1!important}
 </style>
 <script>/* v468 Premium theme: glass buttons, 4-digit PIN */
 (function(){
