@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=656;
+window.NOTIS_SHELL=657;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3651,22 +3651,9 @@ window.__rdStop=0;
 document.addEventListener('click',function(e){if(/⏹/.test(e.target.textContent||'')){window.__rdStop=Date.now();
  try{window.NotisNative&&NotisNative.ttsStop&&NotisNative.ttsStop()}catch(_){}
  try{speechSynthesis.cancel()}catch(_){}}},true);
-</script><script>/* v365 clock far right, hide De citit */
-setInterval(function(){var c=document.getElementById('almClock');
- if(c){c.style.cssText='position:absolute;top:2px;right:4px;z-index:99;font-size:22px;background:none;border:none;z-index:6'}
- document.querySelectorAll('.ntab').forEach(function(t){if(/De citit/.test(t.textContent))t.style.display='none'})},600);
 </script><script>/* v366 make room for clock */
 setInterval(function(){document.querySelectorAll('#spView button').forEach(function(b){
  if(/Sortare/.test(b.textContent))b.style.marginRight='44px'})},600);
-</script><script>/* v367 clock recreate */
-setInterval(function(){var sp=document.getElementById('spView');if(!sp)return;
- var sb=[].slice.call(sp.querySelectorAll('button')).filter(function(x){return /Sortare/.test(x.textContent)})[0];
- if(!sb)return;sb.style.marginRight='44px';
- var c=document.getElementById('almClock');
- if(!c){c=document.createElement('button');c.id='almClock';c.textContent='⏰';
-  c.onclick=function(){var old=document.getElementById('almClock2');if(old)old.click()};
-  sp.appendChild(c)}
- c.style.cssText='position:absolute;top:112px;right:4px;font-size:24px;background:none;border:none;z-index:99'},600);
 </script><script>/* v370 clock works */
 document.addEventListener('click',function(e){if(e.target.id!=='almClock')return;
  var sp=document.getElementById('spView');var old=document.getElementById('almPanel');
@@ -3690,5 +3677,5 @@ setInterval(function(){document.querySelectorAll('#spView *').forEach(function(e
 setInterval(function(){document.querySelectorAll('#spView *').forEach(function(e){
  if(e.children.length===0&&/1 oră|0\/1/.test(e.textContent))
  e.textContent=e.textContent.replace(/\s*·\s*(1 oră|0\/1)/g,'')})},500);
-</script><style id="v419tabs">html body #noteTabs.allopen .ntab{font-size:18px!important;padding:4px 10px!important}</style><style id="v420tabs">html body #noteTabs.allopen{gap:3px!important}html body #noteTabs.allopen .ntab{border-radius:8px!important;padding:4px 8px!important}</style><style id="v421tabs">html body #noteTabs.allopen{gap:2px!important}html body #noteTabs.allopen .ntab{font-size:15px!important;padding:2px 7px!important;border-radius:999px!important;line-height:1.25!important}</style><style id="v422tabs">html body #noteTabs.allopen .ntab{font-size:14px!important;padding:1px 6px!important}</style><style id="v423tabs">html body #noteTabs.allopen .ntab{font-size:15px!important}</style><style id="v424tabs">html body #noteTabs.allopen .ntab{font-size:16px!important}</style><script>/* update toast */(function(){try{var v=window.NOTIS_SHELL,k='ns_shell_seen',o=localStorage.getItem(k);if(o&&+o!==v){var d=document.createElement('div');d.innerHTML='UPDATE EFECTUAT<br>v. '+v;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#123;color:#fff;padding:12px 20px;border-radius:999px;z-index:2147483647;font-size:17px';document.body.appendChild(d);setTimeout(function(){d.remove()},4000)}localStorage.setItem(k,v)}catch(e){}})()</script><style id="v426tabs">html body #noteTabs.allopen .ntab{font-size:17px!important}</style><style id="v427tabs">html body #noteTabs.allopen .ntab{font-size:18px!important}</style><script>/* v427 clock fixed in Sortare row */setInterval(function(){var sp=document.getElementById('spView'),c=document.getElementById('almClock');if(!sp||!c)return;var sb=[].slice.call(sp.querySelectorAll('button')).filter(function(x){return /Sortare/.test(x.textContent)})[0];if(!sb)return;sb.style.marginRight='4px';c.style.cssText='position:static!important;font-size:24px;background:none;border:none;vertical-align:middle';if(c.nextSibling!==sb)sb.parentNode.insertBefore(c,sb)},500)</script></body>
+</script><style id="v419tabs">html body #noteTabs.allopen .ntab{font-size:18px!important;padding:4px 10px!important}</style><style id="v420tabs">html body #noteTabs.allopen{gap:3px!important}html body #noteTabs.allopen .ntab{border-radius:8px!important;padding:4px 8px!important}</style><style id="v421tabs">html body #noteTabs.allopen{gap:2px!important}html body #noteTabs.allopen .ntab{font-size:15px!important;padding:2px 7px!important;border-radius:999px!important;line-height:1.25!important}</style><style id="v422tabs">html body #noteTabs.allopen .ntab{font-size:14px!important;padding:1px 6px!important}</style><style id="v423tabs">html body #noteTabs.allopen .ntab{font-size:15px!important}</style><style id="v424tabs">html body #noteTabs.allopen .ntab{font-size:16px!important}</style><script>/* update toast */(function(){try{var v=window.NOTIS_SHELL,k='ns_shell_seen',o=localStorage.getItem(k);if(o&&+o!==v){var d=document.createElement('div');d.innerHTML='UPDATE EFECTUAT<br>v. '+v;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#123;color:#fff;padding:12px 20px;border-radius:999px;z-index:2147483647;font-size:17px';document.body.appendChild(d);setTimeout(function(){d.remove()},4000)}localStorage.setItem(k,v)}catch(e){}})()</script><style id="v426tabs">html body #noteTabs.allopen .ntab{font-size:17px!important}</style><style id="v427tabs">html body #noteTabs.allopen .ntab{font-size:18px!important}</style><script>/* v427 clock fixed in Sortare row */setInterval(function(){var sp=document.getElementById('spView'),c=document.getElementById('almClock');if(!sp||!c)return;var sb=[].slice.call(sp.querySelectorAll('button')).filter(function(x){return /Sortare/.test(x.textContent)})[0];if(!sb)return;sb.style.marginRight='4px';c.style.cssText='position:static!important;font-size:24px;background:none;border:none;vertical-align:middle';if(c.nextSibling!==sb)sb.parentNode.insertBefore(c,sb)},500)</script><style id="v428tabs">html body #noteTabs.allopen{gap:1px!important}html body #noteTabs.allopen .ntab{padding:1px 5px!important}</style></body>
 </html>
