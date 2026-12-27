@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=703;
+window.NOTIS_SHELL=704;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3711,6 +3711,9 @@ html body #notesList li.note.nsep .sept{width:auto!important;max-width:100%!impo
 html body #notesList li.note.nsep .fdots{position:absolute!important;right:2px!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;z-index:2}
 html body .spsep{padding-right:34px!important;box-sizing:border-box!important}
 html body .spsep .sept{margin-right:0!important}
+html:root[data-theme=prem] body #lpBox,html:root[data-theme=light] body #lpBox,html:root[data-theme=tus] body #lpBox,html:root[data-theme=pap] body #lpBox,html:root[data-theme=cleo] body #lpBox,html:root[data-theme=salon] body #lpBox{background:#f4f7fb!important;color:#1a2744!important;border:1px solid rgba(70,110,150,.28)!important;box-shadow:0 12px 28px rgba(20,40,70,.18)!important}
+html:root[data-theme=prem] body #lpBox button,html:root[data-theme=light] body #lpBox button,html:root[data-theme=tus] body #lpBox button,html:root[data-theme=pap] body #lpBox button,html:root[data-theme=cleo] body #lpBox button,html:root[data-theme=salon] body #lpBox button,html:root[data-theme=prem] body #lpBox .lph,html:root[data-theme=light] body #lpBox .lph{color:#1a2744!important}
+html:root[data-theme=prem] body #lpBox .dng,html:root[data-theme=light] body #lpBox .dng,html:root[data-theme=tus] body #lpBox .dng,html:root[data-theme=pap] body #lpBox .dng,html:root[data-theme=cleo] body #lpBox .dng,html:root[data-theme=salon] body #lpBox .dng{color:#c24141!important}
 </style>
 <script>/* v468 Premium theme: glass buttons, 4-digit PIN */
 (function(){
