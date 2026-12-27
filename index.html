@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=701;
+window.NOTIS_SHELL=702;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3702,7 +3702,11 @@ html body #notesPg .ntop .hb svg,html body #noteFull .ntop .hb svg{width:22px!im
 html body #notesPg .ntop .hb svg .iin,html body #noteFull .ntop .hb svg .iin{fill:#6eb3e0!important;stroke:#111!important;stroke-width:1.05px!important}
 html body #notesPg .ntop .hb svg path:not(.iin),html body #noteFull .ntop .hb svg path:not(.iin){fill:none!important;stroke:#3d7eae!important;stroke-width:1.6px!important}
 </style>
-<script>/* v468 Premium theme: glass buttons, 4-digit PIN */
+<style id="v473on">
+html body #noteTabs .ntab.on,html body .pwcats .ntab.on{background:#d3e6f8!important;color:#0c3d78!important;border:2px solid #1565c0!important;box-shadow:inset 0 1px 0 #fff,0 2px 7px rgba(21,101,192,.28)!important}
+html body #notesList .ncount{margin-right:0!important;font-size:13px!important;font-weight:300!important}
+html body #notesList .nrail{gap:3px!important}
+</style>
 (function(){
  var PIN='7042';
  function ok(){try{return localStorage.getItem('ns_prem')==='1'}catch(_){return false}}
