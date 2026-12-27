@@ -3156,7 +3156,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=702;
+window.NOTIS_SHELL=703;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
@@ -3706,6 +3706,11 @@ html body #notesPg .ntop .hb svg path:not(.iin),html body #noteFull .ntop .hb sv
 html body #noteTabs .ntab.on,html body .pwcats .ntab.on{background:#d3e6f8!important;color:#0c3d78!important;border:2px solid #1565c0!important;box-shadow:inset 0 1px 0 #fff,0 2px 7px rgba(21,101,192,.28)!important}
 html body #notesList .ncount{margin-right:0!important;font-size:13px!important;font-weight:300!important}
 html body #notesList .nrail{gap:3px!important}
+html body #notesList li.note.nsep{padding-right:38px!important;box-sizing:border-box!important}
+html body #notesList li.note.nsep .sept{width:auto!important;max-width:100%!important}
+html body #notesList li.note.nsep .fdots{position:absolute!important;right:2px!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;z-index:2}
+html body .spsep{padding-right:34px!important;box-sizing:border-box!important}
+html body .spsep .sept{margin-right:0!important}
 </style>
 <script>/* v468 Premium theme: glass buttons, 4-digit PIN */
 (function(){
