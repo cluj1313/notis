@@ -2578,7 +2578,7 @@ nH.cur=nSnap();nHistBtns();
 function nsReal(){return notes.filter(function(n){return n.lock||n.ph||(n.text||'').trim()||(n.title||'').trim()||(n.items||[]).some(function(x){return (x.text||'').trim()})}).length}
 /* v88: Setări → Distribuie aplicația (same order as note Share: native/WhatsApp → share sheet → wa.me → clipboard) */
 /* Modul Share proprietar v1: valabilitatea doar dupa cod proprietar (apasare lunga) */
-window.__ownerShare=function(){return sessionStorage.getItem('ns_owner')==='1'};
+window.__ownerShare=function(){return sessionStorage.getItem('ns_owner')==='1'||(window.pwOpen&&pwOpen())};
 (function(){var el=$('sShareApp'),t=null;function hash(x){var h=0;for(var i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))>>>0;return ''+h}
 function unlock(){var saved=localStorage.getItem('ns_owner_hash');var code=prompt(saved?'Cod proprietar':'Seteaza codul de proprietar');if(!code)return;if(!saved){localStorage.setItem('ns_owner_hash',hash(code));sessionStorage.setItem('ns_owner','1');toast('Share cu valabilitate deblocat')}else if(hash(code)===saved){sessionStorage.setItem('ns_owner','1');toast('Share cu valabilitate deblocat')}else toast('Cod gresit')}
 el.addEventListener('pointerdown',function(){t=setTimeout(unlock,700)});['pointerup','pointerleave','pointercancel'].forEach(function(ev){el.addEventListener(ev,function(){clearTimeout(t)})})})();
