@@ -2580,6 +2580,9 @@ function nsReal(){return notes.filter(function(n){return n.lock||n.ph||(n.text||
 /* Modul Cod Premium v1 */
 (function(){function chk(x){var h=0;for(var i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))>>>0;return h.toString(36).toUpperCase().slice(0,4)}
 window.__redeemCode=function(code){code=String(code||'').trim().toUpperCase();var m=code.match(/^NOTIS-([A-Z0-9]+)-(1|2|3|6|12)L-([A-Z0-9]{4})$/);if(!m)return false;var base='NOTIS-'+m[1]+'-'+m[2]+'L';if(chk(base)!==m[3])return false;var months=parseInt(m[2],10);localStorage.setItem('ns_premium_until',''+(Date.now()+months*30*864e5));toast('Premium activ '+months+' luni');return true}})();
+/* Demo EN traduceri lipsa */
+(function(){if(typeof NL!=='undefined'&&NL==='en'){var M={'Ceasul de alarme':'Alarm clock','Editorul de sarcină':'Task editor','Taburi compacte':'Compact tabs','Mută sus / jos':'Move up / down','Căutare în două trepte':'Two-step search','Notiță și sarcină vorbită':'Spoken note and task'};
+setInterval(function(){document.querySelectorAll('li,.nrow').forEach(function(e){for(var k in M)if(e.textContent.indexOf(k)>=0)e.innerHTML=e.innerHTML.replace(k,M[k])})},800)}})();
 /* Magazine amprenta optionala */
 window.magFree=function(){try{return localStorage.getItem('ns_magfree')==='1'}catch(_){return false}};
 /* handleAppBack pentru Android (sugestie ChatGPT) */
@@ -2600,7 +2603,7 @@ var st=document.createElement('style');st.textContent='#tkT{min-height:130px!imp
 (function(){var y0=null;addEventListener('touchstart',function(e){if(scrollY<=0)y0=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',function(e){if(y0==null)return;var dy=e.changedTouches[0].clientY-y0;y0=null;if(dy>110&&scrollY<=0){try{toast('Verific update...')}catch(_){}if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){});setTimeout(function(){location.reload()},900)}},{passive:true})})();
 /* Versiune jos, doar proprietar */
-(function(){try{if(!localStorage.getItem('ns_crsec'))return;var d=document.createElement('div');d.textContent='V. 766';d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;font-size:12px;opacity:.45;pointer-events:none';document.body.appendChild(d)}catch(_){}})();
+(function(){try{if(!localStorage.getItem('ns_crsec'))return;var d=document.createElement('div');d.textContent='V. 767';d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;font-size:12px;opacity:.45;pointer-events:none';document.body.appendChild(d)}catch(_){}})();
 /* Sfaturi checkbox pe acelasi rand */
 (function(){var st=document.createElement('style');st.textContent='#fSsv label{display:flex;align-items:center;gap:10px}';document.head.appendChild(st)})();
 /* Modul Protecție ecran v1: temporizator inactivitate */
