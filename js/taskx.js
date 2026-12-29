@@ -99,7 +99,7 @@ function edTask(t){var isNew=!t,x=t||{t:'',d:'',s:'',e:''},rp=rpN(x)?x.rp:null,r
  alWire('tkA','tkS');tkRepWire();tkColorBar(x);taGrow($('tkT'));setTimeout(function(){try{if(isNew)$('tkT').focus()}catch(_){}},40);return b}
 function tkRepWire(){var n=$('tkRN'),u=$('tkRU');if(!n||!u)return;function s(){var on=u.value==='h'||u.value==='d';n.disabled=!on;if(on&&!(+n.value>=1))n.value='1'}u.addEventListener('change',s)}
 /* auto-growing textarea; Enter = new line (stopPropagation so no dialog-level handler can treat it as submit) */
-function taGrow(ta){if(!ta)return;var f=function(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight+2,Math.round(innerHeight*.4))+'px'};
+function taGrow(ta){if(!ta)return;var f=function(){ta.style.height='auto';ta.style.height=Math.max(120,Math.min(ta.scrollHeight+2,Math.round(innerHeight*.4)))+'px'};
  ta.addEventListener('input',f);ta.addEventListener('keydown',function(e){if(e.key==='Enter')e.stopPropagation()});ta.addEventListener('beforeinput',function(e){e.stopPropagation()});requestAnimationFrame(f)}
 (function(){var st=document.createElement('style');st.textContent='.tkta{width:100%;box-sizing:border-box;resize:none;overflow-y:auto;min-height:2.6em;line-height:1.35;font:inherit;font-weight:300}.tkx{white-space:pre-line;font-size:13px;font-weight:300;opacity:.72;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}.tki:not(.tkopen)>.tksb,.tki:not(.tkopen) .tkx{display:none}.tkv.tkrdon{touch-action:none}';document.head.appendChild(st)})();
 function edSub(t,s){var isNew=!s;X().dOpen(TR(isNew?'Subsarcină nouă':'Editează subsarcina'),'<div class="field"><label class="ux">'+esc(TR('Subsarcină'))+'</label><input id="tkU" maxlength="200" value="'+esc(s?s.t:'')+'"></div>',
