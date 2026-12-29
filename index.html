@@ -19,7 +19,7 @@ var BOOTBG={color:'#06111f',dark:'#000000',light:'#f3f5f8',vip:'#efede9',jad:'#0
 function nspJ(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 var th=nspJ('ns_theme','color')||'color',bg=nspJ('ns_bg','lup'),col=nspJ('ns_bgcol',''),c=(th&&th!=='color')?(BOOTBG[th]||BOOTBG.color):((bg==='color'&&/^#[0-9a-fA-F]{6}$/.test(col||''))?col:BOOTBG.color);
 var n=parseInt(String(c).slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255,L=(0.2126*r+0.7152*g+0.0722*b)/255,R=document.documentElement;
-R.style.setProperty('--bootbg',c);R.setAttribute('data-bootlum',L>.62?'light':'dark');
+R.style.setProperty('--bootbg',c);R.style.background=c;document.addEventListener('DOMContentLoaded',function(){document.body.style.background=c});R.setAttribute('data-bootlum',L>.62?'light':'dark');
 var tm=document.querySelector('meta[name=theme-color]');if(tm)tm.setAttribute('content',c);
 }catch(e){}
 </script>
@@ -3169,7 +3169,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=739;
+window.NOTIS_SHELL=740;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}
