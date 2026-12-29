@@ -2577,7 +2577,12 @@ nH.cur=nSnap();nHistBtns();
 /* ---------- notes present? (demo offer) ---------- */
 function nsReal(){return notes.filter(function(n){return n.lock||n.ph||(n.text||'').trim()||(n.title||'').trim()||(n.items||[]).some(function(x){return (x.text||'').trim()})}).length}
 /* v88: Setări → Distribuie aplicația (same order as note Share: native/WhatsApp → share sheet → wa.me → clipboard) */
-$('sShareApp').onclick=function(){ /* v214: pick share validity via window.dOpen (plati dialog) */
+/* Modul Share proprietar v1: valabilitatea doar dupa cod proprietar (apasare lunga) */
+window.__ownerShare=function(){return sessionStorage.getItem('ns_owner')==='1'};
+(function(){var el=$('sShareApp'),t=null;function hash(x){var h=0;for(var i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))>>>0;return ''+h}
+function unlock(){var saved=localStorage.getItem('ns_owner_hash');var code=prompt(saved?'Cod proprietar':'Seteaza codul de proprietar');if(!code)return;if(!saved){localStorage.setItem('ns_owner_hash',hash(code));sessionStorage.setItem('ns_owner','1');toast('Share cu valabilitate deblocat')}else if(hash(code)===saved){sessionStorage.setItem('ns_owner','1');toast('Share cu valabilitate deblocat')}else toast('Cod gresit')}
+el.addEventListener('pointerdown',function(){t=setTimeout(unlock,700)});['pointerup','pointerleave','pointercancel'].forEach(function(ev){el.addEventListener(ev,function(){clearTimeout(t)})})})();
+$('sShareApp').onclick=function(){if(!window.__ownerShare()){var U='https://cluj1313.github.io/notis/apk/',all=TR('Notis – notițe, liste și memento-uri')+'\n'+U;try{if(window.NotisNative&&NotisNative.shareText){NotisNative.shareText(all,'Notis');return}}catch(_){}if(navigator.share){navigator.share({title:'Notis',text:all}).catch(function(){});return}try{navigator.clipboard.writeText(all);toast(TR('Link copiat'))}catch(_){}return}
  var opts=[[1,TR('1 lună')],[2,TR('2 luni')],[3,TR('3 luni')],[6,TR('6 luni')],[12,TR('1 an')]];
  var body='<div class="field"><label>'+esc(TR('Valabilitate pentru destinatar'))+'</label><div class="pwseg" id="invSeg">'+opts.map(function(o,i){return '<button type="button" class="'+(i===2?'on':'')+'" data-m="'+o[0]+'">'+esc(o[1])+'</button>'}).join('')+'</div><p class="hint">'+esc(TR('După expirare, notițele rămân pe telefon; se pot citi și exporta. Nu se șterge nimic.'))+'</p></div>';
  var _d=window.dOpen||(window.__medX&&window.__medX.dOpen);if(!_d){toast(TR('Deschide din nou Setările'));return}
