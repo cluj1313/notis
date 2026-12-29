@@ -2585,7 +2585,7 @@ window.__redeemCode=function(code){code=String(code||'').trim().toUpperCase();va
 (function(){var st=document.createElement('style');st.textContent='#mcal .mcd.msPast{outline:2px solid #ef4444!important}#mcal .mcd.mt{background:#4ade80!important;color:#06130a!important;outline:2px solid #4ade80!important}';document.head.appendChild(st);
 new MutationObserver(function(){var t=new Date(),tk=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');document.querySelectorAll('#mcal .mcd.ms').forEach(function(b){if(b.dataset.k&&b.dataset.k<tk)b.classList.add('msPast')})}).observe(document.documentElement,{childList:true,subtree:true})})();
 /* Back inchide editorul, text task 4 randuri */
-(function(){history.pushState({nt:1},'');addEventListener('popstate',function(){var m=document.querySelector('#modal.show,.modal.show');if(m){m.classList.remove('show');history.pushState({nt:1},'')}});
+(function(){history.pushState({nt:1},'');addEventListener('popstate',function(){var m=document.querySelector('#modal.show,.modal.show,#alModal.show,#mcal');if(m){m.classList.remove('show');history.pushState({nt:1},'')}});
 var st=document.createElement('style');st.textContent='#tkT{min-height:130px!important;height:130px!important}';document.head.appendChild(st)})();
 /* Calendar fundal opac, sageti vizibile */
 (function(){var st=document.createElement('style');st.textContent='.calPop,.datePop,.tkCal{background:#fff!important;color:#102a44!important;opacity:1!important}.calPop button,.datePop button{color:#102a44!important;font-size:22px!important}';document.head.appendChild(st)})();
@@ -2595,7 +2595,7 @@ var st=document.createElement('style');st.textContent='#tkT{min-height:130px!imp
 (function(){var y0=null;addEventListener('touchstart',function(e){if(scrollY<=0)y0=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',function(e){if(y0==null)return;var dy=e.changedTouches[0].clientY-y0;y0=null;if(dy>110&&scrollY<=0){try{toast('Verific update...')}catch(_){}if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){});setTimeout(function(){location.reload()},900)}},{passive:true})})();
 /* Versiune jos, doar proprietar */
-(function(){try{if(!localStorage.getItem('ns_crsec'))return;var d=document.createElement('div');d.textContent='V. 761';d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;font-size:12px;opacity:.45;pointer-events:none';document.body.appendChild(d)}catch(_){}})();
+(function(){try{if(!localStorage.getItem('ns_crsec'))return;var d=document.createElement('div');d.textContent='V. 762';d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;font-size:12px;opacity:.45;pointer-events:none';document.body.appendChild(d)}catch(_){}})();
 /* Sfaturi checkbox pe acelasi rand */
 (function(){var st=document.createElement('style');st.textContent='#fSsv label{display:flex;align-items:center;gap:10px}';document.head.appendChild(st)})();
 /* Modul Protecție ecran v1: temporizator inactivitate */
