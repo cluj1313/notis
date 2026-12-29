@@ -2589,7 +2589,7 @@ window.__redeemCode=function(code){code=String(code||'').trim().toUpperCase();va
 (function(){var y0=null;addEventListener('touchstart',function(e){if(scrollY<=0)y0=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',function(e){if(y0==null)return;var dy=e.changedTouches[0].clientY-y0;y0=null;if(dy>110&&scrollY<=0){try{toast('Verific update...')}catch(_){}if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){});setTimeout(function(){location.reload()},900)}},{passive:true})})();
 /* Versiune jos, doar proprietar */
-(function(){try{if(!localStorage.getItem('ns_crsec'))return;var d=document.createElement('div');d.textContent='V. 753';d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;font-size:12px;opacity:.45;pointer-events:none';document.body.appendChild(d)}catch(_){}})();
+(function(){try{if(!localStorage.getItem('ns_crsec'))return;var d=document.createElement('div');d.textContent='V. 754';d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;font-size:12px;opacity:.45;pointer-events:none';document.body.appendChild(d)}catch(_){}})();
 /* Sfaturi checkbox pe acelasi rand */
 (function(){var st=document.createElement('style');st.textContent='#fSsv label{display:flex;align-items:center;gap:10px}';document.head.appendChild(st)})();
 /* Modul Protecție ecran v1: temporizator inactivitate */
