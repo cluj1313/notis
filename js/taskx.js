@@ -28,7 +28,7 @@ function key(x){if(!x.d&&!x.s)return '~';return(x.d||today())+'T'+(x.s||'99:99')
 function ttl(x){return String((x&&x.t)||'').split('\n')[0]}
 function tmore(x){var a=String((x&&x.t)||'').split('\n');a.shift();var r=a.join('\n').replace(/\s+$/,'');return r.replace(/^\n+/,'')}
 function dmy(d){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?m[3]+'/'+m[2]+'/'+m[1]:''}
-function line(x){var a=[];if(x.d)a.push(dmy(x.d));if(x.s||x.e)a.push((x.s||'…')+(x.e?' – '+x.e:''));var n=rpN(x);if(n)a.push((x.rp.u==='d'?(n===1?TR('1 zi'):TR('X zile').replace('X',n)):(n===1?TR('1 oră'):TR('X ore').replace('X',n))));var ns=x.sub.length;if(ns)a.push(x.sub.filter(function(s){return s.done}).length+'/'+ns);return a.join(' · ')}
+function line(x){var a=[];if(x.d)a.push(dmy(x.d));if(x.s||x.e)a.push((x.s||'…')+(x.e?' – '+x.e:''));var n=rpN(x);if(n)a.push((x.rp.u==='d'?(n===1?TR('1 zi'):TR('X zile').replace('X',n)):''));return a.join(' · ')}
 function find(id){for(var i=0;i<TK.list.length;i++)if(TK.list[i].id===id)return TK.list[i];return null}
 function subOf(t,sid){for(var i=0;i<t.sub.length;i++)if(t.sub[i].id===sid)return t.sub[i];return null}
 var IC={ph:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="M21 16l-5-5-8 8"/></svg>',
@@ -52,12 +52,23 @@ function cmpManual(a,b){var oa=a.ord!=null,ob=b.ord!=null;if(oa&&ob&&a.ord!==b.o
 function cmpOf(m){return m==='alpha'?cmpAlpha:m==='manual'?cmpManual:cmpAlarm}
 function tkOpenVis(mode){mode=mode||tsort();var u=TK.list.filter(function(x){return x.tab===noteTab&&!x.done}).sort(cmpOf(mode));if(mode==='manual')return u;var top=[],mid=[],bot=[];u.forEach(function(x){if(x.edge==='top')top.push(x);else if(x.edge==='bot')bot.push(x);else mid.push(x)});top.sort(function(a,b){return (b.ts||0)-(a.ts||0)});bot.sort(function(a,b){return (a.ts||0)-(b.ts||0)});return top.concat(mid,bot)}
 function tkStampNew(o){var tab=o.tab;if(tsort()==='manual'){var open=TK.list.filter(function(x){return x.tab===tab&&!x.done});if(open.some(function(x){return x.ord==null})){var has=open.filter(function(x){return x.ord!=null}).map(function(x){return x.ord}),n=has.length?Math.max.apply(null,has)+1:0;open.filter(function(x){return x.ord==null}).sort(cmpAlarm).forEach(function(x){x.ord=n++})}}var ords=TK.list.filter(function(x){return x.tab===tab&&!x.done&&x.ord!=null}).map(function(x){return x.ord}),top=typeof addAtTop==='function'&&addAtTop();o.edge=top?'top':'bot';o.ord=ords.length?(top?Math.min.apply(null,ords)-1:Math.max.apply(null,ords)+1):0}
-window.tkRender=function(){var tab=noteTab,mode=tsort(),L=TK.list.filter(function(x){return x.tab===tab}),u=tkOpenVis(mode),d=L.filter(function(x){return x.done}).sort(function(a,b){return(b.dt||0)-(a.dt||0)});
+window.tkRender=function(){var tab=noteTab,mode=tsort(),td=today(),L=TK.list.filter(function(x){return x.tab===tab}),d=L.filter(function(x){return x.done}).sort(function(a,b){return(b.dt||0)-(a.dt||0)});
+ /* v285 AZI briefing: two zones only. AZI = overdue (red, first, creation/manual order) + today + undated; URMEAZA = future by date. Tasks from every task tab are gathered here; nothing is moved. */
+ var all=TK.list.filter(function(x){return !x.done&&typeof findNT==='function'&&findNT(x.tab)&&findNT(x.tab).kind==='task'});
+ function dayOf(x){return x.d||td}
+ var over=all.filter(function(x){return dayOf(x)<td}),now=all.filter(function(x){return dayOf(x)===td}),fut=all.filter(function(x){return dayOf(x)>td});
+ over.sort(mode==='manual'?cmpManual:function(a,b){return (a.ts||0)-(b.ts||0)});
+ now.sort(mode==='manual'?cmpManual:cmpAlarm);fut.sort(cmpAlarm);
  var h='<div class="tkv'+(mode==='manual'?' tkman':'')+'"><div class="tkhd"><button type="button" class="btn pill tknew" data-ta="new">+ <span class="ux">'+esc(TR('Sarcină nouă'))+'</span></button><button type="button" class="btn pill tksort" data-ta="sort" aria-label="'+esc(TR('Sortare'))+'">'+esc(TR('Sortare'))+'</button></div>';
- if(!L.length)h+='<div class="tkemp ux">'+esc(TR('Nicio sarcină încă. Adaugă una cu ora de început.'))+'</div>';
- function one(x){var s=ord(x.sub),hx=tkHex(x.color),c2=tkHex(x.c2),bg=tkBg(hx,c2),cls='tki'+(hx?' tkbg':'')+(x.done?' done':''),st=hx?' style="--tkc:'+bg+';--tki:'+tkInk(c2&&c2.toLowerCase()!==hx.toLowerCase()?tkMix(hx,c2):hx)+'"':'';return '<div class="'+cls+'" data-id="'+esc(x.id)+'"'+st+'>'+row(x,0)+chips(x.ph,x.id)+(x.sub.length?'<div class="tksb">'+s.u.concat(s.d).map(function(q){return '<div class="tksi'+(q.done?' done':'')+'" data-sid="'+esc(q.id)+'">'+row(q,1)+chips(q.ph,x.id,q.id)+'</div>'}).join('')+'</div>':'')+'</div>'}
- function grp(A){return A.map(function(x,i){var o=one(x);return i<A.length-1?o.replace('class="tki','class="tki tkl'):o}).join('')}
- h+=grp(u);if(d.length)h+='<div class="tksep ux">'+esc(TR('Finalizate'))+' ('+d.length+')</div>'+grp(d);return h+'</div>'};
+ if(!all.length&&!d.length)h+='<div class="tkemp ux">'+esc(TR('Nicio sarcină încă. Adaugă una cu ora de început.'))+'</div>';
+ function one(x,late){var s=ord(x.sub),hx=tkHex(x.color),c2=tkHex(x.c2),bg=tkBg(hx,c2),cls='tki'+(hx?' tkbg':'')+(x.done?' done':'')+(late?' tklate':''),st=hx?' style="--tkc:'+bg+';--tki:'+tkInk(c2&&c2.toLowerCase()!==hx.toLowerCase()?tkMix(hx,c2):hx)+'"':'';
+  var src=x.tab!==tab&&typeof findNT==='function'&&findNT(x.tab)?'<div class="tksrc ux">'+esc(findNT(x.tab).name)+'</div>':'';
+  return '<div class="'+cls+'" data-id="'+esc(x.id)+'"'+st+'>'+row(x,0)+src+chips(x.ph,x.id)+(x.sub.length?'<div class="tksb">'+s.u.concat(s.d).map(function(q){return '<div class="tksi'+(q.done?' done':'')+'" data-sid="'+esc(q.id)+'">'+row(q,1)+chips(q.ph,x.id,q.id)+'</div>'}).join('')+'</div>':'')+'</div>'}
+ function grp(A,late){return A.map(function(x,i){var o=one(x,late);return i<A.length-1?o.replace('class="tki','class="tki tkl'):o}).join('')}
+ if(over.length)h+='<div class="tkzone zlate"><div class="tksep tkazi ux">'+esc(TR('Azi'))+' · <span class="tklate-n">'+over.length+' '+esc(TR('restante'))+'</span></div>'+grp(over,1)+'</div>';
+ if(now.length)h+='<div class="tkzone ztoday">'+(over.length?'':'<div class="tksep tkazi ux">'+esc(TR('Azi'))+'</div>')+grp(now,0)+'</div>';
+ if(fut.length)h+='<div class="tkzone zfut"><div class="tksep tkfut ux">'+esc(TR('Urmează'))+'</div>'+grp(fut,0)+'</div>';
+ if(d.length)h+='<div class="tksep ux">'+esc(TR('Finalizate'))+' ('+d.length+')</div>'+grp(d,0);return h+'</div>'};
 /* v210: global search over task text (all lines) and subtasks */
 window.tkSearch=function(qs,fold){var R=[],M=function(t){var f=fold(t);return qs.every(function(w){return f.indexOf(w)>=0})},nm=function(id){var t=findNT(id);return t?t.name:''};
  (TK&&TK.list||[]).forEach(function(x){if(!x||!findNT(x.tab))return;if(M(x.t||''))R.push({path:[nm(x.tab)],text:String(x.t||''),tab:x.tab,tk:x.id});
@@ -79,9 +90,9 @@ function tkColorBar(x){tkColorBar.cur=function(){return {a:'',b:''}};var lbl=doc
 /* dialogs */
 function X(){return window.__medX}
 function edTask(t){var isNew=!t,x=t||{t:'',d:'',s:'',e:''},rp=rpN(x)?x.rp:null,rn=rp?rp.n:1,ru=rp?rp.u:'h';
- var body='<div class="field"><label class="ux">'+esc(TR('Sarcină'))+'</label><textarea id="tkT" class="tkta" rows="4" maxlength="2000">'+esc(x.t)+'</textarea></div>'+
-  '<div class="field"><label class="ux">'+esc(TR('Data'))+'</label><input type="date" id="tkD" value="'+esc(x.d||(isNew?today():''))+'"></div>'+
-  '<div class="al2"><div class="field"><label class="ux">'+esc(TR('Început'))+'</label><input type="time" id="tkS" value="'+esc(x.s)+'"></div><div class="field"><label class="ux">'+esc(TR('Repetă'))+'</label><div class="tkrep"><input type="number" id="tkRN" min="1" max="365" inputmode="numeric" value="'+rn+'"'+(ru?'':' disabled')+'><select id="tkRU"><option value="h"'+(ru==='h'?' selected':'')+'>'+esc(TR('Ore'))+'</option><option value="d"'+(ru==='d'?' selected':'')+'>'+esc(TR('Zile'))+'</option><option value=""'+(!ru?' selected':'')+'>'+esc(TR('Unică'))+'</option></select></div></div></div>'+alBox('tkA',x);
+ var body='<div class="field"><textarea id="tkT" placeholder="✎ Scrie sarcina" class="tkta" rows="4" maxlength="2000">'+esc(x.t)+'</textarea></div>'+
+  '<div class="field"><label class="ux">'+esc('')+'</label><input type="date" id="tkD" value="'+esc(x.d||(isNew?today():''))+'"></div>'+
+  '<div class="al2"><div class="field"><label class="ux">'+esc(TR('Început'))+'</label><input type="time" id="tkS" value="'+esc(x.s)+'"></div><div class="field"><label class="ux">'+esc(TR('Durată'))+'</label><div class="tkrep"><input type="number" id="tkRN" min="1" max="365" inputmode="numeric" value="'+rn+'"'+(ru?'':' disabled')+'><select id="tkRU"><option value="h"'+(ru==='h'?' selected':'')+'>'+esc(TR('Ore'))+'</option><option value="d"'+(ru==='d'?' selected':'')+'>'+esc(TR('Zile'))+'</option><option value=""'+(!ru?' selected':'')+'>'+esc(TR('Unică'))+'</option></select></div></div></div>'+alBox('tkA',x);
  var b=X().dOpen(TR(isNew?'Sarcină nouă':'Editează sarcina'),body,function(){var v=$('tkT').value.replace(/\r\n?/g,'\n').replace(/[ \t]+$/gm,'').replace(/^\s*\n/,'').replace(/\s+$/,'');if(!v.trim()){$('tkT').focus();return false}
   var o=t||{id:tkId('t'),tab:noteTab,done:0,ts:Date.now(),sub:[],ph:[]};o.t=v.slice(0,2000);o.d=$('tkD').value||'';o.s=$('tkS').value||'';var ru=$('tkRU').value,rn=Math.round(+$('tkRN').value);if((ru==='h'||ru==='d')&&rn>=1)o.rp={n:Math.min(365,rn),u:ru};else delete o.rp;var col=tkColorBar.cur?tkColorBar.cur():null;if(col&&col.a){o.color=col.a;if(col.b&&col.b.toLowerCase()!==col.a.toLowerCase())o.c2=col.b;else delete o.c2}else{delete o.color;delete o.c2};alArm(o,!!($('tkA')&&$('tkA').checked));if(isNew){tkStampNew(o);TK.list.push(o)}tkSave();rr()},
   isNew?null:function(){X().ask('Ștergi sarcina?',function(){X().close();delTask(t)})});
@@ -254,7 +265,7 @@ try{var _t7=findNT(noteTab);if(_t7&&_t7.kind==='task')renderNotes()}catch(e){con
 /* notes: attach → "Photo with name" → existing crop editor → name → inline block {t:'img',ph:[id],nm} shown as icon + name */
 window.phPickN=function(files){var list=[].slice.call(files||[]);if(!list.length)return;var n0=fullId&&findN(fullId);if(n0&&n0.lock&&!n0._key){toast(TR('Notiță blocată'));return}
  var caret=mCaret?JSON.parse(JSON.stringify(mCaret)):null;
- if(PHS){toast(TR('Se salvează…'));return}cropName(list,0).then(function(out){if(!out.length)return;phBusy(1);mCaret=caret;var n=fullId&&findN(fullId);if(!n){var now=new Date().toISOString();n={id:ntUid(),text:$('nfText').value||'',ts:now,createdAt:now,updatedAt:now,tab:noteTab,fd:nFolder||undefined};notes.push(n);fullId=n.id;fullIsNew=true}
+ if(PHS){toast(TR('Se salvează…'));return}cropName(list,0).then(function(out){if(!out.length)return;phBusy(1);mCaret=caret;var n=fullId&&findN(fullId);if(!n){var now=new Date().toISOString();n={id:ntUid(),text:$('nfText').value||'',ts:now,createdAt:now,updatedAt:now,tab:noteTab,fd:(typeof fdCur==='function'?fdCur():nFolder)||undefined};notes.push(n);fullId=n.id;fullIsNew=true}
   return phStore(n,out.map(function(o){return o.b})).then(function(ids){var m=null;mCaret=caret;ids.forEach(function(id,i){var nb={id:bUid(),t:'img',ph:[id],nm:out[i].nm},r=mInsertB(nb);if(!r)return;m=r;var bi=r.blocks.indexOf(nb),nx=r.blocks[bi+1];mCaret=nx&&nx.t==='text'?{b:nx.id,pos:0}:null});if(!m)return;return phCount(m).then(function(a){mAdopt(m,a);nFlush();mRender()})})}).then(function(){phBusy(0)},function(e){console.warn(e);phBusy(0);toast(phErrMsg(e,1))})};
 window.__tkLPon=function(){var v=tkLP;tkLP=0;return !!v};
 document.addEventListener('tkpv',function(e){var q=e.detail||{},t=q.t&&find(q.t),s=t&&q.s?subOf(t,q.s):null;if(t&&q.p)view(t,s,q.p)});
