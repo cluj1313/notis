@@ -2210,7 +2210,7 @@ function allBoot(){if(window.__allBoot)return;window.__allBoot=1;var st=document
    b.addEventListener('contextmenu',function(e){e.preventDefault();if(e.stopPropagation)e.stopPropagation();if(!moved&&t0&&Date.now()-t0>=380)open()})}}
  window.allPin=pin;
  window.allRename=function(){jvPrompt(TR('Redenumește'),allName(),function(v){v=String(v||'').replace(/\s+/g,' ').trim().slice(0,18);if(!v)return;try{LS.set('ns_allname',v)}catch(_){}pin()})};
- window.allTap=function(){if(!ntPrem()){ntPremAsk();return}var box=$('noteTabs');if(!box)return;var on=!box.classList.contains('allopen');box.classList.toggle('allopen',on);try{LS.set('ns_allopen',on?1:0)}catch(_){}pin()};
+ window.allTap=function(){var box=$('noteTabs');if(!box)return;var on=!box.classList.contains('allopen');box.classList.toggle('allopen',on);try{LS.set('ns_allopen',on?1:0)}catch(_){}pin()};
  var prev=renderNoteTabs;renderNoteTabs=function(){prev();pin()};
  var box=$('noteTabs');if(box&&LS.get('ns_allopen',0)===1)box.classList.add('allopen');pin()}
 setTimeout(allBoot,0);
