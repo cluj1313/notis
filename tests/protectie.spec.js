@@ -24,3 +24,28 @@ test.fail('checkbox sfaturi in caseta',async({page})=>{await page.addInitScript(
  expect(g.label).toContain('Afișează sfaturi');
  // bifa și textul trebuie să fie pe același rând, în aceeași casetă
  expect(Math.abs((g.input.y+g.input.h/2)-(g.text.y+g.text.h/2))).toBeLessThan(6)});
+test('protectie porneste dupa durata setata',async({page})=>{await page.clock.install();
+ await page.addInitScript(()=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_ssaver','1');localStorage.setItem('ns_ss3','1')});
+ await page.goto(BASE+'/index.html');await page.clock.runFor(3000);
+ await page.clock.fastForward(240000);await page.clock.runFor(2000);
+ const on=await page.evaluate(()=>!!document.getElementById('nsSS'));console.log('protectie pornita dupa 1 min (clock): '+on);
+ expect(on).toBe(true)});
+test('protectie reporneste dupa atingere',async({page})=>{await page.clock.install();
+ await page.addInitScript(()=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_ssaver','1');localStorage.setItem('ns_ss3','1')});
+ await page.goto(BASE+'/index.html');await page.clock.runFor(3000);
+ await page.clock.fastForward(240000);await page.clock.runFor(2000);
+ expect(await page.evaluate(()=>!!document.getElementById('nsSS'))).toBe(true);
+ await page.mouse.click(195,400);await page.clock.runFor(1000);
+ const off=await page.evaluate(()=>!document.getElementById('nsSS'));console.log('dupa atingere, protectie oprita: '+off);
+ await page.clock.fastForward(180000);await page.clock.runFor(2000);
+ const on=await page.evaluate(()=>!!document.getElementById('nsSS'));console.log('repornita dupa urmatoarea perioada: '+on);
+ expect(on).toBe(true)});
+test('reseteaza sfaturile arata mesaj',async({page})=>{await page.addInitScript(()=>localStorage.setItem('notis_lang','ro'));await open(page);
+ await page.evaluate(()=>document.getElementById('ssTipR').click());await page.waitForTimeout(600);
+ const t=await page.locator('body').innerText();console.log('toast reset sfaturi prezent: '+t.includes('Sfaturile au fost resetate'));
+ expect(t).toContain('Sfaturile au fost resetate')});
+test.fail('reseteaza sfaturile cere confirmare',async({page})=>{await page.addInitScript(()=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_tipseen','[1,2]')});await open(page);
+ await page.evaluate(()=>document.getElementById('ssTipR').click());await page.waitForTimeout(600);
+ const st=await page.evaluate(()=>({modal:document.getElementById('cfModal').classList.contains('show'),seen:localStorage.getItem('ns_tipseen')}));
+ console.log('inainte de confirmare: '+JSON.stringify(st));
+ expect(st.modal).toBe(true);expect(st.seen).toBe('[1,2]')});
