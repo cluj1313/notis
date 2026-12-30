@@ -2581,7 +2581,7 @@ function nsReal(){return notes.filter(function(n){return n.lock||n.ph||(n.text||
 (function(){function chk(x){var h=0;for(var i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))>>>0;return h.toString(36).toUpperCase().slice(0,4)}
 window.__redeemCode=function(code){code=String(code||'').trim().toUpperCase();var m=code.match(/^NOTIS-([A-Z0-9]+)-(1|2|3|6|12)L-([A-Z0-9]{4})$/);if(!m)return false;var base='NOTIS-'+m[1]+'-'+m[2]+'L';if(chk(base)!==m[3])return false;var months=parseInt(m[2],10);localStorage.setItem('ns_premium_until',''+(Date.now()+months*30*864e5));toast('Premium activ '+months+' luni');return true}})();
 /* Selectie vizibila protectie */
-(function(){var st=document.createElement('style');st.textContent='#fSsv button[aria-pressed="true"]{background:#2f7fe0!important;color:#fff!important}';document.head.appendChild(st);setInterval(function(){try{var m=localStorage.getItem('ns_ssaver');document.querySelectorAll('#fSsv button').forEach(function(b){var t=b.textContent.trim();var on=(m==='0'&&t.indexOf('Dezactivat')>=0)||t===m+' min';b.setAttribute('aria-pressed',on?'true':'false')})}catch(_){}},800)})();
+(function(){var st=document.createElement('style');st.textContent='#fSsv button[aria-pressed="true"]{background:#2f7fe0!important;color:#fff!important}';document.head.appendChild(st);setInterval(function(){try{var m=localStorage.getItem('ns_ssaver');document.querySelectorAll('#fSsv button').forEach(function(b){var t=b.textContent.trim();var sp=localStorage.getItem('ns_ssspd');var on=(m==='0'&&t.indexOf('Dezactivat')>=0)||t===m+' min'||(t==='Lentă'&&sp==='slow')||(t==='Normală'&&sp==='norm')||(t==='Rapidă'&&sp==='fast');b.setAttribute('aria-pressed',on?'true':'false')})}catch(_){}},800)})();
 /* Reactivare protectie ecran */
 (function(){try{if(!localStorage.getItem('ns_ssaver'))localStorage.setItem('ns_ssaver','3')}catch(_){}})();
 /* Taburi in cerc, Carduri fara blocare */
@@ -2617,7 +2617,7 @@ var st=document.createElement('style');st.textContent='#tkT{min-height:130px!imp
 (function(){var y0=null;addEventListener('touchstart',function(e){if(scrollY<=0)y0=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',function(e){if(y0==null)return;var dy=e.changedTouches[0].clientY-y0;y0=null;if(dy>110&&scrollY<=0){try{toast('Verific update...')}catch(_){}if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){});setTimeout(function(){location.reload()},900)}},{passive:true})})();
 /* Versiune jos, doar proprietar */
-(function(){try{if(!localStorage.getItem('ns_crsec'))return;var d=document.createElement('div');d.textContent='V. 784';d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;font-size:12px;opacity:.45;pointer-events:none';document.body.appendChild(d)}catch(_){}})();
+(function(){try{if(!localStorage.getItem('ns_crsec'))return;var d=document.createElement('div');d.textContent='V. 785';d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;font-size:12px;opacity:.45;pointer-events:none';document.body.appendChild(d)}catch(_){}})();
 /* Sfaturi checkbox pe acelasi rand */
 /* Modul Protecție ecran v1: temporizator inactivitate */
 (function(){var last=Date.now()+120000;['pointerdown','keydown','touchstart'].forEach(function(ev){addEventListener(ev,function(){last=Date.now()},{passive:true})});
