@@ -1,1 +1,3 @@
 notis-*.png
+node_modules/
+test-results/
