@@ -40,12 +40,22 @@ test('protectie reporneste dupa atingere',async({page})=>{await page.clock.insta
  await page.clock.fastForward(180000);await page.clock.runFor(2000);
  const on=await page.evaluate(()=>!!document.getElementById('nsSS'));console.log('repornita dupa urmatoarea perioada: '+on);
  expect(on).toBe(true)});
+// Schimbat 2026-12-30: de la V. 788 resetul cere confirmare, deci testul
+// confirmă întâi cu „Resetează” și abia apoi verifică toast-ul.
 test('reseteaza sfaturile arata mesaj',async({page})=>{await page.addInitScript(()=>localStorage.setItem('notis_lang','ro'));await open(page);
  await page.evaluate(()=>document.getElementById('ssTipR').click());await page.waitForTimeout(600);
+ await page.evaluate(()=>document.getElementById('cfOk').click());await page.waitForTimeout(600);
  const t=await page.locator('body').innerText();console.log('toast reset sfaturi prezent: '+t.includes('Sfaturile au fost resetate'));
  expect(t).toContain('Sfaturile au fost resetate')});
-test.fail('reseteaza sfaturile cere confirmare',async({page})=>{await page.addInitScript(()=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_tipseen','[1,2]')});await open(page);
+test('reseteaza sfaturile cere confirmare',async({page})=>{await page.addInitScript(()=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_tipseen','[1,2]')});await open(page);
  await page.evaluate(()=>document.getElementById('ssTipR').click());await page.waitForTimeout(600);
- const st=await page.evaluate(()=>({modal:document.getElementById('cfModal').classList.contains('show'),seen:localStorage.getItem('ns_tipseen')}));
+ const st=await page.evaluate(()=>({modal:document.getElementById('cfModal').classList.contains('show'),txt:document.querySelector('#cfModal .cftxt').textContent,no:document.getElementById('cfNo').textContent,ok:document.getElementById('cfOk').textContent,seen:localStorage.getItem('ns_tipseen')}));
  console.log('inainte de confirmare: '+JSON.stringify(st));
- expect(st.modal).toBe(true);expect(st.seen).toBe('[1,2]')});
+ expect(st.modal).toBe(true);expect(st.txt).toBe('Resetezi sfaturile?');expect(st.no).toBe('Nu');expect(st.ok).toBe('Resetează');expect(st.seen).toBe('[1,2]');
+ await page.evaluate(()=>document.getElementById('cfNo').click());await page.waitForTimeout(300);
+ const dupaNu=await page.evaluate(()=>localStorage.getItem('ns_tipseen'));
+ console.log('dupa Nu: ns_tipseen='+dupaNu);expect(dupaNu).toBe('[1,2]');
+ await page.evaluate(()=>document.getElementById('ssTipR').click());await page.waitForTimeout(600);
+ await page.evaluate(()=>document.getElementById('cfOk').click());await page.waitForTimeout(600);
+ const dupaReset=await page.evaluate(()=>localStorage.getItem('ns_tipseen'));
+ console.log('dupa Reseteaza: ns_tipseen='+dupaReset);expect(dupaReset).toBe('[]')});
