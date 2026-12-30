@@ -1,0 +1,11 @@
+const {test,expect}=require('@playwright/test');
+const BASE=process.env.BASE_URL||'http://localhost:8080';
+test('fum',async({page})=>{const fail=[],warn=[],req=[];const origin=new URL(BASE).origin;
+page.on('pageerror',x=>fail.push('pageerror '+x.message));
+page.on('console',m=>{if(m.type()==='error'){const u=m.location().url||'';if(u&&new URL(u).origin!==origin)warn.push('console extern '+u);else fail.push('console '+m.text()+' '+u)}});
+page.on('requestfailed',r=>{const u=r.url();if(new URL(u).origin===origin)fail.push('failed local '+u);else warn.push('failed extern '+new URL(u).hostname+' '+u)});
+page.on('response',r=>{const u=r.url();if(new URL(u).origin===origin)req.push(r.status()+' '+u);if(r.status()>=400){if(new URL(u).origin===origin)fail.push(r.status()+' local '+u);else warn.push(r.status()+' extern '+u)}});
+await page.goto(BASE+'/index.html');await page.waitForTimeout(2000);
+const dom=await page.$$eval('script[src],link[rel=stylesheet],img[src],link[rel~=icon]',els=>els.map(e=>e.src||e.href));
+console.log('CERERI LOCALE\n'+req.join('\n'));console.log('AVERTISMENTE EXTERNE\n'+warn.join('\n'));console.log('DOM\n'+dom.join('\n'));
+expect(fail).toEqual([])});
