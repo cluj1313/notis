@@ -59,3 +59,15 @@ test('reseteaza sfaturile cere confirmare',async({page})=>{await page.addInitScr
  await page.evaluate(()=>document.getElementById('cfOk').click());await page.waitForTimeout(600);
  const dupaReset=await page.evaluate(()=>localStorage.getItem('ns_tipseen'));
  console.log('dupa Reseteaza: ns_tipseen='+dupaReset);expect(dupaReset).toBe('[]')});
+
+// Adăugat 2026-12-30: click-ul pe checkbox-ul #ssTips nu trebuie să deschidă
+// confirmarea de reset; el schimbă doar ns_tipoff, ca înainte de V. 788.
+test('checkbox sfaturi nu deschide confirmarea de reset',async({page})=>{await page.addInitScript(()=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_tipoff','false');localStorage.setItem('ns_tipseen','[1,2]')});await open(page);
+ const before=await page.evaluate(()=>({checked:document.getElementById('ssTips').checked,tipoff:localStorage.getItem('ns_tipoff')}));
+ await page.evaluate(()=>document.getElementById('ssTips').click());await page.waitForTimeout(600);
+ const st=await page.evaluate(()=>({checked:document.getElementById('ssTips').checked,tipoff:localStorage.getItem('ns_tipoff'),seen:localStorage.getItem('ns_tipseen'),txt:document.querySelector('#cfModal .cftxt').textContent}));
+ console.log('checkbox inainte: '+JSON.stringify(before)+' dupa click: '+JSON.stringify(st));
+ expect(st.checked).toBe(!before.checked);
+ expect(st.tipoff).toBe(before.checked?'true':'false');
+ expect(st.seen).toBe('[1,2]');
+ expect(st.txt).not.toBe('Resetezi sfaturile?')});
