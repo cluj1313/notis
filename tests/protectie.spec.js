@@ -98,3 +98,12 @@ test.fail('moneda protectie pe fundal luminos in tema luminoasa',async({page})=>
   return {tema:document.documentElement.getAttribute('data-theme'),bg:bg,luminanta:(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255}});
  console.log('overlay tema luminoasa: '+JSON.stringify(r));
  expect(r).not.toBeNull();expect(r.tema).toBe('light');expect(r.luminanta).toBeGreaterThan(0.5)});
+
+// Adăugat 2026-12-31: la click pe „Personalizat”, câmpul numeric pornește
+// de la regula veche a lui draw(): durata personalizată curentă, altfel 10.
+test('personalizat porneste de la 10 cu durata 1 min',async({page})=>{await open(page);
+ await page.evaluate(()=>document.querySelector('#ssvBox [data-m="1"]').click());await page.waitForTimeout(300);
+ await page.evaluate(()=>document.querySelector('#ssvBox [data-m="c"]').click());await page.waitForTimeout(300);
+ const val=await page.evaluate(()=>document.querySelector('#ssvBox .ssCu input').value);
+ console.log('camp personalizat dupa click, durata 1 min: '+val);
+ expect(val).toBe('10')});

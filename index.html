@@ -1250,7 +1250,7 @@ body.ndmode #ndDone{display:grid!important}
     else if(m!=='ok')b.classList.toggle('on',v===+m&&!el._cu)});
    el.querySelectorAll('[data-s]').forEach(function(b){b.classList.toggle('on',s===b.dataset.s)});
    var c=el.querySelector('.ssCu');if(c)c.classList.toggle('show',!!el._cu)}
-  el.addEventListener('click',function(e){var b=e.target.closest('[data-m],[data-s]');if(!b)return;if(b.dataset.s){wr(SK,b.dataset.s);sync();return}var m=b.dataset.m;if(m==='c'){el._cu=1;sync();var i=el.querySelector('input');try{i.focus();i.select()}catch(_){}return}
+  el.addEventListener('click',function(e){var b=e.target.closest('[data-m],[data-s]');if(!b)return;if(b.dataset.s){wr(SK,b.dataset.s);sync();return}var m=b.dataset.m;if(m==='c'){var v=get();var inp=el.querySelector('.ssCu input');if(inp)inp.value=(P.indexOf(v)<0&&v)?v:10;el._cu=1;sync();var i=el.querySelector('input');try{i.focus();i.select()}catch(_){}return}
    if(m==='ok'){var n=parseInt(el.querySelector('input').value,10);if(!(n>=1&&n<=120)){el.querySelector('input').style.borderColor='#ff6b6b';return}el._cu=0;set(n);sync();return}el._cu=0;set(+m);sync()});
   el.addEventListener('keydown',function(e){if(e.key==='Enter'){var b=el.querySelector('[data-m="ok"]');if(b){e.preventDefault();b.click()}}});window.addEventListener('nsschange',sync);draw();return el}
  /* overlay: coin + gear; a tap anywhere else -> onTap (tap while the picker is open only closes the picker) */
