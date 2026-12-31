@@ -2617,7 +2617,7 @@ var st=document.createElement('style');st.textContent='#tkT{min-height:130px!imp
 (function(){var y0=null;addEventListener('touchstart',function(e){if(scrollY<=0)y0=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',function(e){if(y0==null)return;var dy=e.changedTouches[0].clientY-y0;y0=null;if(dy>110&&scrollY<=0){try{toast('Verific update...')}catch(_){}if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){});setTimeout(function(){location.reload()},900)}},{passive:true})})();
 /* Versiune jos, doar proprietar */
-(function(){try{if(!localStorage.getItem('ns_crsec'))return;var d=document.createElement('div');d.textContent='V. 789';d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;font-size:12px;opacity:.45;pointer-events:none';document.body.appendChild(d)}catch(_){}})();
+(function(){try{if(!localStorage.getItem('ns_crsec'))return;var d=document.createElement('div');d.textContent='V. 790';d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;font-size:12px;opacity:.45;pointer-events:none';document.body.appendChild(d)}catch(_){}})();
 /* Sfaturi checkbox pe acelasi rand */
 /* Modul Protecție ecran v1: temporizator inactivitate */
 (function(){var last=Date.now()+120000;['pointerdown','keydown','touchstart'].forEach(function(ev){addEventListener(ev,function(){last=Date.now()},{passive:true})});
@@ -3235,7 +3235,7 @@ M.addEventListener('input',function(e){var t=e.target;if(!inS(t))return;if(t.typ
 function up(){if(drag){drag=false;clearTimeout(pt);pt=setTimeout(clr,350)}}
 ['pointerup','pointercancel','touchend','touchcancel'].forEach(function(ev){document.addEventListener(ev,up,true)});
 M.addEventListener('change',function(e){if(e.target.type==='range'&&inS(e.target))up()},true);
-M.addEventListener('click',function(e){var t=e.target.closest('.bgc,.thc,.bgsw *,.bgsw');if(t&&inS(t)&&!t.classList.contains('bgph'))peek(t.closest('.field')||t,1500)},true);
+M.addEventListener('click',function(e){var t=e.target.closest('.bgc,.thc,.bgsw *,.bgsw');if(t&&inS(t)&&!t.closest('#fSsv')&&!t.classList.contains('bgph'))peek(t.closest('.field')||t,1500)},true);
 /* 👁: hold = hide while held; tap = toggle */
 var hold=null,t0=0,tog=false,who=null;function all(b,v){M.classList.toggle('peekall',v);document.querySelectorAll('.peekb').forEach(function(x){x.classList.remove('act','on')});if(v&&b)b.classList.add('act');if(v)clr()}
 document.querySelectorAll('.peekb').forEach(function(b){b.addEventListener('pointerdown',function(e){e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}t0=Date.now();who=b;if(!tog)all(b,true)});

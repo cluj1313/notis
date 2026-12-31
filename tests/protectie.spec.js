@@ -107,3 +107,71 @@ test('personalizat porneste de la 10 cu durata 1 min',async({page})=>{await open
  const val=await page.evaluate(()=>document.querySelector('#ssvBox .ssCu input').value);
  console.log('camp personalizat dupa click, durata 1 min: '+val);
  expect(val).toBe('10')});
+// Bug confirmat pe telefon V. 789: la click pe durată/viteză dispare ~1s
+// și restul zonei din jur. Măsurăm simptomul vizibil: opacity/visibility
+// pe #fSsv și părinți, la fiecare 50 ms timp de 1500 ms după click.
+test('panou protectie nu dispare la click',async({page})=>{await page.addInitScript(()=>localStorage.setItem('notis_lang','ro'));await open(page);
+ const r=await page.evaluate(async()=>{const sec=document.getElementById('fSsv');
+  for(let e=sec;e;e=e.parentElement){e.style.display='block';e.removeAttribute('hidden')}
+  const chain=[];for(let e=sec;e;e=e.parentElement){chain.push(e);if(e===document.body)break}
+  const name=e=>e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).slice(0,2).join('.'):'');
+  const snap=()=>chain.map(e=>{const cs=getComputedStyle(e);
+   return {op:cs.opacity,vis:cs.visibility,disp:cs.display,anim:e.getAnimations?e.getAnimations().length:-1,trans:cs.transitionDuration}});
+  const rows=[];const base=snap();rows.push({t:'inainte',v:base});
+  document.querySelector('#ssvBox [data-m="2"]').click();
+  for(let t=0;t<=1500;t+=50){rows.push({t:t,v:snap()});await new Promise(r=>setTimeout(r,50))}
+  const changes=[];for(const row of rows.slice(1))row.v.forEach((v,i)=>{
+   if(v.op!==base[i].op||v.vis!==base[i].vis)changes.push('t='+row.t+' '+name(chain[i])+' opacity '+base[i].op+'->'+v.op+' visibility '+base[i].vis+'->'+v.vis)});
+  // intervalul js/core.js:2584: stiluri in head + tick-uri (mutatii aria-pressed) in 5s
+  const stylesBefore=document.head.querySelectorAll('style').length;
+  let ticks=0;const mo=new MutationObserver(()=>ticks++);
+  sec.querySelectorAll('button').forEach(b=>mo.observe(b,{attributes:true,attributeFilter:['aria-pressed']}));
+  await new Promise(r=>setTimeout(r,5000));mo.disconnect();
+  const stylesAfter=document.head.querySelectorAll('style').length;
+  // sync(): rescrierea textContent cu acelasi text
+  const bc=document.querySelector('#ssvBox [data-m="c"]');
+  const txtBefore=bc.textContent,nodeBefore=bc.firstChild,rectBefore=bc.getBoundingClientRect().width;
+  document.querySelector('#ssvBox [data-m="3"]').click();
+  await new Promise(r=>setTimeout(r,300));
+  const txtAfter=bc.textContent,nodeSame=bc.firstChild===nodeBefore,rectAfter=bc.getBoundingClientRect().width;
+  return {names:chain.map(name),rows:rows,changes:changes,stylesBefore:stylesBefore,stylesAfter:stylesAfter,ticks:ticks,
+   txtBefore:txtBefore,txtAfter:txtAfter,nodeSame:nodeSame,rectBefore:rectBefore,rectAfter:rectAfter}});
+ console.log('elemente masurate: '+r.names.join(' < '));
+ for(const row of r.rows)console.log('t='+row.t+'ms | '+row.v.map(v=>v.op+'/'+v.vis+'/'+v.disp+'/anim'+v.anim+'/trans'+v.trans).join(' | '));
+ console.log('schimbari opacity/visibility: '+JSON.stringify(r.changes));
+ console.log('style in head: inainte='+r.stylesBefore+' dupa 5s='+r.stylesAfter+' tick-uri interval in 5s='+r.ticks);
+ console.log('sync textContent: inainte="'+r.txtBefore+'" dupa="'+r.txtAfter+'" acelasi nod text='+r.nodeSame+' latime buton '+r.rectBefore+'->'+r.rectAfter);
+ expect(r.changes).toEqual([])});
+// Atingere reală, ca pe telefon: hasTouch + tap, cu #modal deschis (clasa
+// show), altfel MutationObserver-ul de peek curăță imediat și nu se vede durata.
+test('panou protectie nu dispare la atingere',async({browser})=>{const ctx=await browser.newContext({hasTouch:true,viewport:{width:390,height:844}});
+ const page=await ctx.newPage();await page.addInitScript(()=>localStorage.setItem('notis_lang','ro'));await open(page);
+ const box=await page.evaluate(()=>{const sec=document.getElementById('fSsv');
+  for(let e=sec;e;e=e.parentElement){e.style.display='block';e.removeAttribute('hidden')}
+  const md=document.getElementById('modal');md.classList.add('show');md.style.zIndex='999999';const cf=document.getElementById('cfModal');if(cf)cf.classList.remove('show');
+  const chain=[];for(let e=sec;e;e=e.parentElement){chain.push(e);if(e===document.body)break}
+  window.__chain=chain;window.__rows=[];window.__t0=Date.now();
+  window.__iv=setInterval(()=>{window.__rows.push({t:Date.now()-window.__t0,
+   vis:chain.map(e=>getComputedStyle(e).visibility),
+   op:chain.map(e=>getComputedStyle(e).opacity),
+   modal:document.getElementById('modal').className})},50);
+  const b=document.querySelector('#ssvBox [data-m="2"]');const r=b.getBoundingClientRect();
+  return {x:r.x+r.width/2,y:r.y+r.height/2,rect:[r.x,r.y,r.width,r.height],hit:(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)||{}).outerHTML,names:chain.map(e=>e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).slice(0,2).join('.'):''))}});
+ console.log('buton rect='+JSON.stringify(box.rect)+' hit='+String(box.hit).slice(0,160));await page.touchscreen.tap(box.x,box.y);await page.waitForTimeout(1700);
+ const r=await page.evaluate(()=>{clearInterval(window.__iv);return window.__rows});
+ console.log('elemente masurate: '+box.names.join(' < '));
+ for(const row of r)console.log('t='+row.t+'ms vis='+row.vis.join(',')+' op='+row.op.join(',')+' modal="'+row.modal+'"');
+ const hidden=r.filter(row=>row.vis.some(v=>v==='hidden'));
+ const dur=hidden.length?(hidden[hidden.length-1].t-hidden[0].t+50):0;
+ console.log('randuri hidden='+hidden.length+' durata aprox='+dur+'ms primul='+(hidden[0]?hidden[0].t:'-')+' ultimul='+(hidden.length?hidden[hidden.length-1].t:'-'));
+ const changes=[];for(const row of r)row.vis.forEach((v,i)=>{if(v==='hidden')changes.push('t='+row.t+' '+box.names[i]+' visibility hidden')});
+ expect(changes).toEqual([]);await ctx.close()});
+
+// Previzualizarea de temă rămâne: buton .bgc din Setări declanșează #modal.peek.
+test('previzualizare tema declanseaza peek',async({page})=>{await open(page);
+ const r=await page.evaluate(async()=>{const md=document.getElementById('modal');md.classList.add('show');
+  const b=document.querySelector('#bgRow .bgc:not(.bgph)');if(!b)return {found:false};
+  b.click();await new Promise(r=>setTimeout(r,200));
+  return {found:true,modal:md.className,peek:md.classList.contains('peek')}});
+ console.log('peek tema: '+JSON.stringify(r));
+ expect(r.found).toBe(true);expect(r.peek).toBe(true)});
