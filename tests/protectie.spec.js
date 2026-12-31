@@ -75,7 +75,7 @@ test('checkbox sfaturi nu deschide confirmarea de reset',async({page})=>{await p
 // Adăugate 2026-12-31 (V. 788, confirmate pe telefon, încă nereparate):
 // 1) butoanele de durată/viteză dispar ~1 s la atingere, apoi se activează;
 //    selecția trebuie să apară în <200 ms, pe același nod DOM, fără înlocuire.
-test.fail('butoanele protectie nu dispar la atingere',async({page})=>{await open(page);
+test('butoanele protectie nu dispar la atingere',async({page})=>{await open(page);
  for(const sel of ['#ssvBox [data-m="2"]','#ssvBox [data-s="fast"]']){
   const r=await page.evaluate(async s=>{const b=document.querySelector(s);window.__nod=b;
    const t0=performance.now();b.click();
