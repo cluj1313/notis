@@ -79,11 +79,14 @@ Doar când testul lui trece, toate celelalte teste trec și utilizatorul scrie �
 
 ## Bug-uri și sarcini deschise
 
-- În Settings > Protecție ecran, butoanele de minute (Dezactivat, 1 min, 2 min...) și de viteză (Lentă, Normală, Rapidă) nu răspund la atingere și nu salvează nimic.
-- Checkbox-ul „Afișează sfaturi”: textul e în afara casetei, iar bifa stă singură în mijloc.
-- La atingerea unui control, liniile din jur dispar 1–2 secunde.
-- Coin-ul de protecție se rotește pe fundal întunecat, deși tema e luminoasă.
-- Afișarea versiunii și a commit-ului în Settings, dacă lipsește.
+Reparat și verificat pe telefon, V. 788: butoanele de minute, selecția de durată și viteză, viteza vizibilă, reactivarea protecției, checkbox-ul „Afișează sfaturi” pe același rând, confirmarea la „Resetează sfaturile”, ștergerea cu confirmare.
+
+Deschis, confirmat pe telefon:
+- Butoanele de durată și viteză dispar ~1 secundă la atingere, apoi se activează butonul apăsat.
+- Moneda de protecție apare pe fundal întunecat, deși tema e luminoasă.
+
+De verificat:
+- Afișarea versiunii: eticheta V. e pe ecranul principal, doar pe telefonul creatorului. Commit-ul nu apare încă.
 
 ## Comunicare
 
