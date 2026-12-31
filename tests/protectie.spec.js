@@ -93,7 +93,7 @@ test('butoanele protectie nu dispar la atingere',async({page})=>{await open(page
   expect(r.acelasiNod).toBe(true)}});
 // 2) moneda de protecție apare pe fundal întunecat, deși tema e luminoasă;
 //    cu tema luminoasă, fundalul overlay-ului trebuie să fie luminos.
-test.fail('moneda protectie pe fundal luminos in tema luminoasa',async({page})=>{await page.clock.install();
+test('moneda protectie pe fundal luminos in tema luminoasa',async({page})=>{await page.clock.install();
  await page.addInitScript(()=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_theme','"light"');localStorage.setItem('ns_ssaver','1');localStorage.setItem('ns_ss3','1')});
  await page.goto(BASE+'/index.html');await page.clock.runFor(3000);
  await page.clock.fastForward(240000);await page.clock.runFor(2000);
@@ -102,6 +102,15 @@ test.fail('moneda protectie pe fundal luminos in tema luminoasa',async({page})=>
   return {tema:document.documentElement.getAttribute('data-theme'),bg:bg,luminanta:(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255}});
  console.log('overlay tema luminoasa: '+JSON.stringify(r));
  expect(r).not.toBeNull();expect(r.tema).toBe('light');expect(r.luminanta).toBeGreaterThan(0.5)});
+test('moneda protectie pe fundal intunecat in tema inchisa',async({page})=>{await page.clock.install();
+ await page.addInitScript(()=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_theme','"color"');localStorage.setItem('ns_ssaver','1');localStorage.setItem('ns_ss3','1')});
+ await page.goto(BASE+'/index.html');await page.clock.runFor(3000);
+ await page.clock.fastForward(240000);await page.clock.runFor(2000);
+ const r=await page.evaluate(()=>{const o=document.getElementById('nsSS');if(!o)return null;
+  const bg=getComputedStyle(o).backgroundColor;const m=bg.match(/[\d.]+/g).map(Number);
+  return {tema:document.documentElement.getAttribute('data-theme'),bg:bg,luminanta:(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255}});
+ console.log('overlay tema inchisa: '+JSON.stringify(r));
+ expect(r).not.toBeNull();expect(r.luminanta).toBeLessThan(0.5)});
 
 // Adăugat 2026-12-31: la click pe „Personalizat”, câmpul numeric pornește
 // de la regula veche a lui draw(): durata personalizată curentă, altfel 10.
