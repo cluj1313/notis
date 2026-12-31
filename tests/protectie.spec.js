@@ -108,17 +108,37 @@ test('personalizat porneste de la 10 cu durata 1 min',async({page})=>{await open
  console.log('camp personalizat dupa click, durata 1 min: '+val);
  expect(val).toBe('10')});
 // Bug confirmat pe telefon V. 789: la click pe durată/viteză dispare ~1s
-// și restul zonei din jur, nu doar butoanele (fix-ul #309 a rezolvat nodurile butoanelor).
+// și restul zonei din jur. Măsurăm simptomul vizibil: opacity/visibility
+// pe #fSsv și părinți, la fiecare 50 ms timp de 1500 ms după click.
 test.fail('panou protectie nu dispare la click',async({page})=>{await page.addInitScript(()=>localStorage.setItem('notis_lang','ro'));await open(page);
  const r=await page.evaluate(async()=>{const sec=document.getElementById('fSsv');
   for(let e=sec;e;e=e.parentElement){e.style.display='block';e.removeAttribute('hidden')}
-  const removed=[];const obs=new MutationObserver(ms=>{for(const m of ms)for(const n of m.removedNodes)
-   removed.push((n.nodeName||'?')+(n.id?'#'+n.id:'')+(n.className&&typeof n.className==='string'?'.'+n.className.split(' ').join('.'):'')+' "'+(n.textContent||'').trim().slice(0,40)+'"')});
-  let root=sec;while(root.parentElement&&root.parentElement!==document.body)root=root.parentElement;
-  obs.observe(root,{childList:true,subtree:true});
-  const before=sec;
+  const chain=[];for(let e=sec;e;e=e.parentElement){chain.push(e);if(e===document.body)break}
+  const name=e=>e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).slice(0,2).join('.'):'');
+  const snap=()=>chain.map(e=>{const cs=getComputedStyle(e);
+   return {op:cs.opacity,vis:cs.visibility,disp:cs.display,anim:e.getAnimations?e.getAnimations().length:-1,trans:cs.transitionDuration}});
+  const rows=[];const base=snap();rows.push({t:'inainte',v:base});
   document.querySelector('#ssvBox [data-m="2"]').click();
-  await new Promise(r=>setTimeout(r,1500));obs.disconnect();
-  return {sameContainer:document.getElementById('fSsv')===before,removed}});
- console.log('panou: acelasi container='+r.sameContainer+' noduri eliminate='+JSON.stringify(r.removed));
- expect(r.sameContainer).toBe(true);expect(r.removed).toEqual([])});
+  for(let t=0;t<=1500;t+=50){rows.push({t:t,v:snap()});await new Promise(r=>setTimeout(r,50))}
+  const changes=[];for(const row of rows.slice(1))row.v.forEach((v,i)=>{
+   if(v.op!==base[i].op||v.vis!==base[i].vis)changes.push('t='+row.t+' '+name(chain[i])+' opacity '+base[i].op+'->'+v.op+' visibility '+base[i].vis+'->'+v.vis)});
+  // intervalul js/core.js:2584: stiluri in head + tick-uri (mutatii aria-pressed) in 5s
+  const stylesBefore=document.head.querySelectorAll('style').length;
+  let ticks=0;const mo=new MutationObserver(()=>ticks++);
+  sec.querySelectorAll('button').forEach(b=>mo.observe(b,{attributes:true,attributeFilter:['aria-pressed']}));
+  await new Promise(r=>setTimeout(r,5000));mo.disconnect();
+  const stylesAfter=document.head.querySelectorAll('style').length;
+  // sync(): rescrierea textContent cu acelasi text
+  const bc=document.querySelector('#ssvBox [data-m="c"]');
+  const txtBefore=bc.textContent,nodeBefore=bc.firstChild,rectBefore=bc.getBoundingClientRect().width;
+  document.querySelector('#ssvBox [data-m="3"]').click();
+  await new Promise(r=>setTimeout(r,300));
+  const txtAfter=bc.textContent,nodeSame=bc.firstChild===nodeBefore,rectAfter=bc.getBoundingClientRect().width;
+  return {names:chain.map(name),rows:rows,changes:changes,stylesBefore:stylesBefore,stylesAfter:stylesAfter,ticks:ticks,
+   txtBefore:txtBefore,txtAfter:txtAfter,nodeSame:nodeSame,rectBefore:rectBefore,rectAfter:rectAfter}});
+ console.log('elemente masurate: '+r.names.join(' < '));
+ for(const row of r.rows)console.log('t='+row.t+'ms | '+row.v.map(v=>v.op+'/'+v.vis+'/'+v.disp+'/anim'+v.anim+'/trans'+v.trans).join(' | '));
+ console.log('schimbari opacity/visibility: '+JSON.stringify(r.changes));
+ console.log('style in head: inainte='+r.stylesBefore+' dupa 5s='+r.stylesAfter+' tick-uri interval in 5s='+r.ticks);
+ console.log('sync textContent: inainte="'+r.txtBefore+'" dupa="'+r.txtAfter+'" acelasi nod text='+r.nodeSame+' latime buton '+r.rectBefore+'->'+r.rectAfter);
+ expect(r.changes).toEqual([])});
