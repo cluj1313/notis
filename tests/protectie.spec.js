@@ -75,7 +75,7 @@ test('checkbox sfaturi nu deschide confirmarea de reset',async({page})=>{await p
 // Adăugate 2026-12-31 (V. 788, confirmate pe telefon, încă nereparate):
 // 1) butoanele de durată/viteză dispar ~1 s la atingere, apoi se activează;
 //    selecția trebuie să apară în <200 ms, pe același nod DOM, fără înlocuire.
-test.fail('butoanele protectie nu dispar la atingere',async({page})=>{await open(page);
+test('butoanele protectie nu dispar la atingere',async({page})=>{await open(page);
  for(const sel of ['#ssvBox [data-m="2"]','#ssvBox [data-s="fast"]']){
   const r=await page.evaluate(async s=>{const b=document.querySelector(s);window.__nod=b;
    const t0=performance.now();b.click();
@@ -98,3 +98,12 @@ test.fail('moneda protectie pe fundal luminos in tema luminoasa',async({page})=>
   return {tema:document.documentElement.getAttribute('data-theme'),bg:bg,luminanta:(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255}});
  console.log('overlay tema luminoasa: '+JSON.stringify(r));
  expect(r).not.toBeNull();expect(r.tema).toBe('light');expect(r.luminanta).toBeGreaterThan(0.5)});
+
+// Adăugat 2026-12-31: la click pe „Personalizat”, câmpul numeric pornește
+// de la regula veche a lui draw(): durata personalizată curentă, altfel 10.
+test('personalizat porneste de la 10 cu durata 1 min',async({page})=>{await open(page);
+ await page.evaluate(()=>document.querySelector('#ssvBox [data-m="1"]').click());await page.waitForTimeout(300);
+ await page.evaluate(()=>document.querySelector('#ssvBox [data-m="c"]').click());await page.waitForTimeout(300);
+ const val=await page.evaluate(()=>document.querySelector('#ssvBox .ssCu input').value);
+ console.log('camp personalizat dupa click, durata 1 min: '+val);
+ expect(val).toBe('10')});
