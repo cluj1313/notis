@@ -83,8 +83,10 @@ Reparat și verificat pe telefon, V. 788: butoanele de minute, selecția de dura
 
 Reparat, V. 789–V. 790: butoanele de durată și viteză nu mai dispar la atingere, nici panoul din jur.
 Reparat, V. 792: moneda de protecție pe fundal luminos, în tema luminoasă.
+Reparat, V. 793: fundalul monedei pe toate temele luminoase și versiunea unificată (NOTIS_SHELL, NOTIS_WEB_REL, V., VERSION identice).
 
-Niciun bug deschis.
+Deschis:
+- Selecția vizibilă slabă la teme, imagine de fundal, viteză și taburi: doar contur și strălucire, același fundal și text între selectat și neselectat.
 
 De verificat:
 - Afișarea versiunii: eticheta V. e pe ecranul principal, doar pe telefonul creatorului. Commit-ul nu apare încă.
