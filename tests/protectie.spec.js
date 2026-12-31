@@ -109,6 +109,29 @@ test('moneda protectie pe fundal intunecat in temele inchise',async({browser})=>
  for(const tema of ['color','dark','exc']){const ctx=await browser.newContext();const page=await ctx.newPage();
   const r=await overlayTema(page,tema);console.log('overlay '+tema+': '+JSON.stringify(r));
   expect(r).not.toBeNull();expect(r.luminanta).toBeLessThan(0.5);await ctx.close()}});
+// Bug confirmat pe telefon: pe Premium moneda apare luminoasa, apoi intunecata.
+// Doua creatoare ale #nsSS: js/core.js (fundal dupa tema) si js/boot.js (.nsOv, #0B0A08).
+test.fail('moneda premium ramane luminoasa 10 secunde',async({page})=>{await page.clock.install();
+ await page.addInitScript(()=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_theme','"prem"');
+  localStorage.setItem('ns_prem','1');localStorage.setItem('ns_ssaver','1');localStorage.setItem('ns_ss3','1');
+  localStorage.setItem('ns_newsOb','true');localStorage.setItem('notis_demo_offered','1')});
+ await page.goto(BASE+'/index.html');await page.clock.runFor(3000);
+ // Profil proaspat: cfModal+ulkAsk deschise tin busy() din boot.js pe true.
+ // Pe telefon nu e niciun dialog deschis; le inchidem ca acolo.
+ const inchise=await page.evaluate(()=>{const m=[...document.querySelectorAll('.modal.show')];
+  m.forEach(e=>e.classList.remove('show'));return m.map(e=>e.id)});
+ console.log('dialoguri inchise ca pe telefon: '+JSON.stringify(inchise));
+ const stare=()=>page.evaluate(()=>[...document.querySelectorAll('#nsSS')].map(o=>({
+  cls:o.className,bg:getComputedStyle(o).backgroundColor,z:getComputedStyle(o).zIndex})));
+ let aparut=-1,ultima='';
+ for(let t=0;t<=200;t+=0.5){await page.clock.fastForward(500);const r=await stare();
+  const semn=JSON.stringify(r);
+  if(semn!==ultima){console.log('t='+(t+0.5)+'s #nsSS='+r.length+' '+semn);ultima=semn}
+  if(r.length&&aparut<0)aparut=t+0.5;
+  if(aparut>=0&&t+0.5-aparut>=10)break}
+ console.log('primul #nsSS la t='+aparut+'s');
+ const r=await stare();console.log('final #nsSS='+r.length+' '+JSON.stringify(r));
+ expect(r.length).toBe(1);expect(r[0].bg).toBe('rgb(231, 238, 248)')});
 test('versiunea identica in toate locurile',async({page})=>{await open(page);
  const r=await page.evaluate(async()=>{const sw=await (await fetch('sw.js')).text();
   const core=await (await fetch('js/core.js')).text();
