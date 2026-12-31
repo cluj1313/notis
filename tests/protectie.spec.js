@@ -110,7 +110,7 @@ test('personalizat porneste de la 10 cu durata 1 min',async({page})=>{await open
 // Bug confirmat pe telefon V. 789: la click pe durată/viteză dispare ~1s
 // și restul zonei din jur. Măsurăm simptomul vizibil: opacity/visibility
 // pe #fSsv și părinți, la fiecare 50 ms timp de 1500 ms după click.
-test.fail('panou protectie nu dispare la click',async({page})=>{await page.addInitScript(()=>localStorage.setItem('notis_lang','ro'));await open(page);
+test('panou protectie nu dispare la click',async({page})=>{await page.addInitScript(()=>localStorage.setItem('notis_lang','ro'));await open(page);
  const r=await page.evaluate(async()=>{const sec=document.getElementById('fSsv');
   for(let e=sec;e;e=e.parentElement){e.style.display='block';e.removeAttribute('hidden')}
   const chain=[];for(let e=sec;e;e=e.parentElement){chain.push(e);if(e===document.body)break}
@@ -144,7 +144,7 @@ test.fail('panou protectie nu dispare la click',async({page})=>{await page.addIn
  expect(r.changes).toEqual([])});
 // Atingere reală, ca pe telefon: hasTouch + tap, cu #modal deschis (clasa
 // show), altfel MutationObserver-ul de peek curăță imediat și nu se vede durata.
-test.fail('panou protectie nu dispare la atingere',async({browser})=>{const ctx=await browser.newContext({hasTouch:true,viewport:{width:390,height:844}});
+test('panou protectie nu dispare la atingere',async({browser})=>{const ctx=await browser.newContext({hasTouch:true,viewport:{width:390,height:844}});
  const page=await ctx.newPage();await page.addInitScript(()=>localStorage.setItem('notis_lang','ro'));await open(page);
  const box=await page.evaluate(()=>{const sec=document.getElementById('fSsv');
   for(let e=sec;e;e=e.parentElement){e.style.display='block';e.removeAttribute('hidden')}
@@ -166,3 +166,12 @@ test.fail('panou protectie nu dispare la atingere',async({browser})=>{const ctx=
  console.log('randuri hidden='+hidden.length+' durata aprox='+dur+'ms primul='+(hidden[0]?hidden[0].t:'-')+' ultimul='+(hidden.length?hidden[hidden.length-1].t:'-'));
  const changes=[];for(const row of r)row.vis.forEach((v,i)=>{if(v==='hidden')changes.push('t='+row.t+' '+box.names[i]+' visibility hidden')});
  expect(changes).toEqual([]);await ctx.close()});
+
+// Previzualizarea de temă rămâne: buton .bgc din Setări declanșează #modal.peek.
+test('previzualizare tema declanseaza peek',async({page})=>{await open(page);
+ const r=await page.evaluate(async()=>{const md=document.getElementById('modal');md.classList.add('show');
+  const b=document.querySelector('#bgRow .bgc:not(.bgph)');if(!b)return {found:false};
+  b.click();await new Promise(r=>setTimeout(r,200));
+  return {found:true,modal:md.className,peek:md.classList.contains('peek')}});
+ console.log('peek tema: '+JSON.stringify(r));
+ expect(r.found).toBe(true);expect(r.peek).toBe(true)});
