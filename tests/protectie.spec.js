@@ -93,24 +93,29 @@ test('butoanele protectie nu dispar la atingere',async({page})=>{await open(page
   expect(r.acelasiNod).toBe(true)}});
 // 2) moneda de protecție apare pe fundal întunecat, deși tema e luminoasă;
 //    cu tema luminoasă, fundalul overlay-ului trebuie să fie luminos.
-test('moneda protectie pe fundal luminos in tema luminoasa',async({page})=>{await page.clock.install();
- await page.addInitScript(()=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_theme','"light"');localStorage.setItem('ns_ssaver','1');localStorage.setItem('ns_ss3','1')});
+// V. 793: fundalul overlay-ului urmează tema reală, nu doar data-theme="light".
+async function overlayTema(page,tema){await page.clock.install();
+ await page.addInitScript(t=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_theme',JSON.stringify(t));localStorage.setItem('ns_prem','1');localStorage.setItem('ns_ssaver','1');localStorage.setItem('ns_ss3','1')},tema);
  await page.goto(BASE+'/index.html');await page.clock.runFor(3000);
  await page.clock.fastForward(240000);await page.clock.runFor(2000);
- const r=await page.evaluate(()=>{const o=document.getElementById('nsSS');if(!o)return null;
+ return page.evaluate(()=>{const o=document.getElementById('nsSS');if(!o)return null;
   const bg=getComputedStyle(o).backgroundColor;const m=bg.match(/[\d.]+/g).map(Number);
-  return {tema:document.documentElement.getAttribute('data-theme'),bg:bg,luminanta:(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255}});
- console.log('overlay tema luminoasa: '+JSON.stringify(r));
- expect(r).not.toBeNull();expect(r.tema).toBe('light');expect(r.luminanta).toBeGreaterThan(0.5)});
-test('moneda protectie pe fundal intunecat in tema inchisa',async({page})=>{await page.clock.install();
- await page.addInitScript(()=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_theme','"color"');localStorage.setItem('ns_ssaver','1');localStorage.setItem('ns_ss3','1')});
- await page.goto(BASE+'/index.html');await page.clock.runFor(3000);
- await page.clock.fastForward(240000);await page.clock.runFor(2000);
- const r=await page.evaluate(()=>{const o=document.getElementById('nsSS');if(!o)return null;
-  const bg=getComputedStyle(o).backgroundColor;const m=bg.match(/[\d.]+/g).map(Number);
-  return {tema:document.documentElement.getAttribute('data-theme'),bg:bg,luminanta:(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255}});
- console.log('overlay tema inchisa: '+JSON.stringify(r));
- expect(r).not.toBeNull();expect(r.luminanta).toBeLessThan(0.5)});
+  return {tema:document.documentElement.getAttribute('data-theme'),bg:bg,luminanta:(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255}})}
+test('moneda protectie pe fundal luminos in temele luminoase',async({browser})=>{
+ for(const tema of ['light','prem','tus','salon']){const ctx=await browser.newContext();const page=await ctx.newPage();
+  const r=await overlayTema(page,tema);console.log('overlay '+tema+': '+JSON.stringify(r));
+  expect(r).not.toBeNull();expect(r.luminanta).toBeGreaterThan(0.5);await ctx.close()}});
+test('moneda protectie pe fundal intunecat in temele inchise',async({browser})=>{
+ for(const tema of ['color','dark','exc']){const ctx=await browser.newContext();const page=await ctx.newPage();
+  const r=await overlayTema(page,tema);console.log('overlay '+tema+': '+JSON.stringify(r));
+  expect(r).not.toBeNull();expect(r.luminanta).toBeLessThan(0.5);await ctx.close()}});
+test('versiunea identica in toate locurile',async({page})=>{await open(page);
+ const r=await page.evaluate(async()=>{const sw=await (await fetch('sw.js')).text();
+  const core=await (await fetch('js/core.js')).text();
+  return {shell:window.NOTIS_SHELL,rel:window.NOTIS_WEB_REL,
+   sw:(sw.match(/notis-shell-v(\d+)/)||[])[1],core:(core.match(/'V\. (\d+)'/)||[])[1]}});
+ console.log('versiuni: '+JSON.stringify(r));
+ expect(String(r.shell)).toBe(r.sw);expect(r.rel).toBe('v'+r.sw);expect(r.core).toBe(r.sw)});
 
 // Adăugat 2026-12-31: la click pe „Personalizat”, câmpul numeric pornește
 // de la regula veche a lui draw(): durata personalizată curentă, altfel 10.
