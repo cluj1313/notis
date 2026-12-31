@@ -107,3 +107,18 @@ test('personalizat porneste de la 10 cu durata 1 min',async({page})=>{await open
  const val=await page.evaluate(()=>document.querySelector('#ssvBox .ssCu input').value);
  console.log('camp personalizat dupa click, durata 1 min: '+val);
  expect(val).toBe('10')});
+// Bug confirmat pe telefon V. 789: la click pe durată/viteză dispare ~1s
+// și restul zonei din jur, nu doar butoanele (fix-ul #309 a rezolvat nodurile butoanelor).
+test.fail('panou protectie nu dispare la click',async({page})=>{await page.addInitScript(()=>localStorage.setItem('notis_lang','ro'));await open(page);
+ const r=await page.evaluate(async()=>{const sec=document.getElementById('fSsv');
+  for(let e=sec;e;e=e.parentElement){e.style.display='block';e.removeAttribute('hidden')}
+  const removed=[];const obs=new MutationObserver(ms=>{for(const m of ms)for(const n of m.removedNodes)
+   removed.push((n.nodeName||'?')+(n.id?'#'+n.id:'')+(n.className&&typeof n.className==='string'?'.'+n.className.split(' ').join('.'):'')+' "'+(n.textContent||'').trim().slice(0,40)+'"')});
+  let root=sec;while(root.parentElement&&root.parentElement!==document.body)root=root.parentElement;
+  obs.observe(root,{childList:true,subtree:true});
+  const before=sec;
+  document.querySelector('#ssvBox [data-m="2"]').click();
+  await new Promise(r=>setTimeout(r,1500));obs.disconnect();
+  return {sameContainer:document.getElementById('fSsv')===before,removed}});
+ console.log('panou: acelasi container='+r.sameContainer+' noduri eliminate='+JSON.stringify(r.removed));
+ expect(r.sameContainer).toBe(true);expect(r.removed).toEqual([])});
