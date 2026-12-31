@@ -142,3 +142,27 @@ test.fail('panou protectie nu dispare la click',async({page})=>{await page.addIn
  console.log('style in head: inainte='+r.stylesBefore+' dupa 5s='+r.stylesAfter+' tick-uri interval in 5s='+r.ticks);
  console.log('sync textContent: inainte="'+r.txtBefore+'" dupa="'+r.txtAfter+'" acelasi nod text='+r.nodeSame+' latime buton '+r.rectBefore+'->'+r.rectAfter);
  expect(r.changes).toEqual([])});
+// Atingere reală, ca pe telefon: hasTouch + tap, cu #modal deschis (clasa
+// show), altfel MutationObserver-ul de peek curăță imediat și nu se vede durata.
+test.fail('panou protectie nu dispare la atingere',async({browser})=>{const ctx=await browser.newContext({hasTouch:true,viewport:{width:390,height:844}});
+ const page=await ctx.newPage();await page.addInitScript(()=>localStorage.setItem('notis_lang','ro'));await open(page);
+ const box=await page.evaluate(()=>{const sec=document.getElementById('fSsv');
+  for(let e=sec;e;e=e.parentElement){e.style.display='block';e.removeAttribute('hidden')}
+  const md=document.getElementById('modal');md.classList.add('show');md.style.zIndex='999999';const cf=document.getElementById('cfModal');if(cf)cf.classList.remove('show');
+  const chain=[];for(let e=sec;e;e=e.parentElement){chain.push(e);if(e===document.body)break}
+  window.__chain=chain;window.__rows=[];window.__t0=Date.now();
+  window.__iv=setInterval(()=>{window.__rows.push({t:Date.now()-window.__t0,
+   vis:chain.map(e=>getComputedStyle(e).visibility),
+   op:chain.map(e=>getComputedStyle(e).opacity),
+   modal:document.getElementById('modal').className})},50);
+  const b=document.querySelector('#ssvBox [data-m="2"]');const r=b.getBoundingClientRect();
+  return {x:r.x+r.width/2,y:r.y+r.height/2,rect:[r.x,r.y,r.width,r.height],hit:(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)||{}).outerHTML,names:chain.map(e=>e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).slice(0,2).join('.'):''))}});
+ console.log('buton rect='+JSON.stringify(box.rect)+' hit='+String(box.hit).slice(0,160));await page.touchscreen.tap(box.x,box.y);await page.waitForTimeout(1700);
+ const r=await page.evaluate(()=>{clearInterval(window.__iv);return window.__rows});
+ console.log('elemente masurate: '+box.names.join(' < '));
+ for(const row of r)console.log('t='+row.t+'ms vis='+row.vis.join(',')+' op='+row.op.join(',')+' modal="'+row.modal+'"');
+ const hidden=r.filter(row=>row.vis.some(v=>v==='hidden'));
+ const dur=hidden.length?(hidden[hidden.length-1].t-hidden[0].t+50):0;
+ console.log('randuri hidden='+hidden.length+' durata aprox='+dur+'ms primul='+(hidden[0]?hidden[0].t:'-')+' ultimul='+(hidden.length?hidden[hidden.length-1].t:'-'));
+ const changes=[];for(const row of r)row.vis.forEach((v,i)=>{if(v==='hidden')changes.push('t='+row.t+' '+box.names[i]+' visibility hidden')});
+ expect(changes).toEqual([]);await ctx.close()});
