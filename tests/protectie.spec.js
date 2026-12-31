@@ -10,10 +10,14 @@ test('selectie vizibila protectie',async({page})=>{await open(page);
  const bg=async m=>page.evaluate(mm=>{const b=document.querySelector('#ssvBox [data-m="'+mm+'"]');return getComputedStyle(b).backgroundColor},m);
  await page.evaluate(()=>document.querySelector('#ssvBox [data-m="1"]').click());await page.waitForTimeout(1600);
  const sel1=await bg('1'),unsel=await bg('2');console.log('fundal selectat(1 min)='+sel1+' neselectat(2 min)='+unsel);
- expect(sel1).not.toBe(unsel);
+ // V. 791: selecția e albastru deschis #cfe6ff, nu albastrul plin #2f7fe0.
+ expect(sel1).toBe('rgb(207, 230, 255)');expect(sel1).not.toBe(unsel);
+ const st1=await page.evaluate(()=>{const cs=getComputedStyle(document.querySelector('#ssvBox [data-m="1"]'));return {color:cs.color,shadow:cs.boxShadow}});
+ console.log('selectat text/contur: '+JSON.stringify(st1));
+ expect(st1.color).toBe('rgb(11, 61, 122)');expect(st1.shadow).toContain('rgb(47, 127, 224)');
  await page.evaluate(()=>document.querySelector('#ssvBox [data-m="2"]').click());await page.waitForTimeout(1600);
  const sel2=await bg('2'),unsel1=await bg('1');console.log('dupa mutare: selectat(2 min)='+sel2+' neselectat(1 min)='+unsel1);
- expect(sel2).not.toBe(unsel1);expect(unsel1).toBe(unsel)});
+ expect(sel2).toBe('rgb(207, 230, 255)');expect(sel2).not.toBe(unsel1);expect(unsel1).toBe(unsel)});
 test('checkbox sfaturi in caseta',async({page})=>{await page.addInitScript(()=>localStorage.setItem('notis_lang','ro'));await open(page);
  const g=await page.evaluate(()=>{const i=document.getElementById('ssTips');const l=i.closest('label');
   for(let e=document.getElementById('fSsv');e;e=e.parentElement){e.style.display='block';e.removeAttribute('hidden')}
