@@ -71,3 +71,30 @@ test('checkbox sfaturi nu deschide confirmarea de reset',async({page})=>{await p
  expect(st.tipoff).toBe(before.checked?'true':'false');
  expect(st.seen).toBe('[1,2]');
  expect(st.txt).not.toBe('Resetezi sfaturile?')});
+
+// Adăugate 2026-12-31 (V. 788, confirmate pe telefon, încă nereparate):
+// 1) butoanele de durată/viteză dispar ~1 s la atingere, apoi se activează;
+//    selecția trebuie să apară în <200 ms, pe același nod DOM, fără înlocuire.
+test.fail('butoanele protectie nu dispar la atingere',async({page})=>{await open(page);
+ for(const sel of ['#ssvBox [data-m="2"]','#ssvBox [data-s="fast"]']){
+  const r=await page.evaluate(async s=>{const b=document.querySelector(s);window.__nod=b;
+   const t0=performance.now();b.click();
+   let ms=null;while(performance.now()-t0<2000){const n=document.querySelector(s);
+    if(n&&n.classList.contains('on')){ms=Math.round(performance.now()-t0);break}
+    await new Promise(r=>setTimeout(r,10))}
+   const n=document.querySelector(s);
+   return {sel:s,ms:ms,acelasiNod:n===window.__nod,nodVechiConectat:window.__nod.isConnected}},sel);
+  console.log('atingere buton: '+JSON.stringify(r));
+  expect(r.ms).not.toBeNull();expect(r.ms).toBeLessThan(200);
+  expect(r.acelasiNod).toBe(true)}});
+// 2) moneda de protecție apare pe fundal întunecat, deși tema e luminoasă;
+//    cu tema luminoasă, fundalul overlay-ului trebuie să fie luminos.
+test.fail('moneda protectie pe fundal luminos in tema luminoasa',async({page})=>{await page.clock.install();
+ await page.addInitScript(()=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_theme','"light"');localStorage.setItem('ns_ssaver','1');localStorage.setItem('ns_ss3','1')});
+ await page.goto(BASE+'/index.html');await page.clock.runFor(3000);
+ await page.clock.fastForward(240000);await page.clock.runFor(2000);
+ const r=await page.evaluate(()=>{const o=document.getElementById('nsSS');if(!o)return null;
+  const bg=getComputedStyle(o).backgroundColor;const m=bg.match(/[\d.]+/g).map(Number);
+  return {tema:document.documentElement.getAttribute('data-theme'),bg:bg,luminanta:(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255}});
+ console.log('overlay tema luminoasa: '+JSON.stringify(r));
+ expect(r).not.toBeNull();expect(r.tema).toBe('light');expect(r.luminanta).toBeGreaterThan(0.5)});
