@@ -1259,7 +1259,7 @@ body.ndmode #ndDone{display:grid!important}
  function seen(){var a=rd('ns_tipseen',[]);return Array.isArray(a)?a:[]}function tipsOn(){return rd('ns_tipoff',false)!==true}
  function nextTip(){var s=seen(),n=TIPS.length,i0=(parseInt(rd('ns_tipi',0),10)||0);for(var k=0;k<n;k++){var i=(i0+k)%n;if(s.indexOf(i)<0){wr('ns_tipi',i+1);return i}}return -1}
  function ck(cls,txt){return '<label class="nsCk '+cls+'"><span>'+txt+'</span><input type="checkbox"></label>'}
- function overlay(d,onTap,msg){var g,pk=null;try{var _m=getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g).map(Number);d.classList.toggle('nsLight',(0.2126*_m[0]+0.7152*_m[1]+0.0722*_m[2])/255>=0.5)}catch(_){}
+ function overlay(d,onTap,msg){var g,pk=null;try{var _b=d.style.backgroundColor||(d.classList.contains('nsOv')?'rgb(11,10,8)':getComputedStyle(document.body).backgroundColor),_m=_b.match(/[\d.]+/g).map(Number);d.classList.toggle('nsLight',(0.2126*_m[0]+0.7152*_m[1]+0.0722*_m[2])/255>=0.5)}catch(_){}
   if(!msg){var up=0;try{up=sessionStorage.getItem('ns_upd')==='1'}catch(_){}
    function upLine(en,ro){try{if(typeof NL==='undefined'||!NL||NL==='en')return en;if(NL==='ro')return ro;var t=T(ro);return t&&t!==ro?t:en}catch(e){return en}}
    var line=up?upLine('UPDATE TO THE LATEST VERSION','UPDATE LA ULTIMA VERSIUNE'):upLine('LOADING','SE INCARCA');
@@ -3180,7 +3180,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=795;
+window.NOTIS_SHELL=796;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}

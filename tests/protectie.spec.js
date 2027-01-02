@@ -129,6 +129,24 @@ test('moneda pe tema luminoasa are text si pilule inchise la culoare',async({pag
  for(const e of r.elemente){expect(e,JSON.stringify(e)).not.toBeNull();
   expect(e.lumText,e.sel+' text').toBeLessThan(0.45);
   if(e.sel.includes('nsPill')||e.sel.includes('nsDur'))expect(e.lumChenar,e.sel+' chenar').toBeLessThan(0.6)}});
+// 2027-01-02, poza de pe telefon dupa V. 795: varianta din boot.js are
+// fundal inchis, dar a primit nsLight dupa tema corpului: carduri gri pe negru.
+test('moneda din boot pe tema luminoasa are fundal luminos si text inchis',async({page})=>{
+ await page.addInitScript(()=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_theme','"prem"');
+  localStorage.setItem('ns_prem','1');localStorage.setItem('ns_newsOb','true');localStorage.setItem('notis_demo_offered','1')});
+ await open(page);
+ await page.evaluate(()=>{document.querySelectorAll('.modal.show').forEach(e=>e.classList.remove('show'));window.nssShow(1)});
+ await page.waitForTimeout(600);
+ const r=await page.evaluate(()=>{const lum=c=>{const m=c.match(/[\d.]+/g).map(Number);
+   return (0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255};
+  const o=document.getElementById('nsSS');const b=document.querySelector('#nsSS .nsTip b');
+  return {clasa:o?o.className:null,fundal:o?getComputedStyle(o).backgroundColor:null,
+   lumFundal:o?lum(getComputedStyle(o).backgroundColor):null,
+   text:b?getComputedStyle(b).color:null,lumText:b?lum(getComputedStyle(b).color):null}});
+ console.log('moneda boot prem: '+JSON.stringify(r));
+ expect(r.fundal).not.toBeNull();
+ // textul trebuie sa contrasteze cu fundalul real al overlay-ului
+ expect(Math.abs(r.lumText-r.lumFundal)).toBeGreaterThan(0.4)});
 test('versiunea identica in toate locurile',async({page})=>{await open(page);
  const r=await page.evaluate(async()=>{const sw=await (await fetch('sw.js')).text();
   const core=await (await fetch('js/core.js')).text();
