@@ -89,6 +89,7 @@ Reparat, V. 795: contrastul monedei pe temele luminoase, text și pilule închis
 Reparat, V. 796: nsLight se pune după fundalul real al overlay-ului, nu al corpului (varianta boot.js cu fundal închis rămâne cu text deschis).
 Reparat, V. 797: viteza de rotire a monedei se pune în overlay() după setare (lenta 8s implicit), nu rămâne 1.5s din CSS.
 Reparat, V. 798: protecția nu mai pornește la revenirea din fundal; timpul din fundal nu contează, doar minutele setate cu ecranul deschis.
+V. 798: tabul Magazine redenumit Carduri (doar numele; blocarea cu PIN/amprentă rămâne).
 
 Deschis:
 - Selecția vizibilă slabă la teme, imagine de fundal, viteză și taburi: doar contur și strălucire, același fundal și text între selectat și neselectat.
