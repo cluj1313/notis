@@ -159,6 +159,26 @@ test('moneda se roteste cu viteza setata, lenta implicit',async({page})=>{
   return {spdSec:window.NSS.spdSec(),durata:c?getComputedStyle(c).animationDuration:null}});
  console.log('viteza moneda: '+JSON.stringify(r));
  expect(r.spdSec).toBe(8);expect(r.durata).toBe('8s')});
+// 2027-01-02, telefon: revenind din fundal apare protectia, nu locul ramas.
+// Timpul din fundal nu conteaza; doar ecranul deschis, neatinse minutele setate.
+test('protectia nu porneste la revenirea din fundal',async({page})=>{
+ await page.clock.install();
+ await page.addInitScript(()=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_theme','"prem"');
+  localStorage.setItem('ns_prem','1');localStorage.setItem('ns_ssaver','1');localStorage.setItem('ns_ss3','1')});
+ await page.goto(BASE+'/index.html');await page.clock.runFor(3000);
+ await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});
+  document.dispatchEvent(new Event('visibilitychange'))});
+ await page.clock.fastForward(600000);
+ await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});
+  document.dispatchEvent(new Event('visibilitychange'))});
+ await page.clock.fastForward(10000);await page.clock.runFor(1000);
+ const dupaRevenire=await page.evaluate(()=>document.querySelectorAll('#nsSS').length);
+ console.log('dupa revenire din fundal #nsSS='+dupaRevenire);
+ expect(dupaRevenire).toBe(0);
+ await page.clock.fastForward(120000);await page.clock.runFor(2000);
+ const dupaMinut=await page.evaluate(()=>document.querySelectorAll('#nsSS').length);
+ console.log('dupa minutele setate pe ecran #nsSS='+dupaMinut);
+ expect(dupaMinut).toBe(1)});
 test('versiunea identica in toate locurile',async({page})=>{await open(page);
  const r=await page.evaluate(async()=>{const sw=await (await fetch('sw.js')).text();
   const core=await (await fetch('js/core.js')).text();
