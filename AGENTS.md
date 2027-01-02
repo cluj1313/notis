@@ -85,6 +85,7 @@ Reparat, V. 789–V. 790: butoanele de durată și viteză nu mai dispar la atin
 Reparat, V. 792: moneda de protecție pe fundal luminos, în tema luminoasă.
 Reparat, V. 793: fundalul monedei pe toate temele luminoase și versiunea unificată (NOTIS_SHELL, NOTIS_WEB_REL, V., VERSION identice).
 Reparat, V. 794: dialogul PIN al seifului, cercurile centrate fără suprapunere peste avertisment (regula [class*=dots] prindea și .pindots).
+Reparat, V. 795: contrastul monedei pe temele luminoase, text și pilule închise la culoare (clasa nsLight după luminanța fundalului, în overlay()).
 
 Deschis:
 - Selecția vizibilă slabă la teme, imagine de fundal, viteză și taburi: doar contur și strălucire, același fundal și text între selectat și neselectat.

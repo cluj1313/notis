@@ -109,6 +109,26 @@ test('moneda protectie pe fundal intunecat in temele inchise',async({browser})=>
  for(const tema of ['color','dark','exc']){const ctx=await browser.newContext();const page=await ctx.newPage();
   const r=await overlayTema(page,tema);console.log('overlay '+tema+': '+JSON.stringify(r));
   expect(r).not.toBeNull();expect(r.luminanta).toBeLessThan(0.5);await ctx.close()}});
+// 2027-01-02, poza de pe telefon: pe tema luminoasa pilulele si textele
+// monedei sunt albe pe fundal deschis, abia se vad. Contrast masurat.
+test('moneda pe tema luminoasa are text si pilule inchise la culoare',async({page})=>{
+ await page.clock.install();
+ await page.addInitScript(()=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_theme','"prem"');
+  localStorage.setItem('ns_prem','1');localStorage.setItem('ns_ssaver','1');localStorage.setItem('ns_ss3','1')});
+ await page.goto(BASE+'/index.html');await page.clock.runFor(3000);
+ await page.clock.fastForward(240000);await page.clock.runFor(2000);
+ const r=await page.evaluate(()=>{const lum=c=>{const m=c.match(/[\d.]+/g).map(Number);
+   return (0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255};
+  const g=sel=>{const e=document.querySelector(sel);if(!e)return null;const c=getComputedStyle(e);
+   return {sel:sel,culoare:c.color,lumText:lum(c.color),chenar:c.borderTopColor,lumChenar:lum(c.borderTopColor)}};
+  const o=document.getElementById('nsSS');
+  return {fundal:o?getComputedStyle(o).backgroundColor:null,
+   elemente:['#nsSS .nsTip b','#nsSS .nsTip p','#nsSS .nsHint','#nsSS .nsPill','#nsSS .nsDur','#nsSS .nsCk','#nsSS .nsBot small'].map(g)}});
+ console.log('contrast moneda prem: '+JSON.stringify(r));
+ expect(r.fundal).not.toBeNull();
+ for(const e of r.elemente){expect(e,JSON.stringify(e)).not.toBeNull();
+  expect(e.lumText,e.sel+' text').toBeLessThan(0.45);
+  if(e.sel.includes('nsPill')||e.sel.includes('nsDur'))expect(e.lumChenar,e.sel+' chenar').toBeLessThan(0.6)}});
 test('versiunea identica in toate locurile',async({page})=>{await open(page);
  const r=await page.evaluate(async()=>{const sw=await (await fetch('sw.js')).text();
   const core=await (await fetch('js/core.js')).text();
