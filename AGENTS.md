@@ -87,6 +87,7 @@ Reparat, V. 793: fundalul monedei pe toate temele luminoase și versiunea unific
 Reparat, V. 794: dialogul PIN al seifului, cercurile centrate fără suprapunere peste avertisment (regula [class*=dots] prindea și .pindots).
 Reparat, V. 795: contrastul monedei pe temele luminoase, text și pilule închise la culoare (clasa nsLight după luminanța fundalului, în overlay()).
 Reparat, V. 796: nsLight se pune după fundalul real al overlay-ului, nu al corpului (varianta boot.js cu fundal închis rămâne cu text deschis).
+Reparat, V. 797: viteza de rotire a monedei se pune în overlay() după setare (lenta 8s implicit), nu rămâne 1.5s din CSS.
 
 Deschis:
 - Selecția vizibilă slabă la teme, imagine de fundal, viteză și taburi: doar contur și strălucire, același fundal și text între selectat și neselectat.

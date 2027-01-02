@@ -1265,7 +1265,7 @@ body.ndmode #ndDone{display:grid!important}
    var line=up?upLine('UPDATE TO THE LATEST VERSION','UPDATE LA ULTIMA VERSIUNE'):upLine('LOADING','SE INCARCA');
    d.innerHTML='<div class="nsUp">'+coin()+'<div class="nsUpT">'+line+'</div></div><button type="button" class="nsGear" aria-label="⚙">⚙️</button>';d.classList.add('nsUpOn');g=d.querySelector('.nsGear')}
   else{d.classList.add('nsSSv');d.innerHTML='<h1 class="nsTt">NOTIS</h1><div class="nsTipW nsCtl"></div><div class="nsCw">'+coin()+'<div class="nsHint">'+T('Atinge icoana pentru a ieși')+'</div></div><div class="nsBot nsCtl"><div class="nsAc nsBotR"><div class="nsTipH">'+T('Protecție ecran')+'</div></div><div class="nsAc">'+ck('nsNo',T('Nu mai arăta'))+'<span class="nsModW"><button type="button" class="nsPill nsMod">'+T('Modifică durata')+'</button><button type="button" class="nsDur">'+durTxt()+'</button></span><button type="button" class="nsPill nsGear" aria-label="⚙">⚙️</button></div><small>'+T('O poți reactiva din')+' '+T('Setări')+' → '+T('Design')+' → '+T('Protecție ecran')+'</small></div>';
-   g=d.querySelector('.nsGear');var tw=d.querySelector('.nsTipW');
+   g=d.querySelector('.nsGear');var _cn=d.querySelector('.nsCoin');if(_cn)_cn.style.animationDuration=spdSec()+'s';var tw=d.querySelector('.nsTipW');
    function tip(){var i=tipsOn()?nextTip():-1;d.classList.toggle('noTip',i<0);if(i<0){tw.innerHTML='';return}var t=TIPS[i],b=T(t[2]);if(t[3])b=b.replace('%s',t[3].map(T).join(' → '));
     tw.innerHTML='<div class="nsTip"><div class="nsTipR"><div class="nsTipH">'+T('Știai că?')+'</div>'+ck('nsInf',T('Nu mai arăta info'))+'</div><b>'+t[0]+' '+T(t[1])+'</b><p>'+b+'</p><div class="nsAc">'+ck('tA',T('Nu mai arăta'))+ck('tB',T('Știu opțiunea'))+'</div></div>';
     tw.querySelectorAll('.tA input,.tB input').forEach(function(x){x.addEventListener('change',function(){if(!this.checked)return;var s=seen();if(s.indexOf(i)<0)s.push(i);wr('ns_tipseen',s);setTimeout(tip,350)})});
@@ -3180,7 +3180,7 @@ html body #notesPg #notesList .note.ncol .npl,
 </style>
 
 <script>
-window.NOTIS_SHELL=796;
+window.NOTIS_SHELL=797;
 (function(){if(!('serviceWorker' in navigator))return;var want=+window.NOTIS_SHELL;
  function verOf(c){return new Promise(function(ok){var done=0;function fin(n){if(done)return;done=1;ok(n)}var to=setTimeout(function(){fin(0)},1200);function on(e){if(!e.data||e.data.type!=='notis-ver')return;clearTimeout(to);navigator.serviceWorker.removeEventListener('message',on);var m=/notis-shell-v(\d+)/.exec(String(e.data.v||''));fin(m?+m[1]:0)}navigator.serviceWorker.addEventListener('message',on);try{c.postMessage('notis-ver')}catch(_){clearTimeout(to);fin(0)}})}
  function busy(){var n=document.getElementById('noteFull');return !!(n&&n.classList.contains('show'))}

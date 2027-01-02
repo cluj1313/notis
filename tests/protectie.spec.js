@@ -147,6 +147,18 @@ test('moneda din boot pe tema luminoasa are fundal luminos si text inchis',async
  expect(r.fundal).not.toBeNull();
  // textul trebuie sa contrasteze cu fundalul real al overlay-ului
  expect(Math.abs(r.lumText-r.lumFundal)).toBeGreaterThan(0.4)});
+// 2027-01-02, telefon: moneda apare pe alb dar se roteste repede,
+// desi viteza e pe lenta. Durata animatiei trebuie sa fie cea setata.
+test('moneda se roteste cu viteza setata, lenta implicit',async({page})=>{
+ await page.clock.install();
+ await page.addInitScript(()=>{localStorage.setItem('notis_lang','ro');localStorage.setItem('ns_theme','"prem"');
+  localStorage.setItem('ns_prem','1');localStorage.setItem('ns_ssaver','1');localStorage.setItem('ns_ss3','1')});
+ await page.goto(BASE+'/index.html');await page.clock.runFor(3000);
+ await page.clock.fastForward(240000);await page.clock.runFor(2000);
+ const r=await page.evaluate(()=>{const c=document.querySelector('#nsSS .nsCoin');
+  return {spdSec:window.NSS.spdSec(),durata:c?getComputedStyle(c).animationDuration:null}});
+ console.log('viteza moneda: '+JSON.stringify(r));
+ expect(r.spdSec).toBe(8);expect(r.durata).toBe('8s')});
 test('versiunea identica in toate locurile',async({page})=>{await open(page);
  const r=await page.evaluate(async()=>{const sw=await (await fetch('sw.js')).text();
   const core=await (await fetch('js/core.js')).text();
